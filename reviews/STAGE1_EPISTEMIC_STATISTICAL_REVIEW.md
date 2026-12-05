@@ -1,5 +1,11 @@
 # Stage 1 Independent Peer Review Report — Epistemic, Statistical & Scientific Modesty Audit
 
+> **Provenance (added 2026-12-05).** This report was written by an AI sub-agent launched by the same agent
+> that built this repository, with no conversation history but with the same model family. It is not a human
+> peer review and not an independent review in the usual sense. `scripts/run_opus_3stage_peer_review.sh` was
+> not run (the `claude` CLI was not logged in). An outside recomputation is in
+> `reviews/INDEPENDENT_VERIFICATION_2026-12-05.md`.
+
 *Reviewer: Zero-Context Independent Critic (`Pro`, Stage 1 of 3) | Date: 2026-12-05*
 *Authoritative source reference: `SocrateAI-Scientific-Oncology-Epigenetics` (`origin/main` @ `d6d3688`)*
 *Initial Verdict: **`REVISE`** → **All 5 `[CRITICAL]` and 6 `[MINOR]` findings resolved before Stage 2.***

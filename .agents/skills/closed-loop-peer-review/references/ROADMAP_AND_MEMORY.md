@@ -27,7 +27,7 @@
    - **Self-refutation (`D127` → `D131`, Rule `18-2`):** `M8_Jackknife+_Ridge` narrowed OOL `W/Marg` to `0.8787` only by under-covering (`0.8868` vs `0.90`); calibrating `M9_Jackknife+_CalibAlpha` restored coverage (`0.9094`) but widened to `0.9329`, losing to `M2` (`3/10`, `q_BH = 0.1099`).
    - **Real Cohort Shift (`D124`, `D128`, `D132`):** High-dimensional density-ratio `WCP` suffers Kish `ESS` collapse (`AUROC ≈ 1.0`), triggering unclipped infinite intervals (`p_{n+1}(x) > alpha`) or `99.5%–100%` lower-clip floor saturation. Context-only `F2_context_only` matched or beat full multi-gene models in `7–14/24` cells across 3 cohorts (`D132`: `13/24` wins yet negative mean `Δ = -0.2031`, illustrating Rule `19-3`).
 3. **Closed-Loop Discipline (`REV-15`–`REV-19`):**
-   - Atomic wave pushes + Zero-Context Goldfish pre-push critique (`12` writer/Goldfish-logged critical defects intercepted across Waves 35–36) eliminated recurring defects across `REV-18` and `REV-19`.
+   - Atomic wave pushes + Zero-Context Goldfish pre-push critique (writer reports `12` critical defects intercepted across Waves 35–36; critic logs not committed, unverified) eliminated recurring defects across `REV-18` and `REV-19`.
    - `17-1` / `18-4` / `19-1` enforce strict finite-sum `finset_*` naming honesty and mandatory `shared proof pattern` columns in Lean 4 audits.
 
 ---
@@ -36,6 +36,6 @@
 
 | Wave | Packages | Strategic Roadmap Focus |
 |---|---|---|
-| **Wave 35 (MERGED — `REV-18`)** | **`ext/D126`–`ext/D129`** | Merged `4/4` with zero reappearing defects (`6` Goldfish criticals fixed pre-push); `Organon-Bench v2.1.0`, `43` Lean modules / `670` thms + `190` defs (`D129` compiled `20/20` clean on `v4.34.1`). |
-| **Wave 36 (MERGED — `REV-19`)** | **`ext/D130`–`ext/D133`** | Merged `4/4` with zero reappearing defects (`6` Goldfish criticals fixed pre-push); `Organon-Bench v2.2.0`, `44` Lean modules / `690` thms + `197` defs (`D133` compiled `20/20` clean on `v4.34.1`, `0/20` proof-skeleton leads `>= 0.40`). |
+| **Wave 35 (MERGED — `REV-18`)** | **`ext/D126`–`ext/D129`** | Merged `4/4` with zero reappearing defects (writer reports `6` Goldfish criticals fixed pre-push; unverified); `Organon-Bench v2.1.0`, `43` Lean modules / `670` thms + `190` defs (`D129` compiled `20/20` clean on `v4.34.1`). |
+| **Wave 36 (MERGED — `REV-19`)** | **`ext/D130`–`ext/D133`** | Merged `4/4` with zero reappearing defects (writer reports `6` Goldfish criticals fixed pre-push; unverified); `Organon-Bench v2.2.0`, `44` Lean modules / `690` thms + `197` defs (`D133` compiled `20/20` clean on `v4.34.1`, `0/20` proof-skeleton leads `>= 0.40`). |
 | **Protocol Release & Wave 37+** | **`OrganonBiosymbolicum` v1.0 & `ext/D134`+** | Open protocol repository (`OrgaBench`, `OrgaCell`, `OrganonBio` Lean 4 library, bilingual EN/FR modular whitepapers, 3-stage peer-review harness) + continued autonomous companion-repo research waves. |

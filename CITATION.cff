@@ -3,10 +3,14 @@ title: "Organon Biosymbolicum: An Open Neuro-Symbolic Protocol, Anti-Leakage Ben
 message: "If you use this methodology, benchmark specification, skills, or Lean 4 modules, please cite this repository."
 type: software
 authors:
-  - name: "Socrate AI Lab / Organon Biosymbolicum Contributors"
+  - family-names: "Callens"
+    given-names: "Xavier"
+    affiliation: "Socrate AI Lab"
 repository-code: "https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum"
-license: MIT
-version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+version: "1.0.1"
 date-released: "2026-12-05"
 keywords:
   - neuro-symbolic AI

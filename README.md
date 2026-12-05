@@ -7,13 +7,18 @@
 > **Method First — Modesty on Results / La méthode prime sur les résultats :**
 > Organon Biosymbolicum is primarily a **scientific method, verification protocol, and open-source infrastructure** designed to eliminate silent data leakage, weak baselines, overclaimed theorems, and unreproducible AI pipelines in computational biology. All empirical biological analyses reported here (multi-omics calibration, spatial transcriptomics transfer, redox/selenocysteine hypotheses) are presented **with strict scientific modesty as illustrative demonstrations of the protocol and open laboratory hypotheses — never as final discoveries, clinical findings, or medical/dosing advice.**
 
+
+> **How this repository was made / Comment ce dépôt a été produit.** Text, code, figures and the reports in `reviews/` were written by AI agents (language models). The three stage reports are AI sub-agent reviews, not human peer review; an outside AI recomputation of the counts is in `reviews/INDEPENDENT_VERIFICATION_2026-12-05.md`. The repository was reviewed and approved for publication by the human owner, Xavier Callens, on 2026-12-05; it has not been through external peer review. / Le texte, le code, les figures et les rapports de `reviews/` ont été écrits par des agents d'IA ; le dépôt a été relu et approuvé pour publication par son responsable humain, Xavier Callens, le 2026-12-05 ; il n'a pas fait l'objet d'une revue externe par les pairs.
+>
+> **Licence.** Code: MIT (`LICENSE`). Text, papers, figures and protocol documents: CC BY 4.0 (`LICENSE-TEXT.md`).
+
 ---
 
 ## Core Architecture / Architecture Centrale
 
 1. **The Closed Adversarial Scientific Loop (`protocol/`, `agents/`, `.agents/skills/`):**
    - **Elephant Builder** (full-context engineering & reproducible code generation) → **Zero-Context Goldfish Critic** (4-lens adversarial audit without conversation history) → **Independent Recomputational Reviewer** (Rule `14-2`: recompute every number from source *before* writing a single instruction) → **Human Owner Gate** (all architecture, thresholds, and policy verdicts remain human-owned).
-   - Empirically tested across **133 research packages (`D01`–`D133`)** and **19 numbered review rounds (`REV-01`–`REV-19`)**, reducing recurring defects from `12` to **`0`** across the final consecutive rounds and intercepting **12 writer/Goldfish-logged critical defects pre-push** across Waves 35–36 via zero-context Goldfish review.
+   - Empirically tested across **133 research packages (`D01`–`D133`)** and **19 numbered review rounds (`REV-01`–`REV-19`)**, with no written defect reappearing in rounds `REV-15`, `REV-18` and `REV-19` (it did reappear in `REV-17`). The writer reports that its zero-context critic caught 12 critical defects before push in Waves 35–36; those critic logs are not in the source repository, so that figure is a writer report, not a verified count.
 2. **`OrgaBench` (`orgabench/`):**
    - Anti-leakage multi-omics and conformal uncertainty benchmark specification (`CCLE`, `METABRIC`, `CPTAC-LUAD/PAAD`, `GTEx v8` 52 native organs vs 2 cultured lines) with executable reference invariants (`orgabench/invariants.py`), mandatory context-only baselines (`F2_context_only`), exact exchangeability-unit permutation tests (`C!`), and honest conformal informativeness (`width_to_marginal_ratio`, Winkler score, Kish `ESS`, floor-saturation & infinite-interval audits).
 3. **`OrgaCell` (`orgacell/`):**
@@ -50,7 +55,7 @@ python3 -B -P orgacell/spatial_pipeline_spec.py --selftest
 python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
   --lint-skills .agents/skills --strict-portable
 
-# 5. Optional: run the 3-stage Claude Code Opus peer-review script (requires `claude /login`)
+# 5. Optional: run the three model-based review passes (requires `claude /login`; not human peer review)
 bash scripts/run_opus_3stage_peer_review.sh
 ```
 
@@ -62,7 +67,7 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`lean/MATHLIB_CONTRIBUTION_GUIDE.m
 - **Track 1 — `OrgaBench` Empirical & Calibration Audits:** Leak-free cross-cohort / pharmacogenomic benchmarks with negative controls, context-only baselines, and exact exchangeability-unit permutations.
 - **Track 2 — `OrgaCell` Spatial Geometry & Optimal Transport:** Real public spatial transcriptomics pipelines with donor/patient holdouts and platform-confounding controls.
 - **Track 3 — `OrganonBio` Lean 4 Formalization (Mathlib-Style):** Composable, zero-`sorry`, zero-overclaim Lean 4 modules with upstream-ready Mathlib4 hygiene and dual-environment verification.
-- **Track 4 — Independent Peer Review & Tooling:** Zero-context Goldfish critiques, recomputational verification scripts, and new defect-taxonomy regression evals.
+- **Track 4 — Review & Tooling:** Zero-context Goldfish critiques, recomputational verification scripts, and new defect-taxonomy regression evals.
 
 ---
 

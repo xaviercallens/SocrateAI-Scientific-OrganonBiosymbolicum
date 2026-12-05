@@ -32,7 +32,7 @@ Pour être intégré et préparer des lemmes propres en vue d'une remontée vers
 
 \subsection{Convergence mesurée de l'hygiène et compilation indépendante sur \code{v4.34.1}}
 
-Le Tableau~\ref{tab:lean_metriques_fr} retrace l'impact mesuré de ces standards sur la piste Lean~4. Les doublons confirmés sont passés de \code{11/20} (\code{D89}) à \textbf{\code{0/20}} de \code{D121} à \code{D133}. Fait marquant, les trois derniers modules — \code{D125} (Module~\code{\#42}), \code{D129} (Module~\code{\#43}) et \code{D133} (Module~\code{\#44}) — ont chacun compilé indépendamment avec \code{0} erreur et \code{20/20} axiomes standards propres sur \code{leanprover/lean4:v4.34.1}, \code{D133} atteignant \code{0/20} pistes de squelette de preuve $\ge 0{,}40$.
+Le Tableau~\ref{tab:lean_metriques_fr} retrace l'impact mesuré de ces standards sur la piste Lean~4. Les reformulations confirmées par le relecteur sont passées de \code{11/20} (\code{D89}) à \code{4} (\code{D105}) ; à partir de \code{D121}, les rédacteurs déclarent \code{0/20} et le relecteur n'a pas recompté. Les quatre modules les plus récents compilés par le relecteur — \code{D121} (Module~\code{\#41}), \code{D125} (\code{\#42}), \code{D129} (\code{\#43}) et \code{D133} (\code{\#44}) — ont chacun compilé avec \code{0} erreur et \code{20/20} axiomes standards propres sur \code{leanprover/lean4:v4.34.1}, \code{D133} atteignant \code{0/20} pistes de squelette de preuve $\ge 0{,}40$.
 
 \begin{table}[htbp]
   \centering
@@ -45,12 +45,13 @@ Le Tableau~\ref{tab:lean_metriques_fr} retrace l'impact mesuré de ces standards
     \midrule
     \code{D89} & \code{\#33} & 470 & \code{11/20} & Constructeur seul & Base ouverte ; fort recouvrement inter-modules. \\
     \code{D105} & \code{\#37} & 550 & \code{4/20} & Constructeur seul & Premier audit de recouvrement ; étalonnage \code{17/8}. \\
-    \code{D121} & \code{\#41} & 630 & \code{0/20} & Constructeur seul & Audit top-3 uniforme \code{0,40} à deux colonnes ; \code{9/9} calibrés. \\
-    \code{D125} & \code{\#42} & 650 & \code{0/20} & \textbf{\code{20/20} propre} & Première compilation indépendante \code{v4.34.1} ; origine de la règle~\code{17-1}. \\
-    \code{D129} & \code{\#43} & 670 & \code{0/20} & \textbf{\code{20/20} propre} & Première vague Lean auditée par Goldfish ; nommage \code{Finset}/$\mathbb{R}$ fidèle. \\
-    \code{D133} & \code{\#44} & \textbf{690} & \textbf{\code{0/20}} & \textbf{\code{20/20} propre} & \code{0/20} pistes squelette $\ge 0{,}40$ ; \code{197} définitions séparées ; règle~\code{19-1} (\code{shared proof pattern}). \\
+    \code{D121} & \code{\#41} & 630 & \code{0/20}$^{r}$ & \textbf{\code{20/20} propre} & Audit top-3 uniforme \code{0,40} à deux colonnes ; \code{9/9} calibrés. \\
+    \code{D125} & \code{\#42} & 650 & \code{0/20}$^{r}$ & \textbf{\code{20/20} propre} & Noms trop prometteurs (défaut~12) ; origine de la règle~\code{17-1}. \\
+    \code{D129} & \code{\#43} & 670 & \code{0/20}$^{r}$ & \textbf{\code{20/20} propre} & Première vague Lean auditée par Goldfish ; nommage \code{Finset}/$\mathbb{R}$ fidèle. \\
+    \code{D133} & \code{\#44} & \textbf{690} & \code{0/20}$^{r}$ & \textbf{\code{20/20} propre} & \code{0/20} pistes squelette $\ge 0{,}40$ ; \code{197} définitions séparées ; règle~\code{19-1} (\code{shared proof pattern}). \\
     \bottomrule
   \end{tabularx}
+  \par\smallskip\raggedright\footnotesize $^{r}$ déclaré par le rédacteur, non recompté par le relecteur. \code{D117} (Module~\code{\#40}) ne compile pas sur \code{v4.34.1}.
 \end{table}
 
 \subsection{Trajectoire de remontée vers \code{Mathlib4}}

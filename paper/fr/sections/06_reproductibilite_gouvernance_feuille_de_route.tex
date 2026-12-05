@@ -24,7 +24,7 @@ python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
   --lint-skills .agents/skills --strict-portable
 \end{lstlisting}
 
-\subsection{Compétences portables multi-agents, CI GitHub Actions et revue par étapes}
+\subsection{Compétences portables multi-agents, CI GitHub Actions et passes de revue par modèle}
 
 Afin que la méthodologie soit portable entre environnements agentiques (Antigravity, Claude Code, Codex et flux humains), le dépôt fournit cinq paquets \code{SKILL.md} sous \path{.agents/skills/} :
 \begin{enumerate}
@@ -35,7 +35,7 @@ Afin que la méthodologie soit portable entre environnements agentiques (Antigra
   \item \code{organon-ci-eval-harness} — Vérificateur CLI unifié (\code{organon\_ci.py}), évaluations de régression historiques (\code{REV-05}--\code{REV-17}) et modèle de workflow GitHub Actions exécutant les contrôles automatisés sur chaque requête de tirage.
 \end{enumerate}
 
-Pour une revue approfondie avant toute publication majeure, \path{scripts/run_opus_3stage_peer_review.sh} orchestre une \textbf{revue par les pairs structurée en 3 étapes} (Étape~1 : audit mécanique et squelette statistique ; Étape~2 : recalcul à la source et vérification Lean/Mathlib sous la règle~\code{14-2} ; Étape~3 : synthèse d'items numérotés \code{FEEDBACK-REV-*} sans aucune modification autonome de gouvernance).
+Avant une publication, \path{scripts/run_opus_3stage_peer_review.sh} lance trois passes de revue par modèle de langage (Étape~1 : audit épistémique et statistique ; Étape~2 : Lean, code et reproductibilité ; Étape~3 : porte de publication bilingue). Ce sont des revues par modèle, pas une revue par les pairs humaine. Pour la version~1.0.0, le script n'a pas été lancé ; les trois rapports de \path{reviews/} ont été écrits par des sous-agents de l'agent constructeur, et un recalcul extérieur figure dans \path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}.
 
 \subsection{Comment contribuer sur les quatre pistes scientifiques ouvertes}
 
@@ -67,6 +67,18 @@ Organon Biosymbolicum applique une séparation stricte des rôles définie dans 
   \item \textbf{Relecteur indépendant :} Recalcule chaque statistique à la source (\code{14-2}), compile Lean sur \code{v4.34.1} épinglé et publie les tours \code{FEEDBACK-REV-*}.
   \item \textbf{Responsable humain :} Détient la décision finale sur la gouvernance, le code des portes de vérification, les évolutions du protocole, les promotions épistémiques (\code{[E0]}$\to$\code{[E3]}) et le respect strict du périmètre non médical.
 \end{itemize}
+
+\subsection{Limites}
+\label{sec:limites}
+
+Cette proposition doit être lue avec cinq limites en tête.
+\begin{enumerate}
+  \item \textbf{Un seul projet, un seul relecteur.} Les 19 tours viennent d'un seul dépôt, écrit et relu par des agents d'IA de la même famille de modèles, sous un seul responsable humain. Le registre montre que la boucle peut se fermer ; il ne mesure pas de combien elle améliore la qualité, et il n'y a pas de bras témoin.
+  \item \textbf{Le rédacteur et le relecteur ne sont pas indépendants au sens statistique.} Ils partagent leurs données d'entraînement et sans doute leurs angles morts. Seuls le recalcul à la source (règle~\code{14-2}) et le noyau Lean sont des contrôles qui ne dépendent pas du jugement d'un modèle.
+  \item \textbf{Certains comptes sont déclarés par le rédacteur.} Les comptes de doublons après \code{D105} et toutes les interceptions du critique avant push n'ont pas été recomptés par le relecteur et sont étiquetés comme tels.
+  \item \textbf{Le vérificateur est incomplet.} Dans un test par mutation de dix défauts injectés, \path{scripts/organon_verify.py} en a détecté huit. Il a manqué un chiffre modifié dans une seule langue et une affirmation clinique formulée sans terme de dosage (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}).
+  \item \textbf{Ni revue externe par les pairs, ni confirmation en laboratoire.} Le document a été approuvé par son responsable humain ; aucun résultat de la section~5 ne dépasse le niveau~\code{[E2]}, et un module Lean amont (\code{D117}) ne compile pas sur la chaîne épinglée.
+\end{enumerate}
 
 \subsection{Feuille de route de recherche ouverte}
 

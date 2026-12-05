@@ -23,7 +23,8 @@ fi
 
 cd "${REPO_ROOT}"
 
-ALLOWED_READONLY_TOOLS="Read,Grep,Glob,Bash(python3 -B -P *),Bash(bash -n *),Bash(sha256sum *)"
+# Only the repository's own checks may run; `python3 *` would let the reviewer execute arbitrary code.
+ALLOWED_READONLY_TOOLS="Read,Grep,Glob,Bash(sha256sum *),Bash(bash -n *),Bash(python3 -B -P scripts/organon_verify.py --check-repo*),Bash(python3 -B -P scripts/organon_verify.py --selftest),Bash(python3 -B -P orgabench/invariants.py --selftest),Bash(python3 -B -P orgacell/spatial_pipeline_spec.py --selftest),Bash(python3 -B -P lean/scripts/lean_similarity_audit.py --selftest),Bash(python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py *)"
 
 run_stage() {
   local stage_num="$1"
@@ -59,8 +60,12 @@ Audit the repository files in `protocol/`, `orgabench/`, `orgacell/`, `README.md
 Verify rigorously:
 1. Anti-leakage invariants (`features_only_within_sample_z`, `assert_lodo_lopo_disjoint`, warm-start POT FGW envelope guard).
 2. Honest statistical reporting rules: strongest comparator first (18-1), coverage beside width (18-2), over-coverage > +0.04 disclosure (19-2), mean beside win count when they disagree (19-3), effective sample size in headlines (18-3), title-level data gap disclosure (19-4).
-3. Complete 19-round empirical defect taxonomy consistency (`REV-01`–`REV-19`, `D01`–`D133`).
+3. Defect taxonomy consistency: for every count the documents state (packages, rounds, defects, intercepted
+   criticals), find the committed file that supports it. Report any count that no committed file supports.
 4. Strict non-clinical research-only boundary and scientific modesty on biological demonstrations.
+
+Do not read `reviews/`: earlier reports must not anchor this one. You are a language model reviewing work
+produced by language models; say so in the report header, and do not call the review independent or human.
 
 Emit a blunt Markdown report structured as:
 - `## [CRITICAL] Findings` (with exact file & line evidence)
@@ -80,9 +85,14 @@ Audit `lean/`, `orgabench/`, `orgacell/`, `.agents/`, `agents/`, `scripts/`, and
 
 Execute read-only verification commands (`python3 -B -P scripts/organon_verify.py --check-repo`, `--selftest` on all executable scripts, and `organon_ci.py --repo . --run-evals`) and verify rigorously:
 1. `lean/OrganonBio/FiniteWeightedConformalShift.lean` and `lean/OrganonBio/FiniteEdgeRestrictionEnergy.lean`: Rule 17-1/18-4 naming honesty, targeted Mathlib4 imports (no monolithic `import Mathlib`), zero `sorry`/`sorryAx`/`admit`/`axiom`/`norm_num`/`private`/`single_le_sum` even in docstrings, exact SHA-256 parity with `lean/ORGANONBIO_CHECKSUMS.psv`, and honest `v4.34.1`/`v4.36.0` disclosure.
-2. `lean/MODULE_REGISTRY.psv`: constant 8 columns, 44 modules (`1..44`), exact totals (690 public theorems & lemmas, 197 public definitions), valid SHA-256s, plus executable `lean/scripts/lean_similarity_audit.py`.
+2. `lean/MODULE_REGISTRY.psv`: count the modules and sum the theorem and definition columns yourself; report
+   the numbers you find and every place in README.md or paper/ that states a different number. Check SHA-256
+   format and `lean/scripts/lean_similarity_audit.py`.
 3. `orgabench/invariants.py` and `orgacell/spatial_pipeline_spec.py`: exact Spearman cohort permutation floor (`p_two_sided >= attainable_floor_two_sided`), finite-value validation, square-matrix & index guards.
 4. `.agents/skills/`, `.agents/skills.json`, `scripts/organon_verify.py`, and `.github/workflows/organon-ci.yml`: strict portability, zero host paths, zero secrets, deterministic execution (`PYTHONHASHSEED=0`), zero false bypasses.
+
+Do not read `reviews/`: earlier reports must not anchor this one. You are a language model reviewing work
+produced by language models; say so in the report header, and do not call the review independent or human.
 
 Emit a blunt Markdown report structured as:
 - `## [CRITICAL] Findings` (with exact file & line evidence)
@@ -101,10 +111,15 @@ You are Stage 3 of the Organon Biosymbolicum 3-Stage Staged Peer Review Protocol
 Audit `paper/en/`, `paper/fr/`, `paper/figures/`, and `CITATION.cff` against `protocol/`, `orgabench/`, `orgacell/`, and `lean/`.
 
 Verify rigorously:
-1. Exact numerical parity between English (`paper/en/`) and French (`paper/fr/`) whitepapers and the canonical repo facts (133 packages D01-D133, 19 review rounds REV-01..REV-19, 44 Lean modules / 690 theorems / 197 definitions, last 3 upstream modules D125/D129/D133 20/20 clean on v4.34.1).
+1. Numerical parity: list every number stated in `paper/en/` and check that `paper/fr/` states the same one,
+   then check each against the file in this repository that should support it (registry, CSV, protocol).
+   Do not assume any number is correct because it is repeated.
 2. Every `\input{sections/...}` and `\includegraphics{...}` target exists and aligns across both languages.
 3. Method-first framing, strict modesty on biological demonstrations, zero clinical/dosing claims, zero host paths or personal emails.
 4. Publication-grade academic clarity and visual layout parity in both English and French PDFs.
+
+Do not read `reviews/`: earlier reports must not anchor this one. You are a language model reviewing work
+produced by language models; say so in the report header, and do not call the review independent or human.
 
 Emit a blunt Markdown report structured as:
 - `## [CRITICAL] Findings` (with exact file & line evidence)

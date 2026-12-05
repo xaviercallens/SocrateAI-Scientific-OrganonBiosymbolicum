@@ -24,7 +24,7 @@ python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
   --lint-skills .agents/skills --strict-portable
 \end{lstlisting}
 
-\subsection{Portable Multi-Agent Skills, GitHub Actions CI, and 3-Stage Staged Peer Review}
+\subsection{Portable Multi-Agent Skills, GitHub Actions CI, and Model-Based Review Passes}
 
 To ensure the methodology generalizes across agentic platforms (Antigravity, Claude Code, Codex, and human workflows), the repository ships five portable \code{SKILL.md} packages under \code{.agents/skills/}:
 \begin{enumerate}
@@ -35,7 +35,7 @@ To ensure the methodology generalizes across agentic platforms (Antigravity, Cla
   \item \code{organon-ci-eval-harness} — Unified CLI linter (\code{organon\_ci.py}), historical regression evals (\code{REV-05}--\code{REV-17}), and portable GitHub Actions workflow template enforcing automated checks on every pull request.
 \end{enumerate}
 
-For deep independent review prior to major releases, \path{scripts/run_opus_3stage_peer_review.sh} orchestrates a structured \textbf{3-stage staged peer review} (Stage~1: mechanical \& statistical skeleton audit; Stage~2: source recomputation and Lean/Mathlib check under Rule~\code{14-2}; Stage~3: synthesis of numbered \code{FEEDBACK-REV-*} items with zero autonomous policy edits).
+Before a release, \path{scripts/run_opus_3stage_peer_review.sh} runs three model-based review passes (Stage~1: epistemic and statistical audit; Stage~2: Lean, code and reproducibility; Stage~3: bilingual publication gate). These are language-model reviews, not human peer review. For version~1.0.0 the script was not run; the three reports in \path{reviews/} were written by sub-agents of the building agent, and an outside recomputation is in \path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}.
 
 \subsection{How to Contribute Across Four Open Scientific Tracks}
 
@@ -67,6 +67,18 @@ Organon Biosymbolicum enforces a strict separation of duties codified in \path{G
   \item \textbf{Independent Reviewer:} Recomputes all statistics at source (\code{14-2}), compiles Lean on pinned \code{v4.34.1}, and emits numbered \code{FEEDBACK-REV-*} items.
   \item \textbf{Human Owner:} Retains final authority over governance, gate code, protocol upgrades, epistemic tier promotions (\code{[E0]}$\to$\code{[E3]}), and scope enforcement.
 \end{itemize}
+
+\subsection{Limitations}
+\label{sec:limitations}
+
+This proposal should be read with five limits in mind.
+\begin{enumerate}
+  \item \textbf{One project, one reviewer.} All 19 rounds come from a single repository, written and reviewed by AI agents of the same model family under one human owner. The record shows that the loop can close; it does not measure how much the loop improves quality, and there is no control arm.
+  \item \textbf{The writer and the reviewer are not independent in the statistical sense.} They share training data and likely share blind spots. Only the recomputation at source (Rule~\code{14-2}) and the Lean kernel are checks that do not depend on a model's judgment.
+  \item \textbf{Some counts are writer-reported.} Duplicate counts after \code{D105} and all pre-push critic catches were not recounted by the reviewer and are labelled as such.
+  \item \textbf{The verifier is incomplete.} In a mutation test of ten injected defects, \path{scripts/organon_verify.py} caught eight. It missed a number changed in one language only and a clinical claim worded without a dosing term (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}).
+  \item \textbf{No external peer review, no wet-lab confirmation.} The document was approved by its human owner; no result in Section~\ref{sec:illustrative} exceeds tier~\code{[E2]}, and one upstream Lean module (\code{D117}) does not compile on the pinned toolchain.
+\end{enumerate}
 
 \subsection{Open Research Roadmap}
 

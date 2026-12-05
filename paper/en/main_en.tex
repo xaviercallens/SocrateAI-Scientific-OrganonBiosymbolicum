@@ -46,7 +46,7 @@
   citecolor=orgTeal,
   urlcolor=orgBlue,
   pdftitle={Organon Biosymbolicum: Open Neuro-Symbolic Protocol, Anti-Leakage Benchmark (OrgaBench), Spatial Geometry Stack (OrgaCell), and Mathlib-Style Lean 4 Formalization Framework},
-  pdfauthor={Socrate AI Lab / Organon Biosymbolicum Contributors}
+  pdfauthor={Xavier Callens}
 ]{hyperref}
 
 % Section Formatting
@@ -69,9 +69,9 @@
 % Header & Footer
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{orgSlate}\textbf{Organon Biosymbolicum} (v1.0)}
+\fancyhead[L]{\footnotesize\sffamily\color{orgSlate}\textbf{Organon Biosymbolicum} (v1.0.1)}
 \fancyhead[R]{\footnotesize\sffamily\color{orgSlate}\nouppercase{\leftmark}}
-\fancyfoot[L]{\footnotesize\sffamily\color{orgSlate}Research Methodology Proposal (Non-Medical Scope) · MIT License}
+\fancyfoot[L]{\footnotesize\sffamily\color{orgSlate}Research Methodology Proposal (Non-Medical Scope) · Text CC BY 4.0, code MIT}
 \fancyfoot[R]{\footnotesize\sffamily\color{orgSlate}Page \thepage\ of \pageref{LastPage}}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.3pt}
@@ -152,15 +152,22 @@
   {\large\sffamily\color{orgSlate} An Open Neuro-Symbolic Protocol, Anti-Leakage Benchmark (\code{OrgaBench}),\\
   Spatial Geometry Stack (\code{OrgaCell}), and Mathlib-Style Lean~4\\
   Formalization Standard for Computational Biology}\\[0.9em]
-  {\normalsize\sffamily\textbf{Socrate AI Lab / Organon Biosymbolicum Contributors}}\\[0.25em]
-  {\small\sffamily\color{orgSlate} Open Scientific Proposal Whitepaper — Version 1.0 · December 5, 2026}\\[0.2em]
-  {\small\sffamily\href{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}{\code{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}} · License: MIT}
+  {\normalsize\sffamily\textbf{Xavier Callens}\\[0.15em]
+  {\small\sffamily\color{orgSlate} Socrate AI Lab}}\\[0.25em]
+  {\small\sffamily\color{orgSlate} Open Scientific Proposal Whitepaper — Version 1.0.1 · December 5, 2026}\\[0.2em]
+  {\small\sffamily\href{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}{\code{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}}}\\[0.2em]
+  {\small\sffamily\color{orgSlate} License: text CC BY 4.0, code MIT}
 \end{center}
 \vspace{0.25em}
 \noindent{\color{orgBorder}\rule{\linewidth}{0.8pt}}
 \vspace{0.5em}
 
 % ==================== MODULAR SECTIONS ====================
+\begin{tcolorbox}[colback=orgLightBg,colframe=orgBorder,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=3pt,bottom=3pt]
+  \small\textbf{How this document was made.} The text, code, figures and review reports were written by AI agents (language models). The counts in it were recomputed by a second AI agent against the source repository (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}). The document was reviewed and approved for publication by the human owner, Xavier Callens, on 5~December 2026. It has not been through external peer review. Nothing here is clinical advice.
+\end{tcolorbox}
+\vspace{0.4em}
+
 \input{sections/01_abstract_manifesto}
 
 \clearpage
