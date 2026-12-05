@@ -1,5 +1,11 @@
 # Stage 2 Independent Peer Review Report — Lean 4 Mathlib-Style Architecture, Executable Code & Reproducibility Audit
 
+> **Provenance (added 2026-12-05).** This report was written by an AI sub-agent launched by the same agent
+> that built this repository, with no conversation history but with the same model family. It is not a human
+> peer review and not an independent review in the usual sense. `scripts/run_opus_3stage_peer_review.sh` was
+> not run (the `claude` CLI was not logged in). An outside recomputation is in
+> `reviews/INDEPENDENT_VERIFICATION_2026-12-05.md`.
+
 - **Target Repository:** `<repo-root>` (`SocrateAI-Scientific-OrganonBiosymbolicum`)
 - **Stage:** Stage 2 of 3 (Lean 4 Mathlib-Style Architecture, `OrgaBench`, `OrgaCell`, CI/CD, Skills & Reproducibility)
 - **Reviewer:** Zero-Context Independent Adversarial Critic (`pro`, isolated from builder history)

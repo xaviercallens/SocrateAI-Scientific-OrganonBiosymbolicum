@@ -32,7 +32,7 @@ To qualify for merge and prepare clean upstreamable components for \code{Mathlib
 
 \subsection{Measured Hygiene Convergence and Independent \code{v4.34.1} Compilation}
 
-Table~\ref{tab:lean_metrics} records the empirical impact of these standards across the Lean~4 track. Confirmed theorem duplicates fell from \code{11/20} in \code{D89} to \textbf{\code{0/20}} across \code{D121}--\code{D133}. Crucially, the three most recent modules---\code{D125} (Module~\code{\#42}), \code{D129} (Module~\code{\#43}), and \code{D133} (Module~\code{\#44})---each compiled independently with \code{0} errors and \code{20/20} clean standard axioms on pinned \code{leanprover/lean4:v4.34.1}, with \code{D133} reaching \code{0/20} proof-skeleton leads $\ge 0.40$.
+Table~\ref{tab:lean_metrics} records the empirical impact of these standards across the Lean~4 track. Reviewer-confirmed restatements fell from \code{11/20} in \code{D89} to \code{4} in \code{D105}; from \code{D121} on, writers report \code{0/20} and the reviewer did not recount. The four most recent modules the reviewer compiled---\code{D121} (Module~\code{\#41}), \code{D125} (\code{\#42}), \code{D129} (\code{\#43}) and \code{D133} (\code{\#44})---each compiled with \code{0} errors and \code{20/20} clean standard axioms on pinned \code{leanprover/lean4:v4.34.1}, with \code{D133} reaching \code{0/20} proof-skeleton leads $\ge 0.40$.
 
 \begin{table}[htbp]
   \centering
@@ -45,12 +45,13 @@ Table~\ref{tab:lean_metrics} records the empirical impact of these standards acr
     \midrule
     \code{D89} & \code{\#33} & 470 & \code{11/20} & Writer-only & Unclosed baseline; high cross-module overlap. \\
     \code{D105} & \code{\#37} & 550 & \code{4/20} & Writer-only & First overlap audit; claim calibration \code{17/8}. \\
-    \code{D121} & \code{\#41} & 630 & \code{0/20} & Writer-only & Uniform \code{0.40} top-3 dual-column audit; \code{9/9} calibrated claims. \\
-    \code{D125} & \code{\#42} & 650 & \code{0/20} & \textbf{\code{20/20} clean} & First independent \code{v4.34.1} compile; prompted naming rule \code{17-1}. \\
-    \code{D129} & \code{\#43} & 670 & \code{0/20} & \textbf{\code{20/20} clean} & First Goldfish-audited Lean wave; honest \code{Finset}/$\mathbb{R}$ naming. \\
-    \code{D133} & \code{\#44} & \textbf{690} & \textbf{\code{0/20}} & \textbf{\code{20/20} clean} & \code{0/20} proof-skeleton leads $\ge 0.40$; \code{197} separate public definitions; Rule~\code{19-1} \code{shared proof pattern} enforced. \\
+    \code{D121} & \code{\#41} & 630 & \code{0/20}$^{w}$ & \textbf{\code{20/20} clean} & Uniform \code{0.40} top-3 dual-column audit; \code{9/9} calibrated claims. \\
+    \code{D125} & \code{\#42} & 650 & \code{0/20}$^{w}$ & \textbf{\code{20/20} clean} & Names overclaimed (defect~12); prompted naming rule \code{17-1}. \\
+    \code{D129} & \code{\#43} & 670 & \code{0/20}$^{w}$ & \textbf{\code{20/20} clean} & First Goldfish-audited Lean wave; honest \code{Finset}/$\mathbb{R}$ naming. \\
+    \code{D133} & \code{\#44} & \textbf{690} & \code{0/20}$^{w}$ & \textbf{\code{20/20} clean} & \code{0/20} proof-skeleton leads $\ge 0.40$; \code{197} separate public definitions; Rule~\code{19-1} \code{shared proof pattern} enforced. \\
     \bottomrule
   \end{tabularx}
+  \par\smallskip\raggedright\footnotesize $^{w}$ writer-reported, not recounted by the reviewer. \code{D117} (Module~\code{\#40}) fails to compile on \code{v4.34.1}.
 \end{table}
 
 \subsection{Upstreaming Pathway Toward \code{Mathlib4}}

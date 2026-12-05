@@ -39,3 +39,7 @@ cd lean
 lake exe cache get
 lake build
 ```
+
+## Inherited module names that claim more than their content
+
+Three registry modules keep names from the source repository that promise more than they prove: `BreakthroughTriadProofs` (D45), `UnifiedOncologyBridge` (D31) and `VerdictArithmetic_Wave5` (D21). Their theorems are finite algebraic facts; the names are kept only so that the SHA-256 values still match the source files. Rule `17-1` (names must not claim more than the statement) applies to every new module; do not reuse these names as a precedent. The two modules shipped in `OrganonBio/` were compiled by the reviewer on `leanprover/lean4:v4.34.1` with targeted imports: 20/20 theorems each, on exactly `[propext, Classical.choice, Quot.sound]`.

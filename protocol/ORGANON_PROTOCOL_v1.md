@@ -74,11 +74,11 @@ Stage 6: Human Owner Gate & Loop Closure
      2. *Prose-vs-Payload Auditor* (spot-recompute `>= 5` headline numbers directly from raw JSON/PSV; hunt unread diagnostics and title-level data gaps `19-4`),
      3. *Formal Naming & Mathlib Critic* (`17-1` naming honesty, `15-4` separate theorem/definition counts, `18-4`/`19-1` shared proof pattern classification, zero forbidden tactic words in docstrings),
      4. *Scope & Hygiene Gatekeeper* (zero binary archives under `results/`, zero host paths/emails/secrets, zero clinical/dosing claims).
-   - Every `[CRITICAL]` Goldfish finding MUST be fixed and re-verified before pushing. Across Waves 35–36 (`D126`–`D133`), pre-push Goldfish audits intercepted **12 writer/Goldfish-logged critical defects** before external review.
+   - Every `[CRITICAL]` Goldfish finding MUST be fixed and re-verified before pushing. Across Waves 35–36 (`D126`–`D133`), the writer reports that pre-push Goldfish audits intercepted 12 critical defects before external review. The critic transcripts were not committed to the source repository, so this count is unverified (writer-reported).
 
 5. **Stage 5 — Atomic Wave Push & Independent Recomputational Review (`14-2`):**
    - **Atomic Wave Push Discipline:** Parallel builders commit and verify locally in isolated worktrees, then push all branches of a wave together inside a single narrow window (`<= 30s`) so the independent reviewer's opening sweep observes a complete, coherent wave without mid-round split skew.
-   - **Rule `14-2` (Recompute Before Instructing):** Established after Round 14 proved four reviewer instructions wrong, the independent reviewer MUST recompute every numerical claim, API row count, parity delta, and Lean compilation directly from committed payloads, `origin/main`, or live public APIs *before* emitting any numbered instruction.
+   - **Rule `14-2` (Recompute Before Instructing):** Established in Round 14 after four framings that Round 13 had taken from agent reports were shown to be wrong (Round 14 also recomputed four Round 13 instructions and found them exact), the independent reviewer MUST recompute every numerical claim, API row count, parity delta, and Lean compilation directly from committed payloads, `origin/main`, or live public APIs *before* emitting any numbered instruction.
    - **Closing Re-Sweep:** Before finalizing `FEEDBACK-REV-*`, the reviewer re-sweeps both remote branch lists and every open PR tip SHA to catch late arrivals.
 
 6. **Stage 6 — Human Owner Gate & Epistemic Closure:**

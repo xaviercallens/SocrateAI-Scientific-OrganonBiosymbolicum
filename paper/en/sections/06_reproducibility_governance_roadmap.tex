@@ -24,7 +24,7 @@ python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
   --lint-skills .agents/skills --strict-portable
 \end{lstlisting}
 
-\subsection{Portable Multi-Agent Skills, GitHub Actions CI, and 3-Stage Staged Peer Review}
+\subsection{Portable Multi-Agent Skills, GitHub Actions CI, and Model-Based Review Passes}
 
 To ensure the methodology generalizes across agentic platforms (Antigravity, Claude Code, Codex, and human workflows), the repository ships five portable \code{SKILL.md} packages under \code{.agents/skills/}:
 \begin{enumerate}
@@ -35,7 +35,7 @@ To ensure the methodology generalizes across agentic platforms (Antigravity, Cla
   \item \code{organon-ci-eval-harness} — Unified CLI linter (\code{organon\_ci.py}), historical regression evals (\code{REV-05}--\code{REV-17}), and portable GitHub Actions workflow template enforcing automated checks on every pull request.
 \end{enumerate}
 
-For deep independent review prior to major releases, \path{scripts/run_opus_3stage_peer_review.sh} orchestrates a structured \textbf{3-stage staged peer review} (Stage~1: mechanical \& statistical skeleton audit; Stage~2: source recomputation and Lean/Mathlib check under Rule~\code{14-2}; Stage~3: synthesis of numbered \code{FEEDBACK-REV-*} items with zero autonomous policy edits).
+Before a release, \path{scripts/run_opus_3stage_peer_review.sh} runs three model-based review passes (Stage~1: epistemic and statistical audit; Stage~2: Lean, code and reproducibility; Stage~3: bilingual publication gate). These are language-model reviews, not human peer review. For version~1.0.0 the script was not run; the three reports in \path{reviews/} were written by sub-agents of the building agent, and an outside recomputation is in \path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}.
 
 \subsection{How to Contribute Across Four Open Scientific Tracks}
 

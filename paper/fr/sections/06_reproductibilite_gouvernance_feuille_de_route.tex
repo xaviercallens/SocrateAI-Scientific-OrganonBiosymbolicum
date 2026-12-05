@@ -24,7 +24,7 @@ python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
   --lint-skills .agents/skills --strict-portable
 \end{lstlisting}
 
-\subsection{Compétences portables multi-agents, CI GitHub Actions et revue par étapes}
+\subsection{Compétences portables multi-agents, CI GitHub Actions et passes de revue par modèle}
 
 Afin que la méthodologie soit portable entre environnements agentiques (Antigravity, Claude Code, Codex et flux humains), le dépôt fournit cinq paquets \code{SKILL.md} sous \path{.agents/skills/} :
 \begin{enumerate}
@@ -35,7 +35,7 @@ Afin que la méthodologie soit portable entre environnements agentiques (Antigra
   \item \code{organon-ci-eval-harness} — Vérificateur CLI unifié (\code{organon\_ci.py}), évaluations de régression historiques (\code{REV-05}--\code{REV-17}) et modèle de workflow GitHub Actions exécutant les contrôles automatisés sur chaque requête de tirage.
 \end{enumerate}
 
-Pour une revue approfondie avant toute publication majeure, \path{scripts/run_opus_3stage_peer_review.sh} orchestre une \textbf{revue par les pairs structurée en 3 étapes} (Étape~1 : audit mécanique et squelette statistique ; Étape~2 : recalcul à la source et vérification Lean/Mathlib sous la règle~\code{14-2} ; Étape~3 : synthèse d'items numérotés \code{FEEDBACK-REV-*} sans aucune modification autonome de gouvernance).
+Avant une publication, \path{scripts/run_opus_3stage_peer_review.sh} lance trois passes de revue par modèle de langage (Étape~1 : audit épistémique et statistique ; Étape~2 : Lean, code et reproductibilité ; Étape~3 : porte de publication bilingue). Ce sont des revues par modèle, pas une revue par les pairs humaine. Pour la version~1.0.0, le script n'a pas été lancé ; les trois rapports de \path{reviews/} ont été écrits par des sous-agents de l'agent constructeur, et un recalcul extérieur figure dans \path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}.
 
 \subsection{Comment contribuer sur les quatre pistes scientifiques ouvertes}
 
