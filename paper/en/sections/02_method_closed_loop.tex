@@ -1,0 +1,99 @@
+\section{The 6-Stage Closed Adversarial Scientific Loop}
+\label{sec:method}
+
+Conventional single-agent or single-author research pipelines suffer from a fundamental cognitive asymmetry: the builder who designed an experiment remembers every unspoken rationale, subtle filter, and fallback decision, making it extraordinarily difficult to notice silent assumptions in the final report. Organon Biosymbolicum operationalizes an institutional separation of context and authority across four distinct roles (Figure~\ref{fig:architecture}):
+\begin{enumerate}
+  \item \textbf{Elephant Builder (Full-Context Engineering):} Holds full project history, reads all prior numbered review rounds (\code{FEEDBACK-REV-*}), writes deterministic Python or Lean~4 artifacts, generates 100\% data-derived prose directly from serialized JSON payloads, and runs all local mechanical CI gates inside an isolated worktree.
+  \item \textbf{Zero-Context Goldfish Critic (Pre-Push Adversarial Audit):} Inspired by the Elephant--Goldfish model~\cite{elephantgoldfish}, operates as a fresh read-only agent given \emph{zero prior conversation history}---receiving only the candidate diff, raw JSON/PSV payloads, embedded code, and the base branch. It attacks confirmation bias before any commit reaches remote review.
+  \item \textbf{Independent Recomputational Reviewer (Rule~\code{14-2}):} Runs in a separate environment, recomputes every headline statistic directly from source payloads or live public APIs \emph{before} issuing any instruction, independently compiles Lean~4 modules against pinned \code{v4.34.1}, and emits numbered \code{FEEDBACK-REV-*} items.
+  \item \textbf{Human Owner Gate:} Retains exclusive authority over governance, policy, threshold changes, gate modifications, and epistemic tier promotions. Autonomous agents never issue final verdicts or mutate policy on \code{main}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_organon_architecture_en.png}
+  \caption{End-to-end architecture of Organon Biosymbolicum: three technical pillars (\code{OrgaBench}, \code{OrgaCell}, and the Mathlib-style Lean~4 core) coupled to the four-role closed adversarial verification loop (Elephant Builder $\to$ Zero-Context Goldfish Critic $\to$ Independent Recomputational Reviewer under Rule~\code{14-2} $\to$ Human Owner Gate).}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{The Six Mandatory Stages}
+
+Every research deliverable (\code{ext/D<NN>}) follows six deterministic stages designed to make regressions mechanically difficult and epistemic shortcuts immediately visible:
+
+\begin{enumerate}
+  \item \textbf{Stage 0 — Sync and Complete Feedback Ingestion:} Synchronize with \code{origin/main}, read the latest \code{WRITER-INSTRUCTIONS.md} and every \code{FEEDBACK-REV-*} document (checking both merged and unmerged feedback branches), and verify local self-test integrity.
+  \item \textbf{Stage 1 — Design Against the 8-Family Defect Taxonomy:} Before coding, lock predecessor benchmark seeds byte-exact (\code{max $|\Delta| = 0.000000$}), strictly separate falsifiable empirical checks (Part~B1) from algebraic/SMT identities (Part~B2), verify exchangeability units and attainable $p$-value floors, and search \code{origin/main} before naming any arm, model, or theorem.
+  \item \textbf{Stage 2 — Programmatic Execution and Data-Derived Prose:} Execute with \code{PYTHONHASHSEED=0}, explicit deterministic tie-break sort keys, and fixed seeds. Every numerical figure \emph{and} every qualitative descriptor (\code{rejects}, \code{straddles}, \code{on floor}, \code{under-covers}, \code{over-covers}, \code{near-marginal}, \code{vacuous}) is computed by Python conditionals from the reloaded JSON payload, enforcing byte-exact identity:
+  \begin{equation}
+    \code{build\_facts\_markdown(json.loads(saved\_json)) == saved\_facts\_md}.
+  \end{equation}
+  Every diagnostic field stored in JSON must be surfaced in prose; unread diagnostics are a blocking defect (\code{13-21}).
+  \item \textbf{Stage 3 — Accountable Feedback Closure and Evidence-Based Contesting:} Open every facts report with a machine-checkable \code{> **Feedback read:**} line enumerating changed items (with recomputable numbers) and unchanged items (with one-sentence restatement and reason). Reviewers are fallible too: to contest an instruction, a builder must present a deterministic counter-measurement recomputed from committed artifacts or live APIs---never prose rhetoric alone.
+  \item \textbf{Stage 4 — Isolated Worktree, Mechanical Gates, and Zero-Context Goldfish Pass:} Package strictly as 1 scoped branch, 1 commit, and 3 files inside its result directory; pass all mechanical CI gates (\code{organon\_verify.py}, \code{loop\_preflight.py}, ledger/format checks, secret and host-path scans); then invoke the zero-context Goldfish Critic across four orthogonal lenses (Table~\ref{tab:goldfish}) and resolve every \code{[CRITICAL]} finding prior to push.
+  \item \textbf{Stage 5 — Closing Re-Sweep and Bidirectional Rule Evolution:} Independent reviewers must run a closing re-sweep of both remote branches and open PR tip SHAs before finalizing a round (preventing mid-round arrival omissions observed in Rounds~13, 15, and 16), obey Rule~\code{14-2} before writing any instruction, and audit every retraction via \code{git grep} so no stale copy survives in docstrings or tables.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{The four orthogonal adversarial lenses of the Zero-Context Goldfish Critic.}
+  \label{tab:goldfish}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.8cm} P{3.4cm} Y @{}}
+    \toprule
+    \textbf{Lens} & \textbf{Inputs Inspected} & \textbf{Primary Defect Classes Attacked} \\
+    \midrule
+    \textbf{1. Statistical Skeptic} & Raw JSON, PSV, embedded Python & Wrong exchangeability unit (\code{13-16}), target--feature scaling leak (\code{11-5}), omitted \code{F2\_context\_only} complement/worst cell (\code{15-2}), near-marginal conformal width ($W/\text{Marg} \ge 0.90$), Kish $\text{ESS}$ collapse, missing API scope parameters (\code{15-3}). \\
+    \textbf{2. Prose vs.\ Payload Auditor} & \code{*\_facts.md} vs.\ JSON/PSV & Numeric drift between prose and JSON, hard-coded adjectives not derived from JSON, unread JSON diagnostics (\code{13-21}), moving comparators (\code{13-1}), width without coverage (\code{18-2}, \code{19-2}). \\
+    \textbf{3. Formal Naming \& Mathlib} & Embedded \code{.lean}, H1 title, manifest & Rule~\code{17-1}/\code{18-4} naming overclaims (matrix/eigenvalue/cohomology names on \code{Finset}/$\mathbb{R}$ sums), Mathlib4 statement duplicates (\code{13-12}), theorem vs.\ definition conflation (\code{15-4}), \code{shared proof pattern} gaps (\code{19-1}). \\
+    \textbf{4. Scope \& Hygiene Guard} & \code{git diff origin/main...branch} & Out-of-scope file mutations, binary payloads (\code{16-5}), off-\code{main} files listed in \code{Files opened} (\code{10-1}), forbidden overclaim tokens, host-path or credential leaks. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Rule \code{14-2}: Recompute Before Instructing}
+
+A decisive insight from 19 review rounds is that \emph{reviewers are fallible in exactly the same arithmetic and scope ways as builders}. In Round~14 (\code{REV-14}), systematic recomputation disproved four reviewer instructions from Round~13. In response, the protocol institutionalized \textbf{Rule~\code{14-2}}: a reviewer may not file any defect or instruction until the exact numerical comparison, API response, or Lean compilation check has been recomputed directly against \code{origin/main} or the live public endpoint. Immediately in Round~15, enforcing Rule~\code{14-2} intercepted four reviewer near-misses before they ever entered the feedback ledger.
+
+\subsection{The 8-Family Defect Taxonomy and Precision Rules (\code{REV-18}--\code{REV-19})}
+
+Across 133 packages, recurring failures clustered into eight orthogonal defect families: (1)~benchmark comparability and arm naming integrity; (2)~data leakage, scaling isolation, and covariate proxies; (3)~statistical power, exchangeability units, and permutation floors; (4)~conformal efficiency, calibration, and stochastic guard design; (5)~selection transparency and paginated API reproducibility; (6)~Lean~4 formal hygiene and Mathlib deduplication; (7)~data-derived prose interpolation and complete retractions; and (8)~review-loop tooling and shared-resource preconditions.
+
+\begin{rulebox}{Round 18 \& Round 19 Surgical Precision Rules (Mandatory Across All Tracks)}
+\begin{itemize}
+  \item \textbf{\code{18-1} Strongest Comparator First:} Lead every headline with the contrast against the strongest competitive baseline (e.g., lowest Winkler score at nominal coverage); relegate wins over weak baselines to secondary notes.
+  \item \textbf{\code{18-2} \& \code{19-2} Coverage Beside Every Width Claim + Over-Coverage Disclosure:} Never report a conformal interval width advantage without writing \code{(coverage $X$ vs.\ $0.90$)} in the exact same sentence; explicitly flag both under-coverage and conservative over-coverage exceeding $+0.04$ above nominal.
+  \item \textbf{\code{18-3} Effective Sample Unit Beside Every Cell Count:} Pair every cell tally with its true independent observational unit (e.g., \emph{18 cells from 6 patients}, \emph{24 cells from 3 cohorts}, \emph{16 independent human sections}).
+  \item \textbf{\code{18-4} \& \code{19-1} Lean Algebraic Scope \& Shared Proof Pattern:} Explicitly state that finite-sum \code{Finset}/$\mathbb{R}$ Lean~4 theorems are algebraic facts over weighted finite sums---not measure-theoretic conformal or cohomology properties---and classify every high-similarity neighbor explicitly (including \code{shared proof pattern} when proof skeletons recur).
+  \item \textbf{\code{18-5} No Untested Cross-Package Claims:} Frame cross-package contrasts strictly as \emph{patterns to examine} unless formally tested with multiplicity correction.
+  \item \textbf{\code{19-4} Modality-Explicit Gene Disclosure:} Whenever a gene is measured in RNA only and absent from bulk proteomics---specifically \code{PSTK} (\textbf{RNA-only; \code{0/375} in CCLE bulk MS proteomics})---state that modality boundary explicitly beside any proteomics axis (\code{SEPHS2, SEPSECS, TXNRD1, GCLC, GCLM}).
+\end{itemize}
+\end{rulebox}
+
+\subsection{Empirical Evidence of Method Convergence (\code{REV-01}--\code{REV-19})}
+
+Figure~\ref{fig:convergence} and Table~\ref{tab:trajectory} summarize the measurable behavior of the closed adversarial loop across 133 packages and 19 review rounds. During the unclosed baseline (\code{REV-01}--\code{REV-04}), 12 taxonomy defects recurred routinely and Lean duplicate rates reached \code{11/20} (\code{D89}). Once the closed feedback protocol and mechanical gates were institutionalized (\code{REV-05}--\code{REV-15}), recurring defects fell monotonically to \textbf{0} in Round~15. Introducing the Zero-Context Goldfish Critic prior to Waves~35--36 (\code{REV-18}--\code{REV-19}) intercepted \textbf{12 critical defects before push} (6 in Wave~35, 6 in Wave~36), sustaining \textbf{0 recurring regressions} across two consecutive waves while independent \code{v4.34.1} Lean compilation succeeded \code{20/20} on three consecutive modules (\code{D125}, \code{D129}, \code{D133}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig2_loop_convergence_and_examples_en.png}
+  \caption{Empirical convergence of the Organon Biosymbolicum protocol across 133 packages and 19 review rounds. \textbf{Panel~A:} Recurring taxonomy defects (red) and new numbered instructions (blue bars) from \code{REV-05} to \code{REV-19}; Waves~35--36 (\code{R18*}, \code{R19*}) underwent pre-push Zero-Context Goldfish audits (12 criticals intercepted before push), yielding 0 regressions. \textbf{Panel~B:} Cumulative public theorems and lemmas in the Mathlib-style Lean~4 lineage (44 modules, 690 theorems/lemmas, 197 separate definitions) alongside confirmed theorem duplicates dropping from \code{11/20} (\code{D89}) to \code{0/20} (\code{D121}--\code{D133}), with modules \code{\#42}--\code{\#44} independently compiled \code{20/20} clean on pinned \code{v4.34.1}.}
+  \label{fig:convergence}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Evolution of the Organon Biosymbolicum verification loop across 19 review rounds (\code{D01}--\code{D133}).}
+  \label{tab:trajectory}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.5cm} P{1.8cm} P{1.7cm} Y @{}}
+    \toprule
+    \textbf{Phase} & \textbf{Rounds} & \textbf{Packages} & \textbf{Key Empirical Milestone} \\
+    \midrule
+    Unclosed baseline & \code{REV-01}--\code{04} & \code{D01}--\code{D89} & 12 recurring taxonomy defects; up to \code{11/20} Lean duplicates (\code{D89}). \\
+    Loop instantiation & \code{REV-05}--\code{08} & \code{D90}--\code{D105} & \code{Feedback read:} closure + mechanical self-check; wrong permutation null exposed (\code{D102}). \\
+    Neuro-symbolic ML & \code{REV-09}--\code{12} & \code{D106}--\code{D113} & First ML/TDA/OT/conformal tracks; target--feature scaling leak caught (\code{D112}, $|\rho|=0.57$). \\
+    Bidirectional audit & \code{REV-13}--\code{16} & \code{D114}--\code{D121} & Rule~\code{14-2} born after 4 reviewer errors; first 0-regression round (\code{REV-15}); exact $3!=6$ cohort null (\code{D120}); \code{0/20} Lean duplicates (\code{D121}). \\
+    Goldfish + \code{v4.34.1} & \code{REV-17}--\code{19} & \code{D122}--\code{D133} & 12 criticals caught pre-push by Goldfish critic (Waves~35--36); 0 regressions in \code{R18}--\code{R19}; \code{D125}/\code{D129}/\code{D133} independently compiled \code{20/20} on pinned \code{v4.34.1}; precision rules \code{18-1}--\code{19-4}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

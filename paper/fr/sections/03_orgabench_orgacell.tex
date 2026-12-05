@@ -1,0 +1,100 @@
+\section[\code{OrgaBench} et \code{OrgaCell}]{\code{OrgaBench} et \code{OrgaCell} : multi-omique anti-fuites et géométrie spatiale réelle}
+\label{sec:orgabench_orgacell_fr}
+
+La discipline méthodologique doit être encodée directement dans des spécifications de benchmarks exécutables et des invariants de référence. Organon Biosymbolicum structure son infrastructure empirique en deux piles complémentaires : \code{OrgaBench} (multi-omique tabulaire, pharmacogénomique et incertitude conforme) et \code{OrgaCell} (géométrie de transcriptomique spatiale humaine réelle et transport optimal).
+
+\subsection{\code{OrgaBench} : cinq pistes anti-fuites en multi-omique et étalonnage conforme}
+
+\code{OrgaBench} formalise cinq pistes d'évaluation empirique (Tableau~\ref{tab:orgabench_pistes_fr}), accompagnées de vérifications exécutables (\code{orgabench/invariants.py}) qui contrôlent l'honnêteté statistique avant toute génération de rapport.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Les cinq pistes d'\code{OrgaBench} et leurs invariants anti-fuites et statistiques obligatoires.}
+  \label{tab:orgabench_pistes_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{3.1cm} P{3.4cm} Y @{}}
+    \toprule
+    \textbf{Piste} & \textbf{Périmètre de données} & \textbf{Invariants obligatoires} \\
+    \midrule
+    \textbf{T1. Graphes / TDA / OT synthétiques} & Benchmarks simulés à graine fixe (\code{D106}--\code{D118}) & Reproduction exacte du prédécesseur (\code{max $|\Delta|=0$}) ; balise \code{SYNTHETIC/SIMULATED} sur chaque ligne ; comparateurs meilleur bloc ET meilleure variable (\code{14-1}) ; séparation Partie~B1 (falsifiable) vs.\ Partie~B2 (algébrique/SMT). \\
+    \textbf{T2. Étalonnage conforme \code{CCLE} en direct} & Expression \code{CCLE}, protéomique MS, cribles pharmacologiques~\cite{ghandi2019ccle} & Résidualisation multi-axes (\code{Prolif\_6g}, \code{EMT\_6g}, \code{Ribo\_6g}) ; statistiques complètes pour \emph{chaque} composé exclu (\code{13-19}) ; plancher de puissance $1/2^n$ (\code{13-20}) ; couverture à côté de la largeur + Winkler + $W/\text{Marg}$ (\code{18-1}, \code{18-2}, \code{19-2}). \\
+    \textbf{T3. Transfert inter-cohortes (\code{METABRIC}\,$\to$\,\code{CPTAC})} & Sein \code{METABRIC}~\cite{curtis2012metabric}, \code{CPTAC-LUAD}, \code{CPTAC-PAAD} & Normalisation sans fuite \code{features\_only\_within\_sample\_z} (\code{11-5}) ; \code{F2\_context\_only} autonome + complément + pire cellule négative (\code{15-2}) ; permutation exacte $C!=6$ (\code{13-16}) ; journalisation API paginée (\code{15-3}). \\
+    \textbf{T4. Adaptation conforme sous décalage} & Split CP, CQR~\cite{romano2019cqr}, Jackknife+~\cite{barber2021jackknife}, WCP clippé~\cite{tibshirani2019wcp}, ACI~\cite{gibbs2021aci} & Couverture empirique conjointe vs.\ $1-\alpha=0{,}90$, alerte sur-couverture $>+0{,}04$ (\code{19-2}), Kish $\text{ESS}$, saturation au plancher, audit des intervalles infinis, comparateur le plus fort en tête (\code{18-1}). \\
+    \textbf{T5. Contexte multi-organes \code{GTEx v8}} & Atlas public \code{GTEx v8}~\cite{gtex2020} & Séparation stricte des \textbf{52 organes humains natifs} et des \textbf{2 lignées cellulaires cultivées} (\code{Cultured fibroblasts}, \code{EBV-transformed lymphocytes}) ; déclaration de modalité ARN vs.\ protéomique MS (\code{19-4}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Isolation de la normalisation et prévention des fuites cible--variables (\code{11-5})}
+
+La standardisation par échantillon sur l'ensemble d'un profil transcriptomique est répandue, mais lorsque la variable cible $y_i$ est centrée-réduite à l'aide de la même moyenne $\mu_i$ et du même écart-type $\sigma_i$ que le vecteur de prédicteurs $\mathbf{x}_i$, un couplage mathématique crée une prédictibilité artificielle même sous étiquettes permutées (constaté dans \code{D112}, où le contrôle nul a atteint $|\rho|=0{,}57$ et fait chuter la couverture conforme à \code{3/12} cellules). \code{OrgaBench} impose \code{features\_only\_within\_sample\_z} :
+\begin{equation}
+  \tilde{x}_{ij} = \frac{x_{ij} - \bar{x}_i}{s_{x,i} + \varepsilon}, \qquad
+  \tilde{y}_i = \frac{y_i - \bar{y}_{\text{cohorte}}}{s_{y,\text{cohorte}} + \varepsilon},
+\end{equation}
+où $\bar{x}_i, s_{x,i}$ sont calculés \emph{exclusivement sur le bloc de variables d'entrée} $\mathbf{x}_i$ (strictement disjoint de $y_i$), tandis que $\tilde{y}_i$ reste standardisé au niveau de la cohorte. Toute chaîne inter-cohortes doit faire passer \code{F0\_label\_shuffled\_null} et la ligne de base sans modèle par le même chemin exact de découpage et de normalisation afin de vérifier $R^2 \approx 0$ et la couverture nominale.
+
+\subsubsection{Compléments contexte-seul et permutations exactes $C!$ (\code{13-16}, \code{15-2})}
+
+Lorsqu'on prédit des marqueurs immunitaires ou épithéliaux (par exemple \code{CD8A}, \code{CDH1}) à partir de signatures enrichies de covariables immunitaires ou stromales (\code{PTPRC+CD68}, \code{COL1A1+FAP}), ces covariables se comportent souvent comme des quasi-substituts de la cible. \code{OrgaBench} impose donc d'ajuster \code{F2\_context\_only} de façon autonome sur chaque cellule $(\text{cible}, \text{cohorte}, \text{modèle})$, de calculer $\Delta R^2 = R^2_{\text{complet}} - R^2_{\text{contexte}}$ et de publier \emph{dans le même paragraphe} : (i)~le nombre de cellules favorables ($\Delta R^2 > 0$), (ii)~son complément explicite ($\Delta R^2 \le 0$), (iii)~la médiane et l'étendue $[\min,\max]$, et (iv)~l'identité exacte et la paire de $R^2$ bruts de la pire cellule négative.
+
+De même, évaluer une association de décalage sur $C$ cohortes en permutant des cellules modèle--cible individuelles viole l'échangeabilité et surestime la significativité de plusieurs ordres de grandeur. \code{OrgaBench} impose l'énumération exacte des $C!$ permutations de cohortes. Pour $C=3$, il n'existe que $3!=6$ réétiquetages (produisant 3 valeurs distinctes de $|\rho|$ par symétrie de signe) : la valeur $p$ bilatérale exacte appartient donc à $\{2/6, 4/6, 6/6\}$ avec un plancher irréductible de $2/6 = 0{,}3333$, rendant le seuil $\alpha = 0{,}05$ mathématiquement inatteignable (\code{alpha\_005\_unreachable\_at\_3\_cohorts = True}).
+
+\subsubsection{Informativité conforme, sur-couverture et taille d'échantillon effective}
+
+Atteindre une couverture nominale proche de $1-\alpha = 0{,}90$ est trivial si un prédicteur conforme renvoie des intervalles aussi larges que la distribution marginale d'entraînement ; inversement, un intervalle plus étroit est trompeur s'il repose sur une sous-couverture silencieuse. Pour chaque cellule de régression conforme d'intervalles $[\ell_i, u_i]$, \code{OrgaBench} calcule et rapporte conjointement :
+\begin{align}
+  \mathrm{Couv} &= \frac{1}{n}\sum_{i=1}^{n} \mathbf{1}\{y_i \in [\ell_i, u_i]\}, \qquad
+  \frac{W}{\mathrm{Marg}} = \frac{\frac{1}{n}\sum_{i=1}^{n}(u_i - \ell_i)}{Q_{0,95}(y_{\text{train}}) - Q_{0,05}(y_{\text{train}})}, \\
+  \mathrm{Winkler}_\alpha &= \frac{1}{n}\sum_{i=1}^{n}\!\left[(u_i - \ell_i) + \frac{2}{\alpha}(\ell_i - y_i)_+ + \frac{2}{\alpha}(y_i - u_i)_+\right],
+\end{align}
+en signalant $W/\mathrm{Marg} \ge 0{,}90$ comme \code{near\_marginal\_uninformative}, toute cellule de classification avec $\hat{q}=1{,}0$ ou taille d'ensemble égale au nombre de classes comme \code{vacuous\_by\_construction}, et tout bras présentant $|\mathrm{Couv} - 0{,}90| > 0{,}04$ pour divulgation explicite de sous- ou sur-couverture (\code{18-2}, \code{19-2}). Pour la prédiction conforme pondérée (WCP) sous décalage de covariables, nous suivons en outre la taille d'échantillon effective de Kish,
+\begin{equation}
+  \mathrm{ESS} = \frac{\bigl(\sum_{i=1}^{m} w_i\bigr)^2}{\sum_{i=1}^{m} w_i^2},
+\end{equation}
+la proportion de poids saturés au plancher de coupure et le nombre exact d'intervalles infinis.
+
+\subsubsection{Provenance paginée des API publiques (\code{15-3})}
+
+Entre \code{D116} et \code{D120}, des requêtes cBioPortal non paginées avaient silencieusement tronqué \code{1\,528} enregistrements sur \code{51\,528}, et l'omission du paramètre de portée patient basculait par défaut vers le niveau échantillon. \code{OrgaBench} impose une boucle explicite de pagination (\code{pageNumber=0,1,\dots}, \code{pageSize=10000}, clé de portée patient explicite et en-tête \code{User-Agent: Python-urllib/3.11}), en consignant \code{pages\_fetched}, \code{rows\_fetched\_total} et \code{truncated=False} à côté de chaque décompte de lignes en JSON et en prose.
+
+\subsection{\code{OrgaCell} : géométrie spatiale humaine réelle et transport optimal}
+
+Pour dépasser les graphes simulés sans recourir à des données privées, \code{OrgaCell} définit une pile reproductible de géométrie spatiale appliquée à \textbf{trois cohortes publiques de transcriptomique spatiale humaine} couvrant différents organes et résolutions (Tableau~\ref{tab:orgacell_cohortes_fr}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cohortes publiques de transcriptomique spatiale humaine intégrées dans \code{OrgaCell}.}
+  \label{tab:orgacell_cohortes_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.4cm} P{2.8cm} P{2.8cm} Y @{}}
+    \toprule
+    \textbf{Organe / Tissu} & \textbf{Accès public} & \textbf{Plateforme} & \textbf{Structure expérimentale \& unité de découpage} \\
+    \midrule
+    Sein HER2+ & \code{Zenodo 4751624}~\cite{andersson2021her2} & Spatial Transcriptomics (ST, $100\,\mu\mathrm{m}$) & 8 donneurs humains indépendants ; séparation externe stricte par donneur (\code{outer\_group\_overlap == 0}). \\
+    Métastase hépatique & \code{Zenodo 18306028}~\cite{liver2025zenodo} & 10x Visium ($55\,\mu\mathrm{m}$) & Coupes tissulaires hépatiques humaines multiples ; découpage par coupe/donneur couplé à un audit d'appariement de plateforme. \\
+    Carcinome cutané (cSCC) & \code{NCBI GEO GSE144239}~\cite{ji2020cscc} & Mixte ST ($100\,\mu\mathrm{m}$) \& 10x Visium & Coupes tumorales appariées par patient couvrant les deux technologies, permettant d'isoler directement la confusion de plateforme. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Opérateurs géométriques et topologiques multi-échelles}
+
+Étant donné les coordonnées spatiales $\{\mathbf{p}_u\}_{u=1}^{V} \subset \mathbb{R}^2$ et les profils d'expression $\{\mathbf{f}_u\}_{u=1}^{V} \subset \mathbb{R}^d$ d'une coupe tissulaire, \code{OrgaCell} extrait quatre résumés géométriques déterministes et interprétables :
+\begin{enumerate}
+  \item \textbf{Laplacien de graphe spatial $k$NN :} Construit un graphe symétrique non orienté des $k$ plus proches voisins $G=(V,E)$ muni de poids noyau gaussien ou inverse-distance $w_{uv} \ge 0$, matrice des degrés $D$ et laplacien normalisé $L_{\text{sym}} = I - D^{-1/2}WD^{-1/2}$ mesurant l'autocorrélation spatiale locale et les domaines tissulaires basse fréquence.
+  \item \textbf{Énergie de Dirichlet par cartes de restriction sur arêtes :} Inspirée des faisceaux cellulaires sur graphes (et nommée strictement d'après son opérateur fini sans revendiquer de cohomologie), quantifie le désaccord local entre spots voisins via des cartes linéaires ou diagonales $\rho_{u\to e}, \rho_{v\to e}$ :
+  \begin{equation}
+    \mathcal{E}_{\text{Dir}}(\mathbf{f}; G, \rho) = \frac{1}{2}\sum_{(u,v)\in E} w_{uv}\,\bigl\|\rho_{u\to e}(\mathbf{f}_u) - \rho_{v\to e}(\mathbf{f}_v)\bigr\|_2^2.
+  \end{equation}
+  \item \textbf{Homologie persistante (\code{GUDHI}) :} Calcule les diagrammes de persistance $H_0$ (niches tissulaires connexes) et $H_1$ (boucles et frontières stromales ou immunitaires) via \code{GUDHI 3.13}~\cite{gudhi2014} sur les filtrations spatiales pondérées, résumés par l'entropie de persistance et la persistance totale.
+  \item \textbf{Transport optimal de Gromov--Wasserstein fusionné avec initialisation chaude (\code{POT FGW}) :} Compare la micro-architecture spatiale entre coupes via l'objectif FGW~\cite{vayer2020fgw} couplant dissimilarité de variables $M$ et matrices de distances intra-coupe $(C_1, C_2)$ :
+  \begin{equation}
+    \mathrm{FGW}_{\alpha}(\mu_1, \mu_2) = \min_{\pi \in \Pi(\mu_1,\mu_2)} \left[ (1-\alpha)\langle M, \pi \rangle + \alpha \sum_{i,j,k,\ell} |C_{1,ik} - C_{2,j\ell}|^2 \pi_{ij}\pi_{k\ell} \right].
+  \end{equation}
+  Les solveurs Frank--Wolfe pouvant converger vers un minimum local violant les bornes supérieures d'enveloppe (observé dans \code{D114}), \code{OrgaCell} impose une initialisation chaude \path{ot.gromov.fused_gromov_wasserstein2(..., G0=pi_ref)} à partir d'un couplage de référence $\pi_{\text{ref}}$ et la capture explicite de tout \code{RuntimeWarning}.
+\end{enumerate}
+
+\subsubsection{Contrôles de confusion de plateforme et hygiène de nommage (\code{09-3}, \code{18-3})}
+
+Le transfert spatial inter-organes confond aisément signal biologique et technologie de capture (les spots ST de $100\,\mu\mathrm{m}$ et les spots 10x Visium de $55\,\mu\mathrm{m}$ diffèrent en diamètre, profondeur de capture et densité). \code{OrgaCell} impose trois garde-fous : (i)~des découpages externes strictement groupés par donneur/patient (\code{outer\_group\_overlap == 0}) ; (ii)~des contrôles systématiques \code{within\_section\_z} et appariés par plateforme aux côtés des transferts bruts ; et (iii)~des noms de bras sans collision décrivant uniquement les entrées et la famille de modèles (sans jamais emprunter le nom d'un modèle de fondation non appelé, \code{09-3}), toujours accompagnés du nombre effectif de coupes et de donneurs indépendants (\code{18-3}).

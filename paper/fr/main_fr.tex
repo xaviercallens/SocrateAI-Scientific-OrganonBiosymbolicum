@@ -1,0 +1,265 @@
+\documentclass[10pt,a4paper]{article}
+
+% Typographie & UTF-8 (XeTeX / Tectonic natif)
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.0cm,headheight=24pt,footskip=22pt]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\emergencystretch=2em
+\usepackage{setspace}
+\setstretch{1.05}
+
+% Mathématiques
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% Tableaux, listes, graphiques & couleurs
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{titlesec}
+
+% Palette de couleurs (harmonisée avec paper/figures/)
+\definecolor{orgNavy}{HTML}{1B365D}
+\definecolor{orgBlue}{HTML}{1D4ED8}
+\definecolor{orgTeal}{HTML}{0F766E}
+\definecolor{orgPurple}{HTML}{6D28D9}
+\definecolor{orgAmber}{HTML}{B45309}
+\definecolor{orgRed}{HTML}{B91C1C}
+\definecolor{orgSlate}{HTML}{334155}
+\definecolor{orgLightBg}{HTML}{F8FAFC}
+\definecolor{orgBorder}{HTML}{CBD5E1}
+
+% Hyperliens
+\usepackage[
+  colorlinks=true,
+  linkcolor=orgNavy,
+  citecolor=orgTeal,
+  urlcolor=orgBlue,
+  pdftitle={Organon Biosymbolicum : Protocole neuro-symbolique ouvert, benchmark anti-fuites (OrgaBench), pile géométrique spatiale (OrgaCell) et standard Lean 4 de type Mathlib},
+  pdfauthor={Socrate AI Lab / Contributeurs Organon Biosymbolicum}
+]{hyperref}
+
+% Formatage des sections
+\titleformat{\section}
+  {\large\bfseries\sffamily\color{orgNavy}}
+  {\thesection}{0.7em}{}[\vspace{-0.3em}\color{orgBorder}\titlerule]
+\titleformat{\subsection}
+  {\normalsize\bfseries\sffamily\color{orgSlate}}
+  {\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\small\bfseries\sffamily\color{orgTeal}}
+  {\thesubsubsection}{0.5em}{}
+
+\captionsetup{
+  font={small,sf},
+  labelfont={bf,color=orgNavy},
+  margin=0.4cm
+}
+
+% En-tête & pied de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{orgSlate}\textbf{Organon Biosymbolicum} (v1.0)}
+\fancyhead[R]{\footnotesize\sffamily\color{orgSlate}\nouppercase{\leftmark}}
+\fancyfoot[L]{\footnotesize\sffamily\color{orgSlate}Méthodologie de recherche ouverte (cadre non médical) · Licence MIT}
+\fancyfoot[R]{\footnotesize\sffamily\color{orgSlate}Page \thepage\ sur \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{orgBorder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{orgBorder}\leaders\hrule height \footrulewidth\hfill}}
+
+% Encadrés dédiés
+\newtcolorbox{manifestobox}[1]{
+  breakable,
+  enhanced,
+  colback=orgLightBg,
+  colframe=orgNavy,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{boundarybox}[1]{
+  enhanced,
+  colback=red!3!white,
+  colframe=orgRed,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+\newtcolorbox{rulebox}[1]{
+  breakable,
+  enhanced,
+  colback=teal!4!white,
+  colframe=orgTeal,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt
+}
+
+% Blocs de code
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{orgLightBg},
+  frame=single,
+  rulecolor=\color{orgBorder},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=4pt,
+  xrightmargin=4pt
+}
+
+% Listes & tableaux compacts
+\setlist[itemize]{itemsep=2pt,topsep=4pt,leftmargin=1.4em}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt,leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Macro code en ligne
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ==================== PAGE DE TITRE / EN-TÊTE ====================
+\thispagestyle{plain}
+\noindent{\color{orgNavy}\rule{\linewidth}{2.2pt}}
+\vspace{0.45em}
+
+\begin{center}
+  {\LARGE\bfseries\sffamily\color{orgNavy} Organon Biosymbolicum}\\[0.45em]
+  {\large\sffamily\color{orgSlate} Un protocole neuro-symbolique ouvert, un benchmark anti-fuites (\code{OrgaBench}),\\
+  une pile géométrique spatiale (\code{OrgaCell}) et un standard de formalisation\\
+  Lean~4 de type Mathlib pour la biologie computationnelle}\\[0.9em]
+  {\normalsize\sffamily\textbf{Socrate AI Lab / Contributeurs Organon Biosymbolicum}}\\[0.25em]
+  {\small\sffamily\color{orgSlate} Livre blanc de proposition scientifique ouverte — Version 1.0 · 5 décembre 2026}\\[0.2em]
+  {\small\sffamily\href{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}{\code{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}} · Licence : MIT}
+\end{center}
+\vspace{0.25em}
+\noindent{\color{orgBorder}\rule{\linewidth}{0.8pt}}
+\vspace{0.5em}
+
+% ==================== SECTIONS MODULAIRES ====================
+\input{sections/01_resume_manifeste}
+
+\clearpage
+\begin{tcolorbox}[colback=orgLightBg,colframe=orgBorder,boxrule=0.5pt,arc=2pt,left=10pt,right=10pt,top=4pt,bottom=4pt]
+  \small
+  \tableofcontents
+\end{tcolorbox}
+\vspace{0.6em}
+
+\input{sections/02_methode_boucle_fermee}
+\input{sections/03_orgabench_orgacell}
+\input{sections/04_standard_lean4_mathlib}
+\input{sections/05_resultats_illustratifs_modestie}
+\input{sections/06_reproductibilite_gouvernance_feuille_de_route}
+
+% ==================== RÉFÉRENCES ====================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{2pt}
+\bibitem{vovk2005}
+V.~Vovk, A.~Gammerman et G.~Shafer,
+\emph{Algorithmic Learning in a Random World},
+Springer, New York, 2005.
+
+\bibitem{romano2019cqr}
+Y.~Romano, E.~Patterson et E.~J.~Cand\`es,
+«~Conformalized Quantile Regression~»,
+dans \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~32, 2019.
+
+\bibitem{barber2021jackknife}
+R.~F.~Barber, E.~J.~Cand\`es, A.~Ramdas et R.~J.~Tibshirani,
+«~Predictive Inference with the Jackknife+~»,
+\emph{The Annals of Statistics}, vol.~49, n\textsuperscript{o}~1, p.~486--507, 2021.
+
+\bibitem{tibshirani2019wcp}
+R.~J.~Tibshirani, R.~F.~Barber, E.~J.~Cand\`es et A.~Ramdas,
+«~Conformal Prediction Under Covariate Shift~»,
+dans \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~32, 2019.
+
+\bibitem{gibbs2021aci}
+I.~Gibbs et E.~Cand\`es,
+«~Adaptive Conformal Inference Under Distribution Shift~»,
+dans \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~34, 2021.
+
+\bibitem{vayer2020fgw}
+T.~Vayer, L.~Chapel, R.~Flamary, R.~Tavenard et N.~Courty,
+«~Fused Gromov--Wasserstein Distance for Structured Objects~»,
+\emph{Algorithms}, vol.~13, n\textsuperscript{o}~9, art.~212, 2020. (Implémenté dans \code{POT 0.9.7}.)
+
+\bibitem{gudhi2014}
+C.~Maria, J.-D.~Boissonnat, M.~Glisse et M.~Yvinec,
+«~The GUDHI Library: Simplicial Complexes and Persistent Homology~»,
+dans \emph{Mathematical Software -- ICMS 2014}, LNCS 8592, p.~167--174, Springer, 2014.
+
+\bibitem{lean4mathlib}
+The mathlib Community,
+«~The Lean Mathematical Library~»,
+dans \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP)}, p.~367--381, 2020 ; écosystème de formalisation Lean~4 (\code{leanprover/lean4}).
+
+\bibitem{andersson2021her2}
+A.~Andersson et~al.,
+«~Spatial deconvolution of HER2-positive breast tumors reveals novel intercellular relationships~»,
+\emph{Nature Communications}, vol.~12, art.~6012, 2021. Jeu spatial public : \code{Zenodo 4751624}.
+
+\bibitem{ji2020cscc}
+A.~L.~Ji et~al.,
+«~Multimodal Analysis of Composition and Spatial Architecture in Human Squamous Cell Carcinoma~»,
+\emph{Cell}, vol.~182, n\textsuperscript{o}~2, p.~497--514, 2020. Jeu spatial public : \code{NCBI GEO GSE144239}.
+
+\bibitem{liver2025zenodo}
+Jeu public de transcriptomique spatiale 10x Visium sur métastases hépatiques humaines,
+\code{Zenodo 18306028}, dépôt en libre accès.
+
+\bibitem{gtex2020}
+The GTEx Consortium,
+«~The GTEx Consortium atlas of genetic regulatory effects across human tissues~»,
+\emph{Science}, vol.~369, n\textsuperscript{o}~6509, p.~1318--1330, 2020 (\code{GTEx v8} : 52 organes natifs et 2 lignées cellulaires cultivées).
+
+\bibitem{ghandi2019ccle}
+M.~Ghandi et~al.,
+«~Next-generation characterization of the Cancer Cell Line Encyclopedia~»,
+\emph{Nature}, vol.~569, p.~503--508, 2019 (\code{CCLE} multi-omique et protéomique MS en masse).
+
+\bibitem{curtis2012metabric}
+C.~Curtis et~al.,
+«~The genomic and transcriptomic architecture of 2,000 breast tumours reveals novel subgroups~»,
+\emph{Nature}, vol.~486, p.~346--352, 2012 (\code{METABRIC}, consulté via l'API cBioPortal) ;
+associé aux cohortes protéogénomiques publiques CPTAC-LUAD et CPTAC-PAAD.
+
+\bibitem{mishima2026cell}
+E.~Mishima et M.~Conrad,
+«~Selenocysteine biosynthesis, PSTK regulation, and redox vulnerability pathways~»,
+\emph{Cell}, décembre 2026 (axe de référence exploratoire pour l'étude de cas génératrice d'hypothèses).
+
+\bibitem{elephantgoldfish}
+Google Open Source,
+\emph{Elephant--Goldfish Model: Independent Context-Isolated Code Review Architecture},
+\code{github.com/google/elephant-goldfish-model}, 2025--2026.
+
+\end{thebibliography}
+
+\end{document}

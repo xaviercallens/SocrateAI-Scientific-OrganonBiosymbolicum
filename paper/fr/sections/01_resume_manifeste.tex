@@ -1,0 +1,56 @@
+\section{Résumé, manifeste et périmètre scientifique}
+\label{sec:manifeste}
+
+\begin{manifestobox}{Thèse centrale — La méthode prime sur les résultats}
+\textbf{Organon Biosymbolicum} est un protocole scientifique ouvert, une spécification de benchmark anti-fuites (\code{OrgaBench}), une pile de géométrie tissulaire spatiale (\code{OrgaCell}) et un standard de formalisation Lean~4 de type Mathlib (\code{OrganonBio}) pour la biologie computationnelle. Sa thèse directrice inverse délibérément la hiérarchie habituelle des publications d'apprentissage automatique : \emph{la méthode de vérification importe davantage que tout résultat empirique isolé.} Toutes les analyses biologiques et pharmacogénomiques citées dans ce livre blanc sont présentées avec une stricte modestie scientifique, à titre d'exemples illustratifs du comportement du protocole face aux facteurs de confusion, aux décalages de distribution et aux contrôles négatifs — jamais comme des découvertes définitives, des conclusions figées ni des recommandations médicales.
+\end{manifestobox}
+
+\subsection{Résumé}
+
+La biologie computationnelle contemporaine associe de plus en plus l'apprentissage profond de représentations, le transfert multi-omique, la transcriptomique spatiale, la quantification d'incertitude conforme et la génération automatisée de code. Pourtant, la fiabilité empirique peine à suivre la complexité croissante des modèles. Aussi bien dans les chaînes analytiques publiées que dans les flux de recherche assistés par agents, quatre modes de défaillance récurrents érodent silencieusement la crédibilité scientifique : (i)~des fuites de données subtiles par normalisation conjointe variables--cible ou chevauchement de donneurs ; (ii)~des comparateurs faibles ou mouvants qui dissimulent des modèles à gain nul ; (iii)~une inférence statistique ou conforme évaluée à la mauvaise unité d'échangeabilité, ou produisant des intervalles aussi larges qu'une bande marginale sans modèle ; et (iv)~des affirmations de vérification formelle dont les noms de théorèmes ou la prose outrepassent ce que les objets de preuve établissent réellement.
+
+Pour répondre méthodiquement à ces vulnérabilités structurelles, nous proposons \textbf{Organon Biosymbolicum} : une méthodologie neuro-symbolique ouverte et modulaire, éprouvée sur \textbf{133 paquets atomiques de recherche (\code{D01}--\code{D133})} et \textbf{19 tours de revue indépendants numérotés (\code{REV-01}--\code{REV-19})}. Son architecture articule quatre piliers complémentaires :
+\begin{enumerate}
+  \item \textbf{Une boucle de revue adversariale fermée en 6 étapes}, associant un constructeur à contexte complet (\emph{Éléphant}), un critique à contexte nul (\emph{Goldfish}), un relecteur indépendant soumis à la règle~\code{14-2} (\emph{recalculer chaque chiffre à la source avant d'émettre la moindre instruction}) et un verrou de gouvernance humain. Sur les vagues~35--36 (\code{REV-18}--\code{REV-19}), ce protocole a ramené les défauts récurrents de 12 à \textbf{0} sur plusieurs tours consécutifs et intercepté \textbf{12 défauts critiques consignés par l'audit Goldfish avant publication}.
+  \item \textbf{\code{OrgaBench}}, une spécification en cinq pistes anti-fuites et une suite d'invariants exécutables couvrant les benchmarks synthétiques de graphes multi-échelles, l'étalonnage conforme pharmacogénomique en direct sur \code{CCLE}, le transfert inter-cohortes \code{METABRIC}\,$\to$\,\code{CPTAC} et le profilage des organes natifs \code{GTEx v8}. Elle impose la normalisation sans fuite des seules variables (\code{features\_only\_within\_sample\_z}), les lignes de base contexte-seul (\code{F2\_context\_only}), les permutations exactes $C!$ à la bonne unité d'échangeabilité et l'audit conjoint couverture--largeur.
+  \item \textbf{\code{OrgaCell}}, une pile de géométrie spatiale opérant sur des cohortes publiques réelles de tissus humains (\code{Zenodo 4751624} cancer du sein HER2+, \code{Zenodo 18306028} métastases hépatiques, \code{NCBI GEO GSE144239} carcinome épidermoïde cutané), combinant laplaciens spatiaux $k$NN, énergie de Dirichlet par cartes de restriction sur arêtes, homologie persistante (\code{GUDHI}), transport optimal de Gromov--Wasserstein fusionné avec initialisation chaude (\code{POT FGW}) et contrôles stricts de confusion de plateforme.
+  \item \textbf{\code{OrganonBio}}, une lignée composable de modules Lean~4 de style Mathlib (\textbf{44 modules}, \textbf{690 théorèmes et lemmes publics}, \textbf{197 définitions publiques distinctes}), régie par la recherche dans Mathlib4 par énoncé, l'audit top-3 uniforme au seuil \code{0,40} à deux colonnes, l'honnêteté stricte de nommage \code{Finset}/$\mathbb{R}$ et la compilation indépendante sur \code{leanprover/lean4:v4.34.1} (\code{D125}, \code{D129} et \code{D133} compilés \code{20/20} avec axiomes standards propres).
+\end{enumerate}
+
+En publiant le protocole, la taxonomie des défauts, les vérificateurs d'invariants, les compétences portables multi-agents, le guide d'hygiène Lean~4 et ces livres blancs bilingues modulaires sous licence MIT, nous invitons biologistes computationnels, statisticiens et formalisateurs Lean~4 à inspecter, réfuter et enrichir la méthode.
+
+\subsection{Pourquoi la méthode doit précéder les résultats}
+
+En biologie computationnelle assistée par IA, un agent ou une équipe peut produire en quelques heures des dizaines de tableaux plausibles, de valeurs $p$ et de scripts formels. Sans discipline adversariale structurelle, le biais de confirmation s'amplifie rapidement : une normalisation conjointe injecte la variance de la cible dans les prédicteurs (\code{D112}, $|\rho|=0{,}57$ sous étiquettes permutées) ; une permutation anti-conservative au niveau cellule transforme 3 cohortes en un apparent $p = 4{,}12\times 10^{-4}$ (\code{D116}) ; un prédicteur conforme rétrécit ses intervalles en passant silencieusement sous la couverture nominale (\code{D127}) ; ou un lemme Lean sur somme finie emprunte le nom d'un théorème matriciel de perturbation spectrale (\code{D125}).
+
+Organon Biosymbolicum considère \emph{chacune de ces erreurs comme une mesure empirique d'une faille méthodologique}, en tire une contre-mesure mécanique permanente et fait des résultats nuls, des valeurs $p$ détruites et des facteurs de confusion mis au jour des artefacts publiables de premier rang.
+
+\subsection{Niveaux de preuve épistémique (\code{[E0]}--\code{[E3]})}
+
+Chaque résultat chiffré ou artefact logiciel produit selon Organon Biosymbolicum porte un niveau épistémique explicite (Tableau~\ref{tab:niveaux}). Les agents logiciels préparent au plus le niveau \code{[E1]} ; la revue indépendante par recalcul confirme le niveau \code{[E2]} ; aucune chaîne logicielle ne peut seule conférer le niveau \code{[E3]}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Niveaux de preuve épistémique d'Organon Biosymbolicum et autorité de promotion.}
+  \label{tab:niveaux}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{1.3cm} P{2.8cm} Y P{2.8cm} @{}}
+    \toprule
+    \textbf{Niveau} & \textbf{Désignation} & \textbf{Exigence opérationnelle} & \textbf{Autorité} \\
+    \midrule
+    \code{[E0]} & Brouillon exploratoire & Calcul initial, esquisse ou note non vérifiée. N'autorise aucune conclusion externe. & Tout contributeur \\
+    \code{[E1]} & Mécaniquement reproductible & Exécution déterministe (\code{PYTHONHASHSEED=0}), empreintes SHA-256, zéro fuite, contrôles négatifs et compléments publiés, \code{organon\_verify.py} vert. & Constructeur + CI \\
+    \code{[E2]} & Recalculé indépendamment & Chaque statistique clé recalculée à la source par une session indépendante ; modules Lean compilés indépendamment \code{20/20} propres sur \code{v4.34.1}. & Relecteur indépendant \\
+    \code{[E3]} & Confirmation enregistrée / externe & Pré-enregistrement humain explicite et/ou confirmation expérimentale indépendante en laboratoire humide hors logiciel. & Responsable humain + labo externe \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{boundarybox}{Périmètre strict de recherche pure (cadre non médical)}
+Organon Biosymbolicum est \textbf{exclusivement une méthodologie de recherche ouverte, un standard de formalisation mathématique et une plateforme exploratoire de génération d'hypothèses}. Tout contributeur (humain ou agent IA) respecte impérativement :
+\begin{itemize}
+  \item \textbf{Zéro recommandation médicale, diagnostique, thérapeutique, de sécurité ou d'administration} dans le code, les tableaux, les modules Lean, les figures ou le texte.
+  \item \textbf{Zéro donnée individuelle restreinte} (aucune donnée NHANES, aucun dossier patient privé, aucun contournement d'accès) et \textbf{zéro identifiant personnel, courriel, secret ou chemin local hôte} dans tout artefact commité.
+  \item \textbf{Modestie scientifique stricte sur les sorties biologiques :} les études de cas multi-omiques et spatiales de la Section~\ref{sec:illustratif} illustrent le comportement du protocole et formulent des hypothèses ouvertes pour de futurs travaux expérimentaux, jamais des conclusions établies.
+\end{itemize}
+\end{boundarybox}

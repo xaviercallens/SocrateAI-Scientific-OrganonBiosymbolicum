@@ -1,0 +1,61 @@
+\section[Modest Illustrative Case Studies]{Modest Illustrative Case Studies and Open Laboratory Hypotheses}
+\label{sec:illustrative}
+
+\begin{manifestobox}{Epistemic Framing — Illustrations of Method Behavior, Not Final Conclusions}
+The four empirical case studies below are presented with \textbf{strict scientific modesty}. Their purpose is \emph{not} to announce settled biological discoveries or recommend interventions, but to demonstrate how Organon Biosymbolicum behaves on real public data—specifically how it exposes standardization and platform confounders, penalizes under- and over-covering intervals, destroys anti-conservative $p$-values, and distinguishes reproducible exploratory hypotheses (\code{[E1]}/\code{[E2]}) from bench-level confirmation (\code{[E3]}).
+\end{manifestobox}
+
+\subsection{Case Study A: Three-Organ Real Human Spatial Transfer (\code{D122}, \code{D126}, \code{D130})}
+
+To stress-test \code{OrgaCell} beyond synthetic simulations, Waves~34--36 evaluated cross-organ spatial transfer across \textbf{16 independent human tissue sections} spanning three open-access cohorts: HER2+ breast (\code{Zenodo 4751624}, 8 donors, $100\,\mu\mathrm{m}$ ST), liver metastasis (\code{Zenodo 18306028}, 2 sections, $55\,\mu\mathrm{m}$ Visium), and cutaneous squamous cell carcinoma (\code{NCBI GEO GSE144239}, 6 patients: 4 on $100\,\mu\mathrm{m}$ ST and 2 on $55\,\mu\mathrm{m}$ Visium), including patient-grouped grids such as \textbf{18 cells from 6 patients} (reporting effective units beside every cell count per Rule~\code{18-3}).
+
+\paragraph{What the method exposed (expression scaling vs.\ pure geometry, plus over-coverage).}
+Holding the array platform fixed on $100\,\mu\mathrm{m}$ ST alone (8 Breast vs.\ 4 cSCC sections, $C(12,4)=495$ exact relabelings), warm-start \code{POT FGW} under \code{global\_z} yielded a sharp separation ($\Delta = +0.0401$, $p = 0.002020$). Applying \code{OrgaCell}'s mandatory \code{within\_section\_z} sensitivity check to those \emph{same} 12 platform-matched $100\,\mu\mathrm{m}$ ST sections collapsed the contrast cleanly to the null ($\Delta = -0.0010$, $p = 0.498990$). In parallel, the mixed-platform 16-section test moved from $p = 1.0\times 10^{-4}$ (\code{global\_z}) to $p = 0.0204$ (\code{within\_section\_z}, where within-liver dispersion exceeded cross-organ distance), while the same-organ cSCC ST-vs.-Visium test ($4$ vs.\ $2$ sections) was explicitly flagged \code{underpowered\_by\_construction} ($p = 0.600$/$0.400$). Together, these numbers show that separation was driven by tissue-level mean expression rather than pure spatial geometry alone. On cSCC conformal transfer (\code{D130}), all four non-split arms exceeded nominal $0.90$ by $>+0.04$ and are explicitly labeled \textbf{over-cover} per Rule~\code{19-2}: \code{C2} ($0.9417$, Winkler $3.8410$), \code{C3} ($0.9510$, $3.8151$, losing to \code{C2} in 12/18 cells), \code{C4} ($0.9530$), and unclipped \code{C5} ($0.9982$, $21{,}777$ infinite intervals).
+
+\subsection{Case Study B: Live \code{CCLE} Pharmacogenomics and Conformal Calibration (\code{D123}, \code{D127}, \code{D131})}
+
+On live public \code{CCLE} expression, bulk MS proteomics, and drug-response screens~\cite{ghandi2019ccle} ($688$ pan-lineage lines, $10$ wide-range drugs, paginated \code{SAMPLE} $40{,}978$ / \code{PATIENT} $5{,}506$ clinical rows), \code{OrgaBench} evaluated split conformal, CQR~\cite{romano2019cqr}, Jackknife+~\cite{barber2021jackknife}, calibrated Jackknife+ (\code{M9}), leak-free linear CQR (\code{M10}), online ACI (\code{M11a}/\code{M11b})~\cite{gibbs2021aci}, and sequential acquisition (\code{GP-UCB} vs.\ \code{CQR-UCB}), maintaining exact \code{max|Delta|=0.000000} parity across \code{D123}/\code{D127}/\code{D131}.
+
+\paragraph{Empirical confirmation of Rules \code{18-1}, \code{18-2}, and \code{19-3}.}
+Three methodological lessons emerged directly from the audited outputs:
+\begin{itemize}
+  \item \textbf{Self-refutation of under-covering width wins (\code{M8} $\to$ \code{M9} vs.\ \code{M2}, Rule~\code{18-2}):} In \code{D127}, \code{M8\_\allowbreak Jackknife+\_\allowbreak Ridge} narrowed out-of-lineage $W/\text{Marg}$ to $0.8787$ ($9/10$ vs.\ \code{M1}, $q_{\text{BH}}=0.0156$), but \emph{under-covered} at median coverage $0.8868$ vs.\ $0.90$ ($6/10$ drugs below $0.90$). When \code{D131} calibrated \code{M9\_\allowbreak Jackknife+\_\allowbreak CalibAlpha} to restore nominal coverage ($0.9094$ vs.\ $0.90$, $1/10$ below $0.90$), its width widened to $0.9329$ and it lost to strongest nominal baseline \code{M2\_\allowbreak CQR\_\allowbreak QuantileGBR} ($W/\text{Marg}=0.9263$, coverage $0.9039$ vs.\ $0.90$, Winkler $0.6895$ vs.\ $0.6300$, $3/10$ wins, $q_{\text{BH}}=0.1099$).
+  \item \textbf{Leak-free linear CQR (\code{M10}) reported jointly with OOL null (\code{18-1}, \code{18-2}):} After zero-context Goldfish review removed a calibration-fold hyperparameter leak, within-distribution \code{M10} achieved coverage $0.9149$ vs.\ $0.90$ and lowered Winkler vs.\ strongest baseline \code{M2} ($0.5796$ vs.\ $0.6055$, $8/10$ wins, $q_{\text{BH}}=0.0410$), while remaining wider ($W/\text{Marg}=0.9176$ vs.\ \code{M2} $0.8835$, near-marginal $\ge 0.90$). Crucially, under primary \emph{out-of-lineage} shift, \code{M10} was null against \code{M2} (coverage $0.9033$ vs.\ $0.90$, $W/\text{Marg}=0.9283$ vs.\ $0.9263$, Winkler $0.6345$ vs.\ $0.6300$, $5/10$ wins, $q_{\text{BH}}=1.0000$).
+  \item \textbf{Strongest comparator leads sequential acquisition (\code{GP-UCB} vs.\ \code{CQR-UCB}, Rule~\code{18-1}):} Standard \code{GP-UCB\_RBF} outperformed cross-conformal \code{CQR-UCB} on both mean \code{Recall@50} ($0.2874$ vs.\ $0.2314$, \code{CQR-UCB} wins $3/10$) and mean AUC regret ($0.2484$ vs.\ $0.2936$, $q_{\text{BH}}=0.0967$, with $194/500$ GP \code{ConvergenceWarning}s disclosed). Under Rule~\code{18-1}, \code{GP-UCB} leads the headline while \code{CQR-UCB}'s win over random ($10/10$) is relegated to a footnote.
+\end{itemize}
+
+\subsection{Case Study C: Cross-Cohort Shift, Context Baselines, and Negative Findings (\code{D120}, \code{D124}, \code{D128}, \code{D132})}
+
+Evaluating \code{METABRIC} breast transcriptomes~\cite{curtis2012metabric} ($51{,}528$ paginated \code{PATIENT} rows across 6 pages, \code{15-3}) transferred zero-shot to \code{CPTAC-LUAD} ($n=110$) and \code{CPTAC-PAAD} ($n=140$) yielded \textbf{24 evaluation cells from 3 independent cohorts} (\code{18-3}) and supplied four textbook negative findings:
+\begin{enumerate}
+  \item \textbf{Elimination of target--feature scaling leakage (\code{11-5}):} Replacing joint per-sample scaling (\code{D112}, where label-shuffled null returned $|\rho|=0.57$ and \code{3/12} coverage) with \code{features\_only\_within\_sample\_z} restored null $R^2 \approx 0$ and nominal coverage (10--12/12).
+  \item \textbf{Cohort-unit exact permutation floor (\code{13-16}):} In \code{D116} (autophagy \code{CDH1}), a naive cell-level $p = 4.12\times 10^{-4}$ had an exact $3!=6$ cohort-unit value of $2/6 = 0.3333$ (irreducible floor). Applying the exact $3!=6$ test to \code{D120} (hypoxia/glycolysis) converted naive cell-level $p$-values ($0.8409$ stromal, $0.3406$ immune, preserved as \code{anti\_conservative\_reference\_only}) to exact cohort $p = 1.0000$ and $0.6667$, establishing mathematically that $\alpha = 0.05$ is unreachable with $C=3$ cohorts.
+  \item \textbf{Context-only baseline parity, mean--win disagreement, and worst negative cells (\code{15-2}, \code{19-3}):} Across \code{D120}/\code{D124}/\code{D128}/\code{D132}, standalone \code{F2\_context\_only} matched or outperformed the full multi-gene model in \textbf{7--14/24 cells from 3 cohorts} (\code{D120}: 10/24, worst \code{CDH1}/\code{CPTAC\_PAAD} $\Delta=-2.4942$; \code{D124}: 14/24, worst \code{CD8A}/\code{CPTAC\_PAAD} $\Delta=-8.1167$; \code{D128}: 7/24, worst $-1.0697$; \code{D132}: 11/24, where wins $13/24$ disagree with negative mean $\Delta=-0.2031$, worst $-3.4798$).
+  \item \textbf{Clipped-WCP floor saturation and drug-exclusion transparency (\code{13-19}, \code{13-20}):} Under severe shift (\code{AUROC} $\approx 1.0$), unclipped WCP triggered infinite intervals while clipping pinned $99.5$--$100\%$ of calibration weights to the lower floor (floor saturation, not recovered covariate overlap); in parallel, Part~A drug-class audits (\code{D119}/\code{D120}/\code{D124}/\code{D128}/\code{D132}) published full statistics for every excluded compound (\code{13-19}) and flagged $1/2^n \ge 0.05$ classes as \code{underpowered\_by\_construction} (\code{13-20}).
+\end{enumerate}
+
+\subsection{Case Study D: Exploratory Redox \& Selenocysteine Hypothesis Bridge (\code{D132})}
+
+Finally, \code{D132} illustrates how Organon Biosymbolicum frames an \emph{open exploratory hypothesis} (\code{[E1]}/\code{[E2]}) without crossing into premature discovery or medical advice. Motivated by redox biology around \code{NQO1} and the selenocysteine pathway examined by Mishima and Conrad (\emph{Cell}, December 2026)~\cite{mishima2026cell}, the audit analyzed public \code{CCLE} ($375$ MS / $1{,}156$ RNA) and \code{GTEx v8}~\cite{gtex2020} cohorts under strict modality accounting (Rule~\code{19-4}):
+\begin{itemize}
+  \item \textbf{Explicit RNA vs.\ MS proteomics boundary (\code{19-4}):} Every title, table, and sentence labels \code{PSTK} as \textbf{RNA-only (\code{0/375} detected in CCLE bulk MS proteomics)}, separating it from the 5-gene bulk MS axis (\code{SEPHS2}, \code{SEPSECS}, \code{TXNRD1}, \code{GCLC}, \code{GCLM}) and the \code{NQO1} redox anchor.
+  \item \textbf{\code{GTEx v8} 52 native organs vs.\ 2 cultured lines:} Separating the \textbf{52 native human organs} from the \textbf{2 cultured lines} quantified high kidney expression of \code{SEPHS2} (ranks \#3/\#4: $79.2$/$78.5$ TPM) and \code{GPX4} (\#19/\#21) alongside low kidney \code{GCLC} (\#46/\#48), \code{SLC7A11} (\#46/\#47), and RNA-only \code{PSTK} (\#48/\#49), contrasted with \code{NQO1}'s top native upper-GI/endocrine organs (Stomach \#1: $112.8$, Esophagus\_Mucosa \#2: $79.8$, Thyroid \#3: $67.0$ TPM).
+  \item \textbf{Strict hypothesis status (\code{18-5}):} Classified strictly as an \emph{exploratory pattern to examine in future wet-lab studies}; confers zero \code{[E3]} confirmation and implies no diagnostic, therapeutic, or dosing conclusion.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of the four illustrative case studies: effective units, exact negative/confounder findings, and epistemic tier.}
+  \label{tab:case_studies}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.1cm} P{2.5cm} P{2.7cm} Y P{1.4cm} @{}}
+    \toprule
+    \textbf{Case Study} & \textbf{Packages} & \textbf{Effective Unit (\code{18-3})} & \textbf{Illustrative Method Behavior (Modest Framing)} & \textbf{Tier} \\
+    \midrule
+    \textbf{A. 3-Organ Spatial} & \code{D122/126/130} & 16 sections (18 cells / 6 cSCC patients; 8 Breast donors) & Platform-matched $100\,\mu\mathrm{m}$ ST ($p=0.0020$) collapses to null ($p=0.499$) under \code{within\_section\_z}; \code{C2--C5} over-cover ($0.942$--$0.998$, \code{19-2}). & \code{[E2]} \\
+    \textbf{B. \code{CCLE} Conformal} & \code{D123/127/131} & 688 lines / 10 wide-range drugs & \code{M8} under-covers ($0.887$); calibrated \code{M9} ($0.909$) loses to \code{M2} (\code{18-2}); leak-free \code{M10} $q_{\text{BH}}=0.041$ within-dist.\ (null OOL $q=1.0$); \code{GP-UCB} beats \code{CQR-UCB} ($0.287$ vs.\ $0.231$, \code{18-1}). & \code{[E2]} \\
+    \textbf{C. Cross-Cohort Shift} & \code{D120/124/128/132} & 24 cells from 3 cohorts & \code{D116} naive $4.12\times 10^{-4}$ ($\ge 0.333$ floor) led \code{D120} to exact $3!=6$ $p=1.000$; \code{F2\_context\_only} ties/beats full in 7--14/24 cells (worst $-8.12$); WCP floor saturation. & \code{[E2]} \\
+    \textbf{D. Redox Hypothesis} & \code{D132} & \code{CCLE} (375 MS / 1156 RNA) + \code{GTEx v8} (52 native organs) & \code{PSTK} (\textbf{RNA-only; \code{0/375} MS}) beside 5-gene MS axis + \code{NQO1} (Stomach \#1, Esophagus \#2, Thyroid \#3) vs.\ kidney \code{SEPHS2} (\#3/\#4) / low \code{GCLC}: open lab hypothesis only. & \code{[E1]}/\code{[E2]} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

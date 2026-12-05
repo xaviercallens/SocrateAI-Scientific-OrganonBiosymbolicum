@@ -1,0 +1,100 @@
+\section[\code{OrgaBench} and \code{OrgaCell}]{\code{OrgaBench} and \code{OrgaCell}: Anti-Leakage Multi-Omics and Real Spatial Geometry}
+\label{sec:orgabench_orgacell}
+
+Methodological discipline must be encoded directly into executable benchmark specifications and reference invariants. Organon Biosymbolicum divides its empirical infrastructure into two complementary open stacks: \code{OrgaBench} (tabular multi-omics, pharmacogenomics, and conformal uncertainty) and \code{OrgaCell} (real human spatial transcriptomics geometry and optimal transport).
+
+\subsection{\code{OrgaBench}: Five Anti-Leakage Multi-Omics and Conformal Tracks}
+
+\code{OrgaBench} formalizes five empirical evaluation tracks (Table~\ref{tab:orgabench_tracks}), paired with executable reference checks (\code{orgabench/invariants.py}) that enforce statistical honesty prior to report generation.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The five \code{OrgaBench} tracks and their mandatory anti-leakage and statistical invariants.}
+  \label{tab:orgabench_tracks}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{3.1cm} P{3.4cm} Y @{}}
+    \toprule
+    \textbf{Track} & \textbf{Data Scope} & \textbf{Mandatory Invariants} \\
+    \midrule
+    \textbf{T1. Synthetic Graph / TDA / OT} & Fixed-seed simulated benchmarks (\code{D106}--\code{D118}) & Byte-exact predecessor reproduction (\code{max $|\Delta|=0$}); explicit \code{SYNTHETIC/SIMULATED} tag on every row; best-block AND best-single-feature comparators (\code{14-1}); Part~B1 (falsifiable) vs.\ Part~B2 (algebraic/SMT) split. \\
+    \textbf{T2. Live \code{CCLE} Conformal Calibration} & Public \code{CCLE} expression, bulk MS proteomics, drug screens~\cite{ghandi2019ccle} & Multi-axis residualization (\code{Prolif\_6g}, \code{EMT\_6g}, \code{Ribo\_6g}); full stats for \emph{every} excluded drug (\code{13-19}); $1/2^n$ sign-test power floor (\code{13-20}); coverage beside width + Winkler + $W/\text{Marg}$ (\code{18-1}, \code{18-2}, \code{19-2}). \\
+    \textbf{T3. Cross-Cohort Shift (\code{METABRIC}\,$\to$\,\code{CPTAC})} & \code{METABRIC} breast~\cite{curtis2012metabric}, \code{CPTAC-LUAD}, \code{CPTAC-PAAD} & Leak-free \code{features\_only\_within\_sample\_z} (\code{11-5}); standalone \code{F2\_context\_only} + complement + worst negative cell (\code{15-2}); exact $C!=6$ cohort permutation (\code{13-16}); paginated API scope logging (\code{15-3}). \\
+    \textbf{T4. Conformal Shift Adaptation} & Split CP, CQR~\cite{romano2019cqr}, Jackknife+~\cite{barber2021jackknife}, clipped WCP~\cite{tibshirani2019wcp}, ACI~\cite{gibbs2021aci} & Joint empirical coverage vs.\ $1-\alpha=0.90$, over-coverage $>+0.04$ flag (\code{19-2}), Kish $\text{ESS}$, floor-saturation count, infinite-interval audit, strongest comparator first (\code{18-1}). \\
+    \textbf{T5. \code{GTEx v8} Multi-Organ Context} & Public \code{GTEx v8}~\cite{gtex2020} & Strict separation of \textbf{52 native human organs} from \textbf{2 cultured cell lines} (\code{Cultured fibroblasts}, \code{EBV-transformed lymphocytes}); modality-explicit proteomics vs.\ RNA disclosure (\code{19-4}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Scaling Isolation and Target-Leakage Prevention (\code{11-5})}
+
+Per-sample normalization across an entire gene profile is widespread in transcriptomics, yet when a target gene $y_i$ is normalized using the same per-sample mean $\mu_i$ and standard deviation $\sigma_i$ as its predictor vector $\mathbf{x}_i$, a mathematical coupling induces spurious predictability even under randomly permuted labels (observed in \code{D112}, where a label-shuffled null returned $|\rho|=0.57$ and collapsed conformal coverage to \code{3/12} cells). \code{OrgaBench} mandates \code{features\_only\_within\_sample\_z}:
+\begin{equation}
+  \tilde{x}_{ij} = \frac{x_{ij} - \bar{x}_i}{s_{x,i} + \varepsilon}, \qquad
+  \tilde{y}_i = \frac{y_i - \bar{y}_{\text{cohort}}}{s_{y,\text{cohort}} + \varepsilon},
+\end{equation}
+where $\bar{x}_i, s_{x,i}$ are computed \emph{exclusively over the input feature block} $\mathbf{x}_i$ (strictly disjoint from $y_i$), while $\tilde{y}_i$ is standardized at cohort level. Every cross-cohort pipeline must run \code{F0\_label\_shuffled\_null} and the no-model baseline through the identical split and scaling path to verify null $R^2 \approx 0$ and nominal coverage.
+
+\subsubsection{Mandatory Context-Only Complements and Exact $C!$ Permutations (\code{13-16}, \code{15-2})}
+
+When predicting immune or epithelial markers (e.g., \code{CD8A}, \code{CDH1}) from transcriptional signatures augmented with immune/stromal covariates (\code{PTPRC+CD68}, \code{COL1A1+FAP}), covariates alone frequently act as near-proxies for the target. \code{OrgaBench} therefore mandates fitting \code{F2\_context\_only} standalone on every $(\text{target}, \text{cohort}, \text{model})$ cell, defining $\Delta R^2 = R^2_{\text{full}} - R^2_{\text{context}}$, and reporting \emph{in the same paragraph}: (i)~the favorable cell count ($\Delta R^2 > 0$), (ii)~its explicit complement ($\Delta R^2 \le 0$), (iii)~the median and range $[\min,\max]$, and (iv)~the exact identity and raw $R^2$ pair of the single worst negative cell.
+
+Likewise, evaluating cohort-level shift associations over $C$ cohorts by permuting individual model--target cells violates exchangeability and inflates significance by orders of magnitude. \code{OrgaBench} requires exact enumeration over the $C!$ cohort permutations. At $C=3$, there are only $3!=6$ relabelings (yielding 3 distinct $|\rho|$ magnitudes because sign reversal is symmetric), so the exact two-sided $p$-value takes values in $\{2/6, 4/6, 6/6\}$ with an irreducible floor of $2/6 = 0.3333$, making $\alpha = 0.05$ mathematically unreachable (\code{alpha\_005\_unreachable\_at\_3\_cohorts = True}).
+
+\subsubsection{Honest Conformal Informativeness, Over-Coverage, and Effective Sample Size}
+
+Nominal coverage near $1-\alpha = 0.90$ is trivial if a conformal predictor outputs intervals as wide as the unconditional training distribution. Conversely, narrower intervals are misleading if achieved via silent under-coverage. For every regression conformal cell with prediction intervals $[\ell_i, u_i]$, \code{OrgaBench} computes and reports jointly:
+\begin{align}
+  \mathrm{Cov} &= \frac{1}{n}\sum_{i=1}^{n} \mathbf{1}\{y_i \in [\ell_i, u_i]\}, \qquad
+  \frac{W}{\mathrm{Marg}} = \frac{\frac{1}{n}\sum_{i=1}^{n}(u_i - \ell_i)}{Q_{0.95}(y_{\text{train}}) - Q_{0.05}(y_{\text{train}})}, \\
+  \mathrm{Winkler}_\alpha &= \frac{1}{n}\sum_{i=1}^{n}\!\left[(u_i - \ell_i) + \frac{2}{\alpha}(\ell_i - y_i)_+ + \frac{2}{\alpha}(y_i - u_i)_+\right],
+\end{align}
+flagging $W/\mathrm{Marg} \ge 0.90$ as \code{near\_marginal\_uninformative}, any classification cell with $\hat{q}=1.0$ or mean set size equal to the number of classes as \code{vacuous\_by\_construction}, and any arm with $|\mathrm{Cov} - 0.90| > 0.04$ for explicit under- or over-coverage disclosure (\code{18-2}, \code{19-2}). For likelihood-weighted conformal prediction (WCP) under covariate shift, we additionally track Kish's effective sample size,
+\begin{equation}
+  \mathrm{ESS} = \frac{\bigl(\sum_{i=1}^{m} w_i\bigr)^2}{\sum_{i=1}^{m} w_i^2},
+\end{equation}
+together with the fraction of calibration weights saturated on clipping floors and the exact count of infinite intervals.
+
+\subsubsection{Paginated Public API Provenance (\code{15-3})}
+
+During \code{D116}--\code{D120}, unpaginated cBioPortal queries silently dropped \code{1,528} of \code{51,528} records, while omitting the patient-level scope parameter defaulted silently to sample-level rows. \code{OrgaBench} mandates explicit page-loop fetching (\code{pageNumber=0,1,\dots}, \code{pageSize=10000}, explicit patient-level scope key, and \code{User-Agent: Python-urllib/3.11}), logging \code{pages\_fetched}, \code{rows\_fetched\_total}, and \code{truncated=False} directly beside every row count in both JSON and prose.
+
+\subsection{\code{OrgaCell}: Real Human Spatial Geometry and Optimal Transport}
+
+To move beyond synthetic graphs while avoiding private datasets, \code{OrgaCell} defines a reproducible spatial geometry stack evaluated on \textbf{three open-access human spatial transcriptomics cohorts} spanning distinct organs and array resolutions (Table~\ref{tab:orgacell_cohorts}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Public human spatial transcriptomics cohorts integrated into the \code{OrgaCell} reference specification.}
+  \label{tab:orgacell_cohorts}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.4cm} P{2.8cm} P{2.8cm} Y @{}}
+    \toprule
+    \textbf{Organ / Tissue} & \textbf{Public Accession} & \textbf{Platform} & \textbf{Experimental Structure \& Holdout Unit} \\
+    \midrule
+    HER2+ Breast & \code{Zenodo 4751624}~\cite{andersson2021her2} & $100\,\mu\mathrm{m}$ Spatial Transcriptomics (ST) & 8 independent human donors; strict donor-level outer holdout (\code{outer\_group\_overlap == 0}). \\
+    Liver Metastasis & \code{Zenodo 18306028}~\cite{liver2025zenodo} & 10x Visium ($55\,\mu\mathrm{m}$) & Multi-section human hepatic tissue; section/donor holdout paired with platform-matching audit. \\
+    Cutaneous SCC & \code{NCBI GEO GSE144239}~\cite{ji2020cscc} & Mixed ST ($100\,\mu\mathrm{m}$) \& 10x Visium & Patient-matched tumor sections spanning both legacy ST and Visium platforms, enabling direct platform-confounding separation. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Multi-Scale Geometric and Topological Operators}
+
+Given spot coordinates $\{\mathbf{p}_u\}_{u=1}^{V} \subset \mathbb{R}^2$ and expression states $\{\mathbf{f}_u\}_{u=1}^{V} \subset \mathbb{R}^d$ within a tissue section, \code{OrgaCell} extracts four deterministic, interpretable geometric summaries:
+\begin{enumerate}
+  \item \textbf{Spatial $k$NN Graph Laplacian:} Constructs an undirected symmetric $k$-nearest-neighbor graph $G=(V,E)$ with inverse-distance or Gaussian kernel weights $w_{uv} \ge 0$, degree matrix $D$, and normalized Laplacian $L_{\text{sym}} = I - D^{-1/2}WD^{-1/2}$ to quantify local spatial autocorrelation and low-frequency tissue domains.
+  \item \textbf{Edge Restriction-Map Dirichlet Energy:} Inspired by cellular sheaf models on graphs (and named strictly for its finite-sum operator rather than claiming cohomology), measures local misalignment across edges via linear or diagonal restriction maps $\rho_{u\to e}, \rho_{v\to e}$:
+  \begin{equation}
+    \mathcal{E}_{\text{Dir}}(\mathbf{f}; G, \rho) = \frac{1}{2}\sum_{(u,v)\in E} w_{uv}\,\bigl\|\rho_{u\to e}(\mathbf{f}_u) - \rho_{v\to e}(\mathbf{f}_v)\bigr\|_2^2.
+  \end{equation}
+  \item \textbf{Persistent Homology (\code{GUDHI}):} Computes $H_0$ (connected tissue niche persistence) and $H_1$ (loop/ring-like stromal or immune boundary topology) filtration diagrams using \code{GUDHI 3.13}~\cite{gudhi2014} over spatial coordinates weighted by pathway scores, summarized by persistence entropy and total persistence.
+  \item \textbf{Warm-Start Fused Gromov--Wasserstein Optimal Transport (\code{POT FGW}):} Compares spatial micro-architectures across tissue sections by solving the FGW objective~\cite{vayer2020fgw} coupling feature dissimilarity $M$ and intra-section spatial distance matrices $(C_1, C_2)$:
+  \begin{equation}
+    \mathrm{FGW}_{\alpha}(\mu_1, \mu_2) = \min_{\pi \in \Pi(\mu_1,\mu_2)} \left[ (1-\alpha)\langle M, \pi \rangle + \alpha \sum_{i,j,k,\ell} |C_{1,ik} - C_{2,j\ell}|^2 \pi_{ij}\pi_{k\ell} \right].
+  \end{equation}
+  Because conditional-gradient (Frank--Wolfe) FGW solvers can land in suboptimal local minima that violate theoretical upper envelopes (discovered in \code{D114}), \code{OrgaCell} mandates warm-starting \path{ot.gromov.fused_gromov_wasserstein2(..., G0=pi_ref)} from a reference coupling $\pi_{\text{ref}}$ and capturing all \code{RuntimeWarning} emissions explicitly.
+\end{enumerate}
+
+\subsubsection{Platform-Confounding Controls and Naming Hygiene (\code{09-3}, \code{18-3})}
+
+Cross-organ spatial transfer readily conflates biology with capture technology ($100\,\mu\mathrm{m}$ legacy ST spots vs.\ $55\,\mu\mathrm{m}$ 10x Visium spots differ in spot diameter, gene capture depth, and spatial density). \code{OrgaCell} enforces three mandatory safeguards: (i)~strict donor/patient-level outer splits (\code{outer\_group\_overlap == 0}); (ii)~mandatory \code{within\_section\_z} and platform-matched control comparisons alongside raw cross-organ runs; and (iii)~non-colliding arm names describing strictly the input features and model family (never borrowing names of uncalled foundation models, \code{09-3}), always paired with the effective independent section and donor count (\code{18-3}).

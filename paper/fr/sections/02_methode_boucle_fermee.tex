@@ -1,0 +1,99 @@
+\section{La boucle scientifique adversariale fermée en 6 étapes}
+\label{sec:methode}
+
+Les chaînes de recherche menées par un auteur ou un agent unique souffrent d'une asymétrie cognitive fondamentale : le constructeur qui a conçu une expérience garde en mémoire chaque justification implicite, chaque filtre subtil et chaque décision de repli, ce qui lui rend presque invisibles ses propres angles morts dans le rapport final. Organon Biosymbolicum institue une séparation explicite des contextes et des responsabilités entre quatre rôles distincts (Figure~\ref{fig:architecture_fr}) :
+\begin{enumerate}
+  \item \textbf{Agent Éléphant (Constructeur à contexte complet) :} Détient l'historique complet du projet, lit l'ensemble des tours de revue antérieurs (\code{FEEDBACK-REV-*}), rédige des scripts Python ou des modules Lean~4 déterministes, génère une prose intégralement dérivée des fichiers JSON sérialisés et passe toutes les portes mécaniques locales dans un espace de travail isolé.
+  \item \textbf{Critique Goldfish (Audit adversarial à contexte nul) :} Inspiré du modèle Elephant--Goldfish~\cite{elephantgoldfish}, intervient comme un agent neuf en lecture seule privé de \emph{tout historique conversationnel} : il ne reçoit que le diff candidat, les fichiers bruts JSON/PSV, le code embarqué et la branche de référence, afin de débusquer le biais de confirmation avant toute publication distante.
+  \item \textbf{Relecteur indépendant par recalcul (Règle~\code{14-2}) :} Opère dans une session séparée, recalcule chaque statistique clé directement à la source ou via les API publiques \emph{avant} d'émettre la moindre instruction, compile indépendamment les modules Lean~4 sur la version épinglée \code{v4.34.1} et publie des retours numérotés \code{FEEDBACK-REV-*}.
+  \item \textbf{Verrou de gouvernance humain :} Conserve l'autorité exclusive sur l'architecture, la politique, les seuils, les portes de vérification et les promotions de niveau épistémique. Aucun agent autonome n'émet de verdict final ni ne modifie les règles sur \code{main}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig1_organon_architecture_fr.png}
+  \caption{Architecture complète d'Organon Biosymbolicum : trois piliers techniques (\code{OrgaBench}, \code{OrgaCell} et le noyau formel Lean~4 de type Mathlib) couplés à la boucle de vérification adversariale fermée en quatre rôles (Agent Éléphant $\to$ Critique Goldfish à contexte nul $\to$ Relecteur indépendant sous règle~\code{14-2} $\to$ Gouvernance humaine).}
+  \label{fig:architecture_fr}
+\end{figure}
+
+\subsection{Les six étapes obligatoires}
+
+Chaque paquet de recherche (\code{ext/D<NN>}) suit six étapes déterministes conçues pour rendre les régressions mécaniquement difficiles et les raccourcis épistémiques immédiatement détectables :
+
+\begin{enumerate}
+  \item \textbf{Étape 0 — Synchronisation et lecture exhaustive des retours :} Synchroniser avec \code{origin/main}, lire le fichier \code{WRITER-INSTRUCTIONS.md} et chaque \code{FEEDBACK-REV-*} (y compris les branches de retour non encore fusionnées), puis vérifier l'intégrité des autotests locaux.
+  \item \textbf{Étape 1 — Conception face à la taxonomie des 8 familles de défauts :} Avant d'écrire le code, figer à l'octet près les graines et données du benchmark prédécesseur (\code{max $|\Delta| = 0{,}000000$}), séparer strictement les tests empiriques falsifiables (Partie~B1) des identités algébriques/SMT (Partie~B2), vérifier l'unité d'échangeabilité et le plancher atteignable des valeurs $p$, et rechercher toute collision de nom sur \code{origin/main}.
+  \item \textbf{Étape 2 — Exécution programmatique et prose dérivée des données :} Exécuter avec \code{PYTHONHASHSEED=0}, clés de tri déterministes et graines fixes. Chaque nombre \emph{et} chaque qualificatif (\code{rejects}, \code{straddles}, \code{on floor}, \code{under-covers}, \code{over-covers}, \code{near-marginal}, \code{vacuous}) sont produits par branchement Python à partir du JSON relu, en imposant l'égalité exacte octet par octet :
+  \begin{equation}
+    \code{build\_facts\_markdown(json.loads(saved\_json)) == saved\_facts\_md}.
+  \end{equation}
+  Tout diagnostic calculé dans le JSON doit figurer dans le texte ; un diagnostic non lu est un défaut bloquant (\code{13-21}).
+  \item \textbf{Étape 3 — Clôture traçable des retours et contestation chiffrée :} Ouvrir tout rapport de faits par une ligne vérifiable \code{> **Feedback read:**} listant les points modifiés (avec chiffres recalculables) et non modifiés (avec reformulation en une phrase et motif). Le relecteur étant lui aussi faillible, contester une instruction exige une contre-mesure déterministe recalculée à la source, jamais un simple argumentaire textuel.
+  \item \textbf{Étape 4 — Espace isolé, portes mécaniques et audit Goldfish à contexte nul :} Empaqueter strictement en 1 branche ciblée, 1 commit et 3 fichiers dans le répertoire dédié ; passer toutes les portes CI mécaniques (\code{organon\_verify.py}, \code{loop\_preflight.py}, registre, contrôle des secrets et chemins hôtes) ; puis déclencher le Critique Goldfish selon quatre lentilles orthogonales (Tableau~\ref{tab:goldfish_fr}) et corriger chaque point \code{[CRITICAL]} avant le \code{git push}.
+  \item \textbf{Étape 5 — Re-balayage de clôture et évolution bidirectionnelle des règles :} Le relecteur indépendant effectue systématiquement un second balayage des branches distantes et des empreintes SHA des PR ouvertes avant de clore un tour (ce qui a évité d'omettre des arrivées tardives lors des tours~13, 15 et 16), applique la règle~\code{14-2} avant toute instruction et contrôle toute rétractation via \code{git grep}.
+\end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Les quatre lentilles adversariales orthogonales du Critique Goldfish à contexte nul.}
+  \label{tab:goldfish_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.8cm} P{3.4cm} Y @{}}
+    \toprule
+    \textbf{Lentille} & \textbf{Entrées inspectées} & \textbf{Classes de défauts ciblées} \\
+    \midrule
+    \textbf{1. Sceptique statistique} & JSON, PSV et script Python brut & Mauvaise unité d'échangeabilité (\code{13-16}), fuite normalisation cible--variables (\code{11-5}), absence du complément/pire cellule \code{F2\_context\_only} (\code{15-2}), largeur conforme quasi-marginale ($W/\text{Marg} \ge 0{,}90$), effondrement Kish $\text{ESS}$, paramètres de portée API absents (\code{15-3}). \\
+    \textbf{2. Prose vs.\ données brutes} & \code{*\_facts.md} vs.\ JSON/PSV & Écart numérique entre prose et JSON, adjectifs codés en dur non dérivés du JSON, diagnostics JSON non rapportés (\code{13-21}), comparateur mouvant (\code{13-1}), largeur sans couverture (\code{18-2}, \code{19-2}). \\
+    \textbf{3. Nommage Lean \& Mathlib} & Source \code{.lean}, titre H1, manifeste & Sur-affirmations de nommage (\code{17-1}/\code{18-4} : termes matriciels, valeurs propres ou cohomologie sur sommes \code{Finset}/$\mathbb{R}$), doublons d'énoncés Mathlib4 (\code{13-12}), confusion théorèmes/définitions (\code{15-4}), classification \code{shared proof pattern} (\code{19-1}). \\
+    \textbf{4. Périmètre \& hygiène} & \code{git diff origin/main...branch} & Fichiers hors périmètre, archives binaires (\code{16-5}), chemins absents de \code{main} dans \code{Files opened} (\code{10-1}), mots sur-affirmatifs interdits, chemins hôtes ou secrets. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Règle \code{14-2} : recalculer avant d'instruire}
+
+Un enseignement majeur de ces 19 tours de revue est que \emph{les relecteurs commettent exactement les mêmes erreurs arithmétiques ou de périmètre que les constructeurs}. Au tour~14 (\code{REV-14}), le recalcul systématique a réfuté quatre instructions de revue issues du tour~13. Le protocole a donc institutionnalisé la \textbf{règle~\code{14-2}} : un relecteur ne peut émettre aucune instruction ni signaler un défaut avant d'avoir recalculé la comparaison numérique, la réponse d'API ou la compilation Lean directement depuis \code{origin/main} ou l'interface publique. Dès le tour~15, l'application de \code{14-2} a bloqué quatre fausses alertes du relecteur avant leur inscription au registre.
+
+\subsection{Taxonomie des 8 familles de défauts et règles chirurgicales (\code{REV-18}--\code{REV-19})}
+
+Sur 133 paquets, les défaillances récurrentes se sont regroupées en huit familles orthogonales : (1)~comparabilité des benchmarks et intégrité du nommage ; (2)~fuites de données, isolation de la normalisation et variables de contexte ; (3)~puissance statistique, unités d'échangeabilité et planchers de permutation ; (4)~efficacité conforme, étalonnage et gardes stochastiques ; (5)~transparence de sélection et reproductibilité des API paginées ; (6)~hygiène formelle Lean~4 et déduplication Mathlib ; (7)~prose dérivée des données et discipline de rétractation ; et (8)~outillage de boucle et préconditions de ressources partagées.
+
+\begin{rulebox}{Règles de précision des tours 18 et 19 (obligatoires sur toutes les pistes)}
+\begin{itemize}
+  \item \textbf{\code{18-1} Comparateur le plus fort en premier :} Ouvrir tout énoncé principal par le contraste face à la ligne de base compétitive la plus forte (ex.\ plus faible score de Winkler à couverture nominale) ; reléguer en note secondaire les gains sur lignes faibles.
+  \item \textbf{\code{18-2} \& \code{19-2} Couverture à côté de chaque largeur + sur-couverture :} Ne jamais mentionner un gain de largeur conforme sans indiquer \code{(couverture $X$ vs.\ $0{,}90$)} dans la même phrase ; signaler explicitement toute sous-couverture ainsi que toute sur-couverture conservatrice dépassant $+0{,}04$.
+  \item \textbf{\code{18-3} Unité d'échantillonnage effective à côté de chaque décompte de cellules :} Associer chaque nombre de cellules à son unité indépendante réelle (ex.\ \emph{18 cellules issues de 6 patients}, \emph{24 cellules issues de 3 cohortes}, \emph{16 coupes humaines indépendantes}).
+  \item \textbf{\code{18-4} \& \code{19-1} Portée algébrique Lean \& motif de preuve partagé :} Préciser explicitement que les théorèmes Lean~4 \code{Finset}/$\mathbb{R}$ sont des faits algébriques sur des sommes finies pondérées — et non des propriétés de prédiction conforme en théorie de la mesure ni de cohomologie — et classer tout voisin similaire (y compris \code{shared proof pattern}).
+  \item \textbf{\code{18-5} Aucune conclusion inter-paquets non testée :} Formuler tout contraste entre paquets uniquement comme un \emph{motif à examiner} tant qu'un test formel corrigé de multiplicité n'a pas été exécuté.
+  \item \textbf{\code{19-4} Déclaration explicite de modalité génique :} Lorsqu'un gène n'est mesuré qu'en ARN et absent de la protéomique en masse — en particulier \code{PSTK} (\textbf{ARN uniquement ; \code{0/375} en protéomique MS de masse CCLE}) — l'indiquer explicitement aux côtés de l'axe protéomique MS à 5 gènes (\code{SEPHS2, SEPSECS, TXNRD1, GCLC, GCLM}).
+\end{itemize}
+\end{rulebox}
+
+\subsection{Preuve empirique de convergence de la méthode (\code{REV-01}--\code{REV-19})}
+
+La Figure~\ref{fig:convergence_fr} et le Tableau~\ref{tab:trajectoire_fr} résument la dynamique mesurable de la boucle adversariale fermée sur 133 paquets et 19 tours de revue. Durant la phase ouverte initiale (\code{REV-01}--\code{REV-04}), 12 défauts de taxonomie réapparaissaient régulièrement et le taux de doublons Lean atteignait \code{11/20} (\code{D89}). Une fois le protocole fermé et les portes mécaniques en place (\code{REV-05}--\code{REV-15}), les défauts récurrents ont convergé vers \textbf{0} au tour~15. L'introduction du Critique Goldfish à contexte nul avant les vagues~35--36 (\code{REV-18}--\code{REV-19}) a bloqué \textbf{12 défauts critiques avant push} (6 en vague~35, 6 en vague~36), maintenant \textbf{0 régression} sur deux vagues consécutives tout en assurant la compilation indépendante \code{20/20} sur \code{v4.34.1} de trois modules Lean consécutifs (\code{D125}, \code{D129}, \code{D133}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig2_loop_convergence_and_examples_fr.png}
+  \caption{Convergence empirique du protocole Organon Biosymbolicum sur 133 paquets et 19 tours de revue. \textbf{Panneau~A :} Défauts récurrents issus de la taxonomie (rouge) et nouvelles instructions numérotées (barres bleues) de \code{REV-05} à \code{REV-19} ; les vagues~35--36 (\code{R18*}, \code{R19*}) ont bénéficié d'audits Goldfish pré-push (12 critiques bloqués avant push), maintenant 0 régression. \textbf{Panneau~B :} Théorèmes et lemmes publics cumulés dans la lignée Lean~4 de type Mathlib (44 modules, 690 théorèmes/lemmes, 197 définitions distinctes) et chute des doublons confirmés de \code{11/20} (\code{D89}) à \code{0/20} (\code{D121}--\code{D133}), avec compilation indépendante \code{20/20} propre sur \code{v4.34.1} pour les modules \code{\#42}--\code{\#44}.}
+  \label{fig:convergence_fr}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Évolution de la boucle de vérification Organon Biosymbolicum sur 19 tours de revue (\code{D01}--\code{D133}).}
+  \label{tab:trajectoire_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.5cm} P{1.8cm} P{1.7cm} Y @{}}
+    \toprule
+    \textbf{Phase} & \textbf{Tours} & \textbf{Paquets} & \textbf{Jalon empirique majeur} \\
+    \midrule
+    Base ouverte & \code{REV-01}--\code{04} & \code{D01}--\code{D89} & 12 défauts récurrents ; jusqu'à \code{11/20} doublons Lean (\code{D89}). \\
+    Instanciation boucle & \code{REV-05}--\code{08} & \code{D90}--\code{D105} & Clôture \code{Feedback read:} + auto-vérification mécanique ; mauvaise permutation nulle détectée (\code{D102}). \\
+    ML neuro-symbolique & \code{REV-09}--\code{12} & \code{D106}--\code{D113} & Premières pistes ML/TDA/OT/conforme ; fuite normalisation cible--variables captée (\code{D112}, $|\rho|=0{,}57$). \\
+    Audit bidirectionnel & \code{REV-13}--\code{16} & \code{D114}--\code{D121} & Naissance de la règle~\code{14-2} après 4 erreurs de revue ; premier tour à 0 régression (\code{REV-15}) ; permutation exacte $3!=6$ (\code{D120}) ; \code{0/20} doublons Lean (\code{D121}). \\
+    Goldfish + \code{v4.34.1} & \code{REV-17}--\code{19} & \code{D122}--\code{D133} & 12 critiques bloqués avant push par Goldfish (vagues~35--36) ; 0 régression en \code{R18}--\code{R19} ; \code{D125}/\code{D129}/\code{D133} compilés indépendamment \code{20/20} sur \code{v4.34.1} ; règles \code{18-1}--\code{19-4}. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

@@ -1,0 +1,56 @@
+\section{Abstract, Manifesto, and Research Scope}
+\label{sec:manifesto}
+
+\begin{manifestobox}{Core Thesis — Method Precedes Results}
+\textbf{Organon Biosymbolicum} is an open scientific protocol, anti-leakage benchmark specification (\code{OrgaBench}), spatial tissue geometry stack (\code{OrgaCell}), and Mathlib-style Lean~4 formalization standard (\code{OrganonBio}) for computational biology. Its central thesis is deliberately inverted relative to conventional machine-learning papers: \emph{the verification method is more important than any single empirical result.} All biological and pharmacogenomic analyses presented in this proposal are offered with strict scientific modesty as illustrative demonstrations of how the protocol behaves under real confounders, distribution shifts, and negative controls---never as final discoveries, medical recommendations, or settled conclusions.
+\end{manifestobox}
+
+\subsection{Abstract}
+
+Modern computational biology increasingly couples deep representation learning, multi-omics transfer, spatial transcriptomics, conformal uncertainty quantification, and automated code generation. Yet empirical reliability has struggled to keep pace with model complexity. Across published pipelines and AI-assisted research workflows alike, four recurring failure modes quietly erode scientific credibility: (i)~subtle data leakage through joint feature--target scaling or donor overlap; (ii)~weak or shifting baseline comparators that mask zero-gain models; (iii)~conformal or statistical inference evaluated at the wrong exchangeability unit or yielding intervals as wide as a no-model marginal band; and (iv)~formal verification claims whose theorem names or prose overstate what the underlying proof objects actually establish.
+
+To address these structural vulnerabilities systematically, we propose \textbf{Organon Biosymbolicum}: a modular, open-source neuro-symbolic methodology tested across \textbf{133 atomic research packages (\code{D01}--\code{D133})} and \textbf{19 numbered independent review rounds (\code{REV-01}--\code{REV-19})}. The architecture integrates four interlocking pillars:
+\begin{enumerate}
+  \item \textbf{A 6-Stage Closed Adversarial Peer-Review Loop} pairing a full-context \emph{Elephant} builder with a zero-context \emph{Goldfish} critic, an independent recomputational reviewer bound by Rule~\code{14-2} (\emph{recompute every figure at source before writing a single instruction}), and an explicit Human Owner Gate. Across Waves~35--36 (\code{REV-18}--\code{REV-19}), this protocol reduced recurring defects from 12 to \textbf{0} across consecutive rounds and intercepted \textbf{12 writer/Goldfish-logged critical defects before push}.
+  \item \textbf{\code{OrgaBench}}, a five-track anti-leakage benchmark and invariant suite spanning synthetic multi-scale graph benchmarks, live \code{CCLE} pharmacogenomic conformal calibration, cross-cohort \code{METABRIC}\,$\to$\,\code{CPTAC} transfer, and \code{GTEx v8} native-organ profiling, enforcing leak-free feature-only scaling (\path{features_only_within_sample_z}), mandatory context-only baselines (\code{F2\_context\_only}), exact $C!$ exchangeability-unit permutations, and joint coverage-plus-width auditing.
+  \item \textbf{\code{OrgaCell}}, a spatial transcriptomics geometry stack operating on public human tissue cohorts (\code{Zenodo 4751624} HER2+ breast, \code{Zenodo 18306028} liver metastasis, \code{NCBI GEO GSE144239} cutaneous squamous cell carcinoma) combining spatial $k$NN Laplacians, edge restriction-map Dirichlet energy, persistent homology (\code{GUDHI}), warm-start Fused Gromov--Wasserstein optimal transport (\code{POT}), and platform-matched confounding controls.
+  \item \textbf{\code{OrganonBio}}, a composable Mathlib-style Lean~4 library lineage (\textbf{44 modules}, \textbf{690 public theorems and lemmas}, \textbf{197 public definitions}) governed by statement-level Mathlib4 search, uniform \code{0.40} top-3 dual-column similarity auditing, strict \code{Finset}/$\mathbb{R}$ naming honesty, and independent compilation on pinned \code{leanprover/lean4:v4.34.1} (\code{D125}, \code{D129}, and \code{D133} compiled \code{20/20} with clean standard axioms).
+\end{enumerate}
+
+By releasing the protocol, defect taxonomy, reference invariant checks, portable multi-agent skills, Lean~4 hygiene guide, and modular bilingual whitepapers under the MIT license, we invite computational biologists, statisticians, and Lean~4 formalizers to inspect, falsify, and extend the method.
+
+\subsection{Why Method Must Precede Results}
+
+In AI-assisted computational biology, an agent or research team can generate dozens of plausible-looking tables, $p$-values, and formal scripts in an afternoon. Without adversarial structural discipline, confirmation bias compounds rapidly: a scaling choice leaks target variance into features (\code{D112}, $|\rho|=0.57$ on a label-shuffled null); an anti-conservative cell-level permutation turns 3 cohorts into an apparent $p = 4.12\times 10^{-4}$ (\code{D116}); a conformal predictor narrows intervals only by silently dropping below nominal coverage (\code{D127}); or a finite-sum Lean lemma borrows the name of a matrix perturbation theorem (\code{D125}).
+
+Organon Biosymbolicum treats \emph{every such failure as an empirical measurement of methodological weakness}, codifies a permanent mechanical countermeasure, and makes negative findings, destroyed $p$-values, and exposed confounders first-class publishable artifacts.
+
+\subsection{Epistemic Evidence Tiers (\code{[E0]}--\code{[E3]})}
+
+Every quantitative claim or software artifact produced under the Organon Biosymbolicum protocol carries an explicit epistemic evidence tier (Table~\ref{tab:tiers}). Software agents may prepare artifacts up to \code{[E1]}; independent recomputational review may confirm \code{[E2]}; no software pipeline alone can confer \code{[E3]}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Organon Biosymbolicum epistemic evidence tiers and promotion authority.}
+  \label{tab:tiers}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{1.0cm} P{2.6cm} Y P{2.6cm} @{}}
+    \toprule
+    \textbf{Tier} & \textbf{Designation} & \textbf{Operational Requirement} & \textbf{Authority} \\
+    \midrule
+    \code{[E0]} & Exploratory draft & Initial computation, sketch, or unverified note. Licenses no external conclusion. & Any contributor \\
+    \code{[E1]} & Mechanically reproducible & Deterministic run (\code{PYTHONHASHSEED=0}), SHA-256 provenance, zero leakage, negative controls and complements published, passing \code{organon\_verify.py}. & Builder + CI gates \\
+    \code{[E2]} & Independently recomputed & Every headline statistic independently recomputed from committed payloads or live public APIs by a separate session; Lean modules independently compiled \code{20/20} clean on pinned \code{v4.34.1}. & Independent reviewer \\
+    \code{[E3]} & Registered / external confirmation & Explicit human pre-registration and/or independent wet-lab bench confirmation outside software. Unreachable by automated code alone. & Human owner + external lab \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{boundarybox}{Strict Non-Medical Research-Only Boundary}
+Organon Biosymbolicum is \textbf{exclusively an open research methodology, formal mathematics standard, and exploratory hypothesis-generation platform}. Every contributor (human or AI agent) strictly enforces:
+\begin{itemize}
+  \item \textbf{Zero medical, diagnostic, therapeutic, safety, or administration recommendations} anywhere in code, tables, Lean modules, figures, or prose.
+  \item \textbf{Zero restricted individual-level data} (no NHANES, no private patient records, no paywall bypasses) and \textbf{zero personal identifiers, emails, secrets, or local host paths} in any committed artifact.
+  \item \textbf{Strict scientific modesty on biological outputs:} all empirical multi-omics and spatial case studies in Section~\ref{sec:illustrative} illustrate protocol behavior and open laboratory hypotheses for future bench study, never settled medical or biological conclusions.
+\end{itemize}
+\end{boundarybox}

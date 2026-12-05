@@ -1,0 +1,29 @@
+# Organon Biosymbolicum repository .gitignore
+# Lean 4 / Lake build artifacts
+lean/.lake/
+lean/lake-manifest.json
+.lake/
+
+# Python bytecode & virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# LaTeX build intermediates (compiled PDFs in paper/{en,fr}/ are intentionally tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~

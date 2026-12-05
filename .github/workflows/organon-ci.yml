@@ -1,0 +1,77 @@
+name: Organon Biosymbolicum Verification CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONHASHSEED: "0"
+
+jobs:
+  verify:
+    name: Zero-Network Protocol, Invariants, Lean Hygiene & Skills CI
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run organon_verify self-tests
+        run: python3 -B -P scripts/organon_verify.py --selftest
+
+      - name: Run OrgaBench invariants selftest
+        run: python3 -B -P orgabench/invariants.py --selftest
+
+      - name: Run OrgaCell spatial pipeline selftest
+        run: python3 -B -P orgacell/spatial_pipeline_spec.py --selftest
+
+      - name: Run Lean similarity auditor selftest
+        run: python3 -B -P lean/scripts/lean_similarity_audit.py --selftest
+
+      - name: Lint all portable skills (--strict-portable) & run evals
+        run: |
+          python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
+            --lint-skills .agents/skills --strict-portable --repo . --run-evals
+
+      - name: Run unified repository hygiene, Lean checksum & LaTeX verification gate
+        run: python3 -B -P scripts/organon_verify.py --check-repo --skip-selftests
+
+  lean-build:
+    name: Independent Lean 4 (v4.34.1) Kernel Build & Axiom Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan & pinned Lean toolchain
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          build-args: ""
+
+      - name: Verify #print axioms purity on all OrganonBio public theorems
+        working-directory: lean
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, subprocess, sys
+          for lf in sorted(pathlib.Path("OrganonBio").glob("*.lean")):
+              src = lf.read_text(encoding="utf-8")
+              ns = re.search(r"^namespace\s+([A-Za-z0-9_.]+)", src, re.M).group(1)
+              thms = re.findall(r"^(?:theorem|lemma)\s+([A-Za-z0-9_']+)", src, re.M)
+              tmp = pathlib.Path(f"/tmp/ci_axioms_{lf.stem}.lean")
+              tmp.write_text(src + "\n" + "\n".join(f"#print axioms {ns}.{t}" for t in thms) + "\n", encoding="utf-8")
+              proc = subprocess.run(["lake", "env", "lean", str(tmp)], capture_output=True, text=True, check=False)
+              out = proc.stdout + proc.stderr
+              if proc.returncode != 0 or "sorryAx" in out or out.count("depends on axioms:") != len(thms):
+                  print(out)
+                  sys.exit(1)
+              print(f"AXIOMS_CLEAN: {lf} ({len(thms)}/{len(thms)} theorems)")
+          PY

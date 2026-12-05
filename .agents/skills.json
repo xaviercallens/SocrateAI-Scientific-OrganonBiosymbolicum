@@ -1,0 +1,37 @@
+{
+  "schema_version": "organon.skills.v1",
+  "repository": "SocrateAI-Scientific-OrganonBiosymbolicum",
+  "skills_root": ".agents/skills",
+  "skills": [
+    {
+      "name": "closed-loop-peer-review",
+      "path": ".agents/skills/closed-loop-peer-review/SKILL.md",
+      "category": "protocol",
+      "description": "6-stage bidirectional Writer-Reviewer closed-loop methodology, Rule 14-2 recomputation, atomic wave push, and evidence-based contesting."
+    },
+    {
+      "name": "elephant-goldfish-critic",
+      "path": ".agents/skills/elephant-goldfish-critic/SKILL.md",
+      "category": "audit",
+      "description": "Zero-context independent Goldfish critic isolating pre-push review from builder conversation history across 4 adversarial lenses."
+    },
+    {
+      "name": "lean4-formal-hygiene",
+      "path": ".agents/skills/lean4-formal-hygiene/SKILL.md",
+      "category": "formal-verification",
+      "description": "Mathlib-style Lean 4 formalization hygiene: statement-level Mathlib4 grep (13-12), uniform 0.40 top-3 dual-column audit (13-13), shared proof pattern (19-1), and 17-1 naming honesty."
+    },
+    {
+      "name": "neurosymbolic-ml-rigor",
+      "path": ".agents/skills/neurosymbolic-ml-rigor/SKILL.md",
+      "category": "benchmarks",
+      "description": "Anti-leakage multi-omics, conformal efficiency, GUDHI persistent homology, warm-start POT FGW, and LODO/LOPO spatial transcriptomics invariants."
+    },
+    {
+      "name": "organon-ci-eval-harness",
+      "path": ".agents/skills/organon-ci-eval-harness/SKILL.md",
+      "category": "ci-cd",
+      "description": "Unified read-only skill linter (--strict-portable), secret/host-path hygiene scanner, and historical REV-05..REV-19 regression evaluation harness."
+    }
+  ]
+}

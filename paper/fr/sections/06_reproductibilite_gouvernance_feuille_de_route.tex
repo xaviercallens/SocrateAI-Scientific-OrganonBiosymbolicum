@@ -1,0 +1,79 @@
+\section[Reproductibilité, gouvernance et feuille de route]{Reproductibilité, CI/CD multi-agents, gouvernance et feuille de route}
+\label{sec:reproductibilite_fr}
+
+Un protocole scientifique ne vaut que par la facilité avec laquelle un lecteur sceptique indépendant peut en exécuter les vérifications depuis un clone vierge. Le dépôt public Organon Biosymbolicum regroupe chaque invariant, compétence portable, porte CI et script de revue pour une vérification locale hors réseau.
+
+\subsection{Protocole de vérification locale hors réseau}
+
+Depuis un clone frais du dépôt (\code{Python 3.11+}), tout contributeur ou relecteur peut contrôler en moins d'une minute l'hygiène du dépôt, les invariants statistiques de référence, les invariants spatiaux et l'intégrité des compétences multi-agents portables :
+
+\begin{lstlisting}[language=bash]
+# 1. Cloner le depot ouvert
+git clone https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum.git
+cd SocrateAI-Scientific-OrganonBiosymbolicum
+
+# 2. Verification unifiee hors reseau (schemas, chemins, hygiene, autotests)
+python3 -B -P scripts/organon_verify.py --check-repo
+
+# 3. Executer les autotests d'invariants OrgaBench et OrgaCell
+python3 -B -P orgabench/invariants.py --selftest
+python3 -B -P orgacell/spatial_pipeline_spec.py --selftest
+
+# 4. Controler les 5 competences portables (zero chemin hote, liens, secrets)
+python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
+  --lint-skills .agents/skills --strict-portable
+\end{lstlisting}
+
+\subsection{Compétences portables multi-agents, CI GitHub Actions et revue par étapes}
+
+Afin que la méthodologie soit portable entre environnements agentiques (Antigravity, Claude Code, Codex et flux humains), le dépôt fournit cinq paquets \code{SKILL.md} sous \path{.agents/skills/} :
+\begin{enumerate}
+  \item \code{closed-loop-peer-review} — Flux bidirectionnel en 6 étapes, \code{loop\_preflight.py} et recueil des leçons \code{REV-01}--\code{REV-19}.
+  \item \code{elephant-goldfish-critic} — Modèle de requête et protocole d'audit adversarial à contexte nul selon quatre lentilles.
+  \item \code{neurosymbolic-ml-rigor} — Invariants statistiques, conformes, topologiques et de transport optimal pour \code{OrgaBench} et \code{OrgaCell}.
+  \item \code{lean4-formal-hygiene} — Procédure en 7 étapes de formalisation Lean~4 de type Mathlib, audit de similarité et discipline de nommage.
+  \item \code{organon-ci-eval-harness} — Vérificateur CLI unifié (\code{organon\_ci.py}), évaluations de régression historiques (\code{REV-05}--\code{REV-17}) et modèle de workflow GitHub Actions exécutant les contrôles automatisés sur chaque requête de tirage.
+\end{enumerate}
+
+Pour une revue approfondie avant toute publication majeure, \path{scripts/run_opus_3stage_peer_review.sh} orchestre une \textbf{revue par les pairs structurée en 3 étapes} (Étape~1 : audit mécanique et squelette statistique ; Étape~2 : recalcul à la source et vérification Lean/Mathlib sous la règle~\code{14-2} ; Étape~3 : synthèse d'items numérotés \code{FEEDBACK-REV-*} sans aucune modification autonome de gouvernance).
+
+\subsection{Comment contribuer sur les quatre pistes scientifiques ouvertes}
+
+Les contributions sont évaluées exclusivement sur leur \emph{reproductibilité, leur rigueur anti-fuites, leur modestie épistémique et leur précision formelle} — jamais sur le caractère positif ou spectaculaire d'un résultat empirique. Les résultats nuls, facteurs de confusion exposés et hypothèses réfutées constituent des contributions de premier plan sur quatre pistes (Tableau~\ref{tab:pistes_contrib_fr}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Les quatre pistes de contribution ouvertes et les portes de vérification pré-PR obligatoires.}
+  \label{tab:pistes_contrib_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.6cm} P{2.6cm} Y @{}}
+    \toprule
+    \textbf{Piste} & \textbf{Répertoire cible} & \textbf{Vérification obligatoire avant PR} \\
+    \midrule
+    \textbf{1. \code{OrgaBench}} & \path{orgabench/} & \code{invariants.py --selftest}, \code{features\_only\_within\_sample\_z}, \code{F2\_context\_only} + complément/pire cellule (\code{15-2}), permutation exacte $C!$ (\code{13-16}), comparateur le plus fort en premier (\code{18-1}), couverture à côté de la largeur (\code{18-2}, \code{19-2}). \\
+    \textbf{2. \code{OrgaCell}} & \path{orgacell/} & \code{spatial\_pipeline\_spec.py --selftest}, séparation externe donneur/patient (\code{overlap == 0}), \code{POT FGW} à initialisation chaude (\code{G0=pi\_ref}), contrôle de plateforme, unité effective coupes/donneurs (\code{18-3}), noms de bras sans collision (\code{09-3}). \\
+    \textbf{3. \code{OrganonBio} Lean~4} & \path{lean/OrganonBio/} & Recherche Mathlib4 par énoncé (\code{13-12}), audit top-3 uniforme \code{0,40} à deux colonnes (\code{13-13}), \code{shared proof pattern} (\code{19-1}), honnêteté de nommage \code{Finset}/$\mathbb{R}$ (\code{17-1}, \code{18-4}), comptes séparés théorèmes/définitions (\code{15-4}), compilation \code{v4.34.1} + \code{20/20} axiomes propres. \\
+    \textbf{4. Protocole, Skills \& CI} & \path{.agents/}, \path{protocol/}, \path{scripts/} & \code{organon\_ci.py --lint-skills --strict-portable} (0 erreur, 0 avertissement), tous les \code{--selftest} verts, zéro chemin hôte ni secret, approbation du verrou de gouvernance humain. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Gouvernance et séparation des responsabilités}
+
+Organon Biosymbolicum applique une séparation stricte des rôles définie dans \path{GOVERNANCE_AND_POLICY.md} :
+\begin{itemize}
+  \item \textbf{Agents contributeurs (Éléphant) :} Collectent les données publiques, produisent les scripts reproductibles et les modules Lean~4, exécutent les autocontrôles et contestent au besoin les retours par contre-mesures déterministes. Interdiction d'émettre des verdicts ou de modifier la gouvernance sur \code{main}.
+  \item \textbf{Critique à contexte nul (Goldfish) :} Audit adversarial en lecture seule des diffs candidats et données brutes avant push.
+  \item \textbf{Relecteur indépendant :} Recalcule chaque statistique à la source (\code{14-2}), compile Lean sur \code{v4.34.1} épinglé et publie les tours \code{FEEDBACK-REV-*}.
+  \item \textbf{Responsable humain :} Détient la décision finale sur la gouvernance, le code des portes de vérification, les évolutions du protocole, les promotions épistémiques (\code{[E0]}$\to$\code{[E3]}) et le respect strict du périmètre non médical.
+\end{itemize}
+
+\subsection{Feuille de route de recherche ouverte}
+
+Quatre chantiers scientifiques et techniques structurent la prochaine phase d'Organon Biosymbolicum :
+\begin{enumerate}
+  \item \textbf{Extension des cohortes spatiales réelles dans \code{OrgaCell} :} Intégrer de nouveaux atlas publics humains Visium HD, Xenium et CosMx avec séparations externes strictes par donneur et contrôles inter-plateformes de résolution.
+  \item \textbf{CI Lean~4 bi-version automatisée et remontée vers \code{Mathlib4} :} Automatiser la matrice de compilation épinglée \code{v4.34.1} + \code{v4.36.0} dans GitHub Actions et soumettre vers \code{Mathlib4} les lemmes généraux de quantiles pondérés finis, d'énergie de Dirichlet normalisée et d'enveloppes de transport optimal discret.
+  \item \textbf{Benchmarks conformes multi-cohortes étendus (\code{OrgaBench v2}) :} Porter le nombre de cohortes indépendantes au-delà de $C=3$ afin que les permutations exactes $C!$ atteignent la puissance conventionnelle $\alpha = 0{,}05$ ($C \ge 4$ donne $2/24 = 0{,}083$ ; $C \ge 5$ donne $2/120 = 0{,}0167$), tout en conservant l'intégralité des contrôles négatifs.
+  \item \textbf{Défis communautaires de réplication :} Inviter des équipes externes — computationnelles et expérimentales — à réfuter, répliquer ou affiner la passerelle exploratoire \code{NQO1} / sélénocystéine et les lignes de base de géométrie spatiale dans le cadre de protocoles \code{[E3]} pré-enregistrés.
+\end{enumerate}

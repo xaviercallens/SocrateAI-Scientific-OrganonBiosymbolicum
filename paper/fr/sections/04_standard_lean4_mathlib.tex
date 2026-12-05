@@ -1,0 +1,58 @@
+\section{Standard de formalisation Lean~4 de type Mathlib (\code{OrganonBio})}
+\label{sec:lean4_fr}
+
+La vérification formelle en calcul scientifique assisté par IA est exposée à une forme particulière d'inflation épistémique : produire des dizaines de courts lemmes algébriques, les baptiser du nom de théorèmes célèbres d'analyse fonctionnelle ou de probabilités, et afficher un total impressionnant de déclarations sans vérifier le recoupement avec les modules antérieurs ou avec \code{Mathlib4}~\cite{lean4mathlib}. Organon Biosymbolicum pare directement ce travers grâce à un standard Lean~4 composable, fondé sur l'audit systématique et affiné sur \textbf{44 modules} totalisant \textbf{690 théorèmes et lemmes publics} et \textbf{197 définitions publiques distinctes} (\code{D01}--\code{D133}).
+
+\subsection{Déclaration explicite de portée algébrique (\code{17-1}, \code{18-4})}
+
+\begin{rulebox}{Honnêteté stricte de portée et de nommage (Règles \code{17-1} et \code{18-4})}
+Chaque module Lean~4 sur sommes finies d'\code{OrganonBio} comporte une déclaration de portée explicite : \emph{il s'agit de faits algébriques sur des sommes finies (\code{Finset} sur $\mathbb{R}$), et non de propriétés de prédiction conforme en théorie de la mesure, d'opérateurs spectraux ou de cohomologie topologique.} Les identifiants de théorèmes et les titres de modules DOIVENT refléter strictement les objets mathématiques présents dans l'énoncé Lean (ex.\ \code{finset\_weighted\_quantile\_*}, \code{finset\_edge\_dirichlet\_energy\_*}) — sans jamais emprunter de noms classiques de matrices, valeurs propres, espaces de Hilbert ou cohomologie si ces structures ne sont pas formalisées dans l'énoncé.
+\end{rulebox}
+
+Cette règle résulte d'une défaillance concrète relevée au tour~17 (\code{17-1}, \code{D125}) : un module algébrique sur sommes finies utilisait des identifiants \code{weyl\_*} et \code{davis\_kahan\_*} alors qu'aucune matrice, valeur propre ni sous-espace préhilbertien ne figurait dans les types Lean. L'encodage de \code{17-1} dans le pré-contrôle automatisé et la lentille~3 du Critique Goldfish a éliminé ces sur-affirmations de nommage dans les modules suivants (\code{D129}, \code{D133}).
+
+\subsection{Les sept portes d'hygiène obligatoires pour tout module Lean~4}
+
+Pour être intégré et préparer des lemmes propres en vue d'une remontée vers \code{Mathlib4}, tout nouveau module $\#N$ de la lignée \code{OrganonBio} satisfait sept exigences mécaniques et conceptuelles :
+
+\begin{enumerate}
+  \item \textbf{Chaîne antérieure identique à l'octet près et comparaison des définitions :} Vérifier par empreinte SHA-256 que les $N-1$ modules antérieurs sur \code{origin/main} sont rigoureusement inchangés, sélectionner un domaine mathématique orthogonal et comparer le corps de chaque nouveau \code{def} aux définitions existantes afin d'éviter tout renommage silencieux (\code{D101}).
+  \item \textbf{Recherche locale dans \code{Mathlib4} par énoncé avant classification (\code{13-12}) :} Explorer \code{Mathlib4} \emph{par énoncé mathématique}, et non seulement par répertoire thématique. Dans \code{D117}, une preuve manuelle de 113 lignes s'est réduite à \code{Real.cosh\_le\_exp\_half\_sq} dès que la recherche par énoncé a été effectuée. Lorsqu'un théorème Mathlib plus général existe (ex.\ divergence de Kullback--Leibler en théorie de la mesure face à une somme finie), son homologue non importé est cité explicitement dans le JSON et la prose.
+  \item \textbf{Zéro jeton de tactique interdite (y compris dans les docstrings) :} Zéro \code{sorry}, zéro \code{admit}, zéro \code{axiom} personnalisé, zéro théorème \code{norm\_num} numérique trivial, zéro déclaration \code{private}, zéro avertissement et zéro erreur de compilation. À la suite d'un quasi-incident au tour~15 (\code{REV-15}), ces mots-clés sont exclus même des commentaires Lean ; les comptes de vérification à zéro tactique figurent uniquement dans le JSON et le rapport Markdown.
+  \item \textbf{Audit uniforme top-3 au seuil \code{0,40} à deux colonnes et classification \code{19-1} (\code{13-13}, \code{19-1}) :} Comparer chaque nouveau théorème public à l'ensemble des théorèmes fusionnés via \code{lean/\allowbreak scripts/\allowbreak lean\_\allowbreak similarity\_\allowbreak audit.py} selon deux axes indépendants : (a)~similarité de Jaccard sur les jetons d'énoncé et (b)~similarité de Jaccard sur le squelette de preuve. Publier les \textbf{3 meilleures correspondances dans chaque colonne} sous un \textbf{plancher d'inspection uniforme de \code{0,40}}. Toute piste $\ge 0{,}40$ comporte une colonne obligatoire \textbf{\code{shared proof pattern}} (ex.\ \code{Finset.sum\_le\_sum} pondéré ou normalisation de Cauchy--Schwarz) associée à une classification stricte en 3 classes :
+  \begin{itemize}
+    \item \code{same statement restated} (doit être retiré ou déclassé avant push),
+    \item \code{corollary} (obligatoire selon la règle~\code{19-1} dès que le schéma de preuve est identique et que seul l'ensemble d'indices ou l'enrobage change), ou
+    \item \code{genuinely different} (exige une justification structurelle explicite en une phrase au-delà du changement d'indices).
+  \end{itemize}
+  \item \textbf{Comptabilité séparée théorèmes vs.\ définitions (\code{15-4}) :} Ne jamais fusionner les définitions publiques dans le compte des théorèmes. Chaque titre, manifeste JSON, tableau PSV et résumé rapporte séparément les \emph{théorèmes et lemmes publics} (\code{690} cumulés) et les \emph{définitions publiques} (\code{197} cumulées).
+  \item \textbf{Contrôles d'axiomes du noyau et quatre contrôles négatifs :} Exécuter \code{\#print axioms} sur chaque théorème/lemme public pour confirmer exclusivement les axiomes standards \code{[propext, Classical.choice, Quot.sound]} sans aucun \code{sorryAx}, accompagnés de quatre contrôles négatifs vérifiant que le compilateur rejette un trou volontaire, une inégalité inversée ou une hypothèse de positivité omise.
+  \item \textbf{Compatibilité croisée (\code{v4.36.0} $\leftrightarrow$ \code{v4.34.1} épinglé) et transparence de reconstruction (\code{14-3}, \code{15-5}) :} Privilégier les lemmes stables du cœur Mathlib (\code{Finset.sum\_le\_sum}, \code{linarith}, \code{nlinarith}, \code{ring}, \code{positivity}) afin que les modules développés sur \code{v4.36.0} compilent sans retouche dans l'environnement Mathlib épinglé \code{v4.34.1} du relecteur. Lorsqu'un paquet n'embarque que le module $\#N$, indiquer en clair que la compilation de la racine \code{SocrateAI.lean} exige la reconstruction préalable des $N-1$ fichiers antérieurs à partir de leurs empreintes SHA-256.
+\end{enumerate}
+
+\subsection{Convergence mesurée de l'hygiène et compilation indépendante sur \code{v4.34.1}}
+
+Le Tableau~\ref{tab:lean_metriques_fr} retrace l'impact mesuré de ces standards sur la piste Lean~4. Les doublons confirmés sont passés de \code{11/20} (\code{D89}) à \textbf{\code{0/20}} de \code{D121} à \code{D133}. Fait marquant, les trois derniers modules — \code{D125} (Module~\code{\#42}), \code{D129} (Module~\code{\#43}) et \code{D133} (Module~\code{\#44}) — ont chacun compilé indépendamment avec \code{0} erreur et \code{20/20} axiomes standards propres sur \code{leanprover/lean4:v4.34.1}, \code{D133} atteignant \code{0/20} pistes de squelette de preuve $\ge 0{,}40$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Trajectoire d'hygiène Lean~4 \code{OrganonBio} sur les jalons clés (Modules~\code{\#33}--\code{\#44}).}
+  \label{tab:lean_metriques_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} l c c c P{2.3cm} Y @{}}
+    \toprule
+    \textbf{Paquet} & \textbf{Module} & \textbf{Thms cum.} & \textbf{Doublons} & \textbf{Build \code{v4.34.1}} & \textbf{Jalon d'hygiène} \\
+    \midrule
+    \code{D89} & \code{\#33} & 470 & \code{11/20} & Constructeur seul & Base ouverte ; fort recouvrement inter-modules. \\
+    \code{D105} & \code{\#37} & 550 & \code{4/20} & Constructeur seul & Premier audit de recouvrement ; étalonnage \code{17/8}. \\
+    \code{D121} & \code{\#41} & 630 & \code{0/20} & Constructeur seul & Audit top-3 uniforme \code{0,40} à deux colonnes ; \code{9/9} calibrés. \\
+    \code{D125} & \code{\#42} & 650 & \code{0/20} & \textbf{\code{20/20} propre} & Première compilation indépendante \code{v4.34.1} ; origine de la règle~\code{17-1}. \\
+    \code{D129} & \code{\#43} & 670 & \code{0/20} & \textbf{\code{20/20} propre} & Première vague Lean auditée par Goldfish ; nommage \code{Finset}/$\mathbb{R}$ fidèle. \\
+    \code{D133} & \code{\#44} & \textbf{690} & \textbf{\code{0/20}} & \textbf{\code{20/20} propre} & \code{0/20} pistes squelette $\ge 0{,}40$ ; \code{197} définitions séparées ; règle~\code{19-1} (\code{shared proof pattern}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Trajectoire de remontée vers \code{Mathlib4}}
+
+Tandis que les enveloppes propres au domaine biologique demeurent sous \code{lean/OrganonBio/}, les inégalités générales sur sommes finies — monotonie de quantiles pondérés finis, bornes d'énergie de Dirichlet normalisée sur graphes finis et lemmes d'enveloppe en transport optimal discret — sont rédigées dans le style Mathlib (docstrings explicites, imports minimaux, conventions d'espaces de noms et compatibilité \code{v4.34.1}/\code{v4.36.0}) afin que les contributeurs puissent extraire des lemmes autonomes vers des requêtes de tirage \code{Mathlib4} (voir \path{lean/MATHLIB_CONTRIBUTION_GUIDE.md}).

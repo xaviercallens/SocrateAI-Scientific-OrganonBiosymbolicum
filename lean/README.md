@@ -1,0 +1,41 @@
+# OrganonBio — Mathlib-Style Open Lean 4 Formalization Library
+
+`OrganonBio` is an open, composable, Mathlib-style Lean 4 reference library for the finite-sum algebraic invariants underlying uncertainty calibration, effective sample size, weight clipping, graph Laplacians, and restriction-map discrepancy energies in computational biology.
+
+---
+
+## 1. Library Lineage (`44` Modules, `690` Public Theorems & Lemmas, `197` Public Definitions)
+
+The `OrganonBio` standard emerged across **44 composable Lean 4 modules** (`D17`–`D133` in the companion research-package repository `https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics`, `origin/main` @ `d6d3688`), tracked row-by-row with SHA-256 checksums in [`MODULE_REGISTRY.psv`](MODULE_REGISTRY.psv):
+- **Total Composable Modules:** `44`
+- **Total Public Theorems & Lemmas:** `690` (counted strictly apart from public definitions per Rule `15-4`)
+- **Total Public Definitions:** `197`
+- **Independent Compilation on Pinned `v4.34.1`:** The last three consecutive upstream modules (`D125` Module #42, `D129` Module #43, `D133` Module #44) independently compiled **`20/20` clean on pinned `leanprover/lean4:v4.34.1`** with `0` errors, `0` warnings, and axioms strictly `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`).
+
+This open protocol repository ships **two complete, zero-error, targeted-import reference modules** refactored under `namespace OrganonBio` (with post-adaptation SHA-256 checksums and honest Rule `15-1` verification provenance in [`ORGANONBIO_CHECKSUMS.psv`](ORGANONBIO_CHECKSUMS.psv), plus the executable `D101`/`13-13`/`19-1` similarity auditor [`scripts/lean_similarity_audit.py`](scripts/lean_similarity_audit.py)):
+1. [`OrganonBio/FiniteWeightedConformalShift.lean`](OrganonBio/FiniteWeightedConformalShift.lean) (adapted from `D129` Module #43: `20` public theorems & lemmas, `6` public definitions, minimal Mathlib4 imports, `0` warnings, `20/20` clean axioms verified on `v4.36.0`) — finite-sum `(n + 1)`-point weighted CDF simplex, exact real threshold-attainment criterion, multiplicative weight `L1` perturbation `(2 * ε) / (1 - ε)`, two-sided weight clipping, bounded-ratio Kish Effective Sample Size sandwich `[(m/M)^2 * |s|, |s|]`, and variance-dispersion (`1 + cvSq`) bridge.
+2. [`OrganonBio/FiniteEdgeRestrictionEnergy.lean`](OrganonBio/FiniteEdgeRestrictionEnergy.lean) (adapted from `D133` Module #44: `20` public theorems & lemmas, `7` public definitions, minimal Mathlib4 imports, `0` warnings, `20/20` clean axioms verified on `v4.36.0`) — finite-sum edge-weighted two-sided restriction-map discrepancy energy, consistent-section equivalence, edge-weight domination and multiplicative stability, finite-sum Cauchy–Schwarz cross-form bound, parameterized signal and restriction-map perturbation stability, exact convexity excess, edgewise rescaling invariance, and subset deletion bounds.
+
+---
+
+## 2. Strict `17-1` / `18-4` Mathematical Scope Statement
+
+Every theorem and definition in `OrganonBio` is strictly an **abstract finite-sum algebraic fact over `Finset` and `ℝ`**. There are no measure spaces, probability distributions, conformal prediction intervals, matrices, eigenvalues, inner-product spaces, cohomology complexes, or empirical/clinical claims in the Lean source. Naming follows the `finset_*` convention strictly so no theorem name ever claims more than its formal statement carries (`17-1`, `18-4`).
+
+---
+
+## 3. Toolchain Pinning & Cross-Version Compatibility (`v4.34.1` & `v4.36.0`)
+
+- **Pinned Pre-Registered Toolchain ([`lean-toolchain`](lean-toolchain)):** `leanprover/lean4:v4.34.1` (matching `lakefile.toml` Mathlib pin `rev = "v4.34.1"`).
+- **Cross-Version Compatibility (`v4.34.1` ↔ `v4.36.0`):** Because contributing environments may run newer Mathlib snapshots (`v4.36.0`) while independent verification hosts pin `v4.34.1`, all `OrganonBio` proofs are deliberately restricted to stable core Mathlib lemmas (`Finset.sum_le_sum`, `Finset.sum_nonneg`, `Finset.abs_sum_le_sum_abs`, `Finset.sum_union`, `Finset.sum_mul_sq_le_sq_mul_sq`, `sq_sum_le_card_mul_sum_sq`, `linarith`, `nlinarith`, `ring`, `field_simp`) and explicitly avoid version-fragile lemmas such as `Finset.single_le_sum` (which broke `D117` when cross-checked on `v4.34.1`).
+- **Upstreaming Path to Mathlib4:** Modules are structured as self-contained, dependency-light `Finset`/`ℝ` files with explicit docstrings, zero `private` declarations, zero `norm_num`, and clean axiom footprints so general algebraic lemmas (such as bounded-ratio Kish ESS sandwiches or weighted finite-sum discrepancy stability) can be prepared cleanly for Mathlib4 PRs. See [`MATHLIB_CONTRIBUTION_GUIDE.md`](MATHLIB_CONTRIBUTION_GUIDE.md).
+
+---
+
+## 4. Building Locally
+
+```bash
+cd lean
+lake exe cache get
+lake build
+```

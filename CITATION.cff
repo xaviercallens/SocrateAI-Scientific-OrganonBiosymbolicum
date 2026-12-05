@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Organon Biosymbolicum: An Open Neuro-Symbolic Protocol, Anti-Leakage Benchmark (OrgaBench), Spatial Stack (OrgaCell), and Mathlib-Style Lean 4 Framework"
+message: "If you use this methodology, benchmark specification, skills, or Lean 4 modules, please cite this repository."
+type: software
+authors:
+  - name: "Socrate AI Lab / Organon Biosymbolicum Contributors"
+repository-code: "https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-05"
+keywords:
+  - neuro-symbolic AI
+  - computational biology
+  - conformal prediction
+  - spatial transcriptomics
+  - topological data analysis
+  - optimal transport
+  - Lean 4
+  - formal verification
+  - reproducible research

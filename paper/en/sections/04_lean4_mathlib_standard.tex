@@ -1,0 +1,58 @@
+\section{Mathlib-Style Lean~4 Formalization Standard (\code{OrganonBio})}
+\label{sec:lean4}
+
+Formal verification in AI-assisted scientific computing is vulnerable to a distinctive form of epistemic inflation: generating dozens of short algebraic lemmas, naming them after celebrated functional-analysis or probability theorems, and reporting an impressive total declaration count without checking overlap against prior modules or \code{Mathlib4}~\cite{lean4mathlib}. Organon Biosymbolicum counters this directly through a composable, audit-first Lean~4 standard refined across \textbf{44 modules} totaling \textbf{690 public theorems and lemmas} and \textbf{197 separate public definitions} (\code{D01}--\code{D133}).
+
+\subsection{Explicit Algebraic Scope Statement (\code{17-1}, \code{18-4})}
+
+\begin{rulebox}{Mandatory Scope \& Naming Honesty (Rules \code{17-1} and \code{18-4})}
+Every finite-sum Lean~4 module in \code{OrganonBio} carries an explicit scope statement: \emph{these are algebraic facts over finite sums (\code{Finset} over $\mathbb{R}$), not measure-theoretic conformal prediction, spectral operator, or topological cohomology properties.} Theorem identifiers and module titles MUST reflect strictly the mathematical objects present in the Lean statement (e.g., \code{finset\_weighted\_quantile\_*}, \code{finset\_edge\_dirichlet\_energy\_*})---never borrowing classical matrix, eigenvalue, Hilbert-space, or cohomology names unless those structures are formalized in the statement itself.
+\end{rulebox}
+
+This rule originated from a concrete failure caught in Round~17 (\code{17-1}, \code{D125}): a finite-sum algebraic module had used \code{weyl\_*} and \code{davis\_kahan\_*} identifiers despite containing no matrix, eigenvalue, or inner-product subspace in the Lean types. By encoding \code{17-1} into both the automated preflight linter and the Goldfish Critic's Lens~3, naming overclaims were eliminated in subsequent modules (\code{D129}, \code{D133}).
+
+\subsection{The Seven Mandatory Hygiene Gates for Every Lean~4 Module}
+
+To qualify for merge and prepare clean upstreamable components for \code{Mathlib4}, every new module $\#N$ in the \code{OrganonBio} lineage must satisfy seven mechanical and conceptual standards:
+
+\begin{enumerate}
+  \item \textbf{Byte-Identical Prior Chain and Definition Diff:} Verify via SHA-256 that all $N-1$ prior modules on \code{origin/main} remain byte-identical, choose an orthogonal mathematical domain, and diff every new \code{def} body against all prior definitions so no existing operator is silently renamed (\code{D101}).
+  \item \textbf{Statement-Level Local \code{Mathlib4} Search Before Classifying (\code{13-12}):} Search \code{Mathlib4} \emph{by mathematical statement}, not merely by subject directory. In \code{D117}, a 113-line manual proof collapsed to Mathlib's \code{Real.cosh\_le\_exp\_half\_sq} once searched at statement level. Whenever a more general Mathlib theorem exists (e.g., measure-theoretic KL divergence vs.\ finite-sum Csisz\'ar divergence), the unimported Mathlib counterpart must be cited explicitly in both JSON and prose.
+  \item \textbf{Zero Forbidden Tactic Tokens (Even Inside Docstrings):} Zero \code{sorry}, zero \code{admit}, zero custom \code{axiom}, zero numeric-literal \code{norm\_num} theorems, zero \code{private} declarations, zero compiler warnings, and zero errors. Following a \code{REV-15} near-miss, forbidden tactic tokens are excluded even from Lean comments and docstrings; zero-tactic verification counts are recorded in JSON and Markdown reports instead.
+  \item \textbf{Uniform \code{0.40} Top-3 Dual-Column Similarity Audit and \code{19-1} Classification (\code{13-13}, \code{19-1}):} Compare every new public theorem against all prior merged theorems via \code{lean/\allowbreak scripts/\allowbreak lean\_\allowbreak similarity\_\allowbreak audit.py} along two independent axes: (a)~statement-token Jaccard similarity and (b)~proof-skeleton Jaccard similarity. Publish the \textbf{top-3 matches in both columns} under a \textbf{uniform \code{0.40} inspection floor}. For every lead at or above \code{0.40}, record a mandatory \textbf{\code{shared proof pattern}} column (e.g., weighted \code{Finset.sum\_le\_sum} or Cauchy--Schwarz normalization) alongside a strict 3-way classification:
+  \begin{itemize}
+    \item \code{same statement restated} (must be removed or demoted before push),
+    \item \code{corollary} (mandatory under Rule~\code{19-1} whenever the proof pattern is identical and only the index set or wrapper differs), or
+    \item \code{genuinely different} (requires an explicit 1-sentence structural distinction beyond index-set change).
+  \end{itemize}
+  \item \textbf{Separate Theorem-vs-Definition Accounting (\code{15-4}):} Never pool public definitions into theorem totals. Every title, JSON manifest, PSV table, and summary reports \emph{public theorems and lemmas} (\code{690} cumulative) and \emph{public definitions} (\code{197} cumulative) as separate, recomputed integers.
+  \item \textbf{Four Kernel Axiom \& Negative Controls:} Run \code{\#print axioms} on every public theorem/lemma, confirming exclusively standard Lean kernel axioms \code{[propext, Classical.choice, Quot.sound]} with zero \code{sorryAx}, alongside four negative kernel checks verifying that the toolchain rejects a deliberate placeholder, reversed inequality, or dropped positivity hypothesis.
+  \item \textbf{Cross-Toolchain Compatibility (\code{v4.36.0} $\leftrightarrow$ Pinned \code{v4.34.1}) and Honest Recovery Disclosure (\code{14-3}, \code{15-5}):} Prefer stable core Mathlib lemmas (\code{Finset.sum\_le\_sum}, \code{linarith}, \code{nlinarith}, \code{ring}, \code{positivity}) so modules built on writer-reported \code{v4.36.0} compile cleanly without modification on the reviewer's pinned \code{v4.34.1} Mathlib environment. When a standalone package embeds only module $\#N$, explicitly state that root \code{SocrateAI.lean} compilation requires reconstructing the $N-1$ prior files via their published SHA-256 hashes.
+\end{enumerate}
+
+\subsection{Measured Hygiene Convergence and Independent \code{v4.34.1} Compilation}
+
+Table~\ref{tab:lean_metrics} records the empirical impact of these standards across the Lean~4 track. Confirmed theorem duplicates fell from \code{11/20} in \code{D89} to \textbf{\code{0/20}} across \code{D121}--\code{D133}. Crucially, the three most recent modules---\code{D125} (Module~\code{\#42}), \code{D129} (Module~\code{\#43}), and \code{D133} (Module~\code{\#44})---each compiled independently with \code{0} errors and \code{20/20} clean standard axioms on pinned \code{leanprover/lean4:v4.34.1}, with \code{D133} reaching \code{0/20} proof-skeleton leads $\ge 0.40$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Lean~4 \code{OrganonBio} hygiene trajectory across key milestones (Modules~\code{\#33}--\code{\#44}).}
+  \label{tab:lean_metrics}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} l c c c P{2.2cm} Y @{}}
+    \toprule
+    \textbf{Package} & \textbf{Module} & \textbf{Cum.\ Thms} & \textbf{Duplicates} & \textbf{\code{v4.34.1} Build} & \textbf{Hygiene Milestone} \\
+    \midrule
+    \code{D89} & \code{\#33} & 470 & \code{11/20} & Writer-only & Unclosed baseline; high cross-module overlap. \\
+    \code{D105} & \code{\#37} & 550 & \code{4/20} & Writer-only & First overlap audit; claim calibration \code{17/8}. \\
+    \code{D121} & \code{\#41} & 630 & \code{0/20} & Writer-only & Uniform \code{0.40} top-3 dual-column audit; \code{9/9} calibrated claims. \\
+    \code{D125} & \code{\#42} & 650 & \code{0/20} & \textbf{\code{20/20} clean} & First independent \code{v4.34.1} compile; prompted naming rule \code{17-1}. \\
+    \code{D129} & \code{\#43} & 670 & \code{0/20} & \textbf{\code{20/20} clean} & First Goldfish-audited Lean wave; honest \code{Finset}/$\mathbb{R}$ naming. \\
+    \code{D133} & \code{\#44} & \textbf{690} & \textbf{\code{0/20}} & \textbf{\code{20/20} clean} & \code{0/20} proof-skeleton leads $\ge 0.40$; \code{197} separate public definitions; Rule~\code{19-1} \code{shared proof pattern} enforced. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Upstreaming Pathway Toward \code{Mathlib4}}
+
+While domain-specific wrappers remain in \path{lean/OrganonBio/}, general-purpose finite-sum inequalities---such as weighted finite-sum quantile monotonicity, normalized finite-sum Dirichlet energy bounds, and discrete optimal-transport envelope lemmas---are authored in Mathlib style (explicit docstrings, minimal imports, standard namespace conventions, and clean \code{v4.34.1}/\code{v4.36.0} compatibility) so contributors can extract self-contained lemmas directly into upstream \code{Mathlib4} pull requests (see \path{lean/MATHLIB_CONTRIBUTION_GUIDE.md}).

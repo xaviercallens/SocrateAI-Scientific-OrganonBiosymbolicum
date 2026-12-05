@@ -1,0 +1,79 @@
+\section[Reproducibility, Governance, and Roadmap]{Reproducibility, Multi-Agent CI/CD, Governance, and Roadmap}
+\label{sec:reproducibility}
+
+A scientific protocol is only as credible as the speed with which an independent skeptic can execute its checks from a clean clone. The public Organon Biosymbolicum repository packages every invariant, skill, CI gate, and review script for zero-network local verification.
+
+\subsection{Zero-Network Local Verification Protocol}
+
+From a fresh clone of the repository (\code{Python 3.11+}), any contributor or reviewer can verify repository hygiene, reference statistical invariants, spatial pipeline invariants, and portable multi-agent skill integrity in under one minute:
+
+\begin{lstlisting}[language=bash]
+# 1. Clone the open repository
+git clone https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum.git
+cd SocrateAI-Scientific-OrganonBiosymbolicum
+
+# 2. Unified zero-network repository verification (schema, paths, hygiene, self-tests)
+python3 -B -P scripts/organon_verify.py --check-repo
+
+# 3. Execute OrgaBench and OrgaCell reference invariant self-tests
+python3 -B -P orgabench/invariants.py --selftest
+python3 -B -P orgacell/spatial_pipeline_spec.py --selftest
+
+# 4. Lint all 5 portable agent skills (zero host paths, links, selftests, secret scan)
+python3 -B -P .agents/skills/organon-ci-eval-harness/scripts/organon_ci.py \
+  --lint-skills .agents/skills --strict-portable
+\end{lstlisting}
+
+\subsection{Portable Multi-Agent Skills, GitHub Actions CI, and 3-Stage Staged Peer Review}
+
+To ensure the methodology generalizes across agentic platforms (Antigravity, Claude Code, Codex, and human workflows), the repository ships five portable \code{SKILL.md} packages under \code{.agents/skills/}:
+\begin{enumerate}
+  \item \code{closed-loop-peer-review} — 6-stage writer--reviewer workflow, \code{loop\_preflight.py}, and the \code{REV-01}--\code{REV-19} lessons compendium.
+  \item \code{elephant-goldfish-critic} — Zero-context four-lens adversarial audit prompt and execution workflow.
+  \item \code{neurosymbolic-ml-rigor} — \code{OrgaBench} and \code{OrgaCell} statistical, conformal, TDA, and OT invariants.
+  \item \code{lean4-formal-hygiene} — 7-step Mathlib-style Lean~4 verification, similarity audit, and naming discipline.
+  \item \code{organon-ci-eval-harness} — Unified CLI linter (\code{organon\_ci.py}), historical regression evals (\code{REV-05}--\code{REV-17}), and portable GitHub Actions workflow template enforcing automated checks on every pull request.
+\end{enumerate}
+
+For deep independent review prior to major releases, \path{scripts/run_opus_3stage_peer_review.sh} orchestrates a structured \textbf{3-stage staged peer review} (Stage~1: mechanical \& statistical skeleton audit; Stage~2: source recomputation and Lean/Mathlib check under Rule~\code{14-2}; Stage~3: synthesis of numbered \code{FEEDBACK-REV-*} items with zero autonomous policy edits).
+
+\subsection{How to Contribute Across Four Open Scientific Tracks}
+
+Contributions are evaluated strictly on \emph{reproducibility, anti-leakage rigor, epistemic modesty, and formal precision}---never on whether an empirical finding is positive. Null results, exposed confounders, and falsified hypotheses are first-class pull requests across four tracks (Table~\ref{tab:tracks_contrib}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{The four open contribution tracks and required pre-PR verification gates.}
+  \label{tab:tracks_contrib}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.6cm} P{2.9cm} Y @{}}
+    \toprule
+    \textbf{Track} & \textbf{Target Directory} & \textbf{Mandatory Pre-PR Verification} \\
+    \midrule
+    \textbf{1. \code{OrgaBench}} & \path{orgabench/} & \code{invariants.py --selftest}, \code{features\_only\_within\_sample\_z}, \code{F2\_context\_only} + complement/worst cell (\code{15-2}), exact $C!$ permutation (\code{13-16}), strongest comparator first (\code{18-1}), coverage beside width (\code{18-2}, \code{19-2}). \\
+    \textbf{2. \code{OrgaCell}} & \path{orgacell/} & \code{spatial\_pipeline\_spec.py --selftest}, donor/patient outer holdout (\code{overlap == 0}), warm-start \code{POT FGW} (\code{G0=pi\_ref}), platform-matched control, effective section/donor count (\code{18-3}), non-colliding arm names (\code{09-3}). \\
+    \textbf{3. \code{OrganonBio} Lean~4} & \path{lean/OrganonBio/} & Statement-level Mathlib4 grep (\code{13-12}), uniform \code{0.40} top-3 dual-column audit (\code{13-13}), \code{shared proof pattern} (\code{19-1}), \code{Finset}/$\mathbb{R}$ naming honesty (\code{17-1}, \code{18-4}), separate theorem/def counts (\code{15-4}), \code{v4.34.1} compile + \code{20/20} clean axioms. \\
+    \textbf{4. Protocol, Skills \& CI} & \path{.agents/}, \path{protocol/}, \path{scripts/} & \code{organon\_ci.py --lint-skills --strict-portable} (0 errors, 0 warnings), all \code{--selftest} checks green, zero host paths/secrets, Human Owner Gate approval. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Governance and Separation of Authority}
+
+Organon Biosymbolicum enforces a strict separation of duties codified in \path{GOVERNANCE_AND_POLICY.md}:
+\begin{itemize}
+  \item \textbf{Contributing Agents (Elephant):} Retrieve public data, author reproducible scripts and Lean~4 modules, run self-checks, and contest review items via deterministic counter-measurements. Prohibited from issuing verdicts or modifying policy/gates on \code{main}.
+  \item \textbf{Zero-Context Critic (Goldfish):} Read-only adversarial audit of candidate diffs and raw payloads before push.
+  \item \textbf{Independent Reviewer:} Recomputes all statistics at source (\code{14-2}), compiles Lean on pinned \code{v4.34.1}, and emits numbered \code{FEEDBACK-REV-*} items.
+  \item \textbf{Human Owner:} Retains final authority over governance, gate code, protocol upgrades, epistemic tier promotions (\code{[E0]}$\to$\code{[E3]}), and scope enforcement.
+\end{itemize}
+
+\subsection{Open Research Roadmap}
+
+Looking ahead, four concrete engineering and scientific milestones guide the next phase of Organon Biosymbolicum:
+\begin{enumerate}
+  \item \textbf{Expanded Real Spatial Cohorts in \code{OrgaCell}:} Incorporate additional public Visium HD, Xenium, and CosMx human tissue atlases with uniform donor-level outer splits and cross-platform resolution controls.
+  \item \textbf{Dual-Toolchain Automated Lean~4 CI and \code{Mathlib4} Upstreaming:} Automate pinned \code{v4.34.1} + \code{v4.36.0} matrix compilation inside public GitHub Actions and submit cleaned finite-sum quantile, Dirichlet-energy, and discrete optimal-transport lemmas upstream to \code{Mathlib4}.
+  \item \textbf{Expanded Multi-Cohort Conformal Benchmarks (\code{OrgaBench v2}):} Increase independent cohort counts beyond $C=3$ so exact $C!$ cohort-unit permutations can reach conventional $\alpha = 0.05$ power ($C \ge 4$ yields $2/24 = 0.083$; $C \ge 5$ yields $2/120 = 0.0167$), while preserving full negative-control transparency.
+  \item \textbf{Community Replication Challenges:} Invite external computational and wet-lab collaborators to independently falsify, replicate, or refine the exploratory \code{NQO1} / selenocysteine hypothesis bridge and spatial geometry baselines under pre-registered \code{[E3]} protocols.
+\end{enumerate}

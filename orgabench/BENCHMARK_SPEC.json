@@ -1,0 +1,85 @@
+{
+  "schema_version": "orgabench.v2.2",
+  "protocol_reference": "protocol/ORGANON_PROTOCOL_v1.md",
+  "status": "open_research_specification",
+  "clinical_or_medical_claims_permitted": false,
+  "determinism": {
+    "pythonhashseed": 0,
+    "explicit_tie_breaking_required": true,
+    "predecessor_parity_max_abs_delta": 0.0,
+    "programmatic_json_to_prose_invariant": "build_facts_markdown(reloaded_json) == facts_md"
+  },
+  "anti_leakage_invariants": {
+    "within_sample_standardization": "features_only_within_sample_z",
+    "target_coupled_within_sample_scaling_forbidden": true,
+    "outer_group_overlap_must_equal": 0,
+    "shuffled_label_null_required_with_no_model_baseline": true,
+    "perturbation_readout_disjoint_assertion_required": true
+  },
+  "required_baselines": [
+    "no_model_marginal",
+    "F2_context_only",
+    "strongest_competitive_column_baseline_first"
+  ],
+  "conformal_efficiency_contract": {
+    "default_alpha": 0.10,
+    "nominal_coverage": 0.90,
+    "required_metrics": [
+      "coverage",
+      "width_to_marginal_ratio",
+      "width_to_span_ratio",
+      "winkler_score",
+      "kish_ess",
+      "cal_floor_saturated_frac"
+    ],
+    "near_marginal_uninformative_threshold": 0.90,
+    "over_coverage_disclosure_delta_gt": 0.04,
+    "coverage_beside_every_width_claim_required": true,
+    "flag_below_nominal_and_over_covering_arms": true
+  },
+  "statistical_reporting_contract": {
+    "exchangeability_units": {
+      "ccle_pharmacogenomics": "independent_cell_line_lineage",
+      "cross_cohort_omics": "independent_cohort",
+      "spatial_transcriptomics": "independent_donor_or_patient_or_section"
+    },
+    "exact_cohort_permutation_required": true,
+    "effective_sample_in_headline_required": true,
+    "complement_and_worst_cell_required": true,
+    "mean_beside_win_count_when_disagree_required": true,
+    "title_level_primary_axis_data_gap_disclosure_required": true,
+    "untested_cross_package_contrast_label": "a pattern to examine"
+  },
+  "tracks": [
+    {
+      "id": "track_1_ccle_conformal",
+      "name": "CCLE Pharmacogenomic Conformal Efficiency",
+      "public_source": "cBioPortal ccle_broad_2019",
+      "required_api_scopes": ["clinicalDataType=SAMPLE", "clinicalDataType=PATIENT"]
+    },
+    {
+      "id": "track_2_crosscohort_multiomics",
+      "name": "Cross-Cohort Multi-Omics Transfer & GTEx Tissue Specificity",
+      "public_source": "METABRIC, CPTAC-LUAD, CPTAC-PAAD, GTEx v8 (52 native + 2 cultured), CCLE MS proteomics",
+      "required_api_scopes": ["clinicalDataType=PATIENT", "pageSize=10000"]
+    },
+    {
+      "id": "track_3_synthgraphbench",
+      "name": "SynthGraphBench Calibration & Guard Suite",
+      "public_source": "Deterministic seeded synthetic graphs (SYNTHETIC / SIMULATED tagged)",
+      "required_api_scopes": []
+    },
+    {
+      "id": "track_4_lean4_invariants",
+      "name": "OrganonBio Composable Lean 4 Formalization",
+      "public_source": "44 composable Lean 4 modules (690 public theorems & lemmas, 197 public definitions)",
+      "pinned_toolchain": "leanprover/lean4:v4.34.1"
+    },
+    {
+      "id": "track_5_orgacell_spatial",
+      "name": "OrgaCell Real Human Spatial Transcriptomics",
+      "public_source": "Zenodo 4751624, Zenodo 18306028, NCBI GEO GSE144239",
+      "required_api_scopes": []
+    }
+  ]
+}
