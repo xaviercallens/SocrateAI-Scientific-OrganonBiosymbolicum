@@ -68,6 +68,18 @@ Organon Biosymbolicum enforces a strict separation of duties codified in \path{G
   \item \textbf{Human Owner:} Retains final authority over governance, gate code, protocol upgrades, epistemic tier promotions (\code{[E0]}$\to$\code{[E3]}), and scope enforcement.
 \end{itemize}
 
+\subsection{Limitations}
+\label{sec:limitations}
+
+This proposal should be read with five limits in mind.
+\begin{enumerate}
+  \item \textbf{One project, one reviewer.} All 19 rounds come from a single repository, written and reviewed by AI agents of the same model family under one human owner. The record shows that the loop can close; it does not measure how much the loop improves quality, and there is no control arm.
+  \item \textbf{The writer and the reviewer are not independent in the statistical sense.} They share training data and likely share blind spots. Only the recomputation at source (Rule~\code{14-2}) and the Lean kernel are checks that do not depend on a model's judgment.
+  \item \textbf{Some counts are writer-reported.} Duplicate counts after \code{D105} and all pre-push critic catches were not recounted by the reviewer and are labelled as such.
+  \item \textbf{The verifier is incomplete.} In a mutation test of ten injected defects, \path{scripts/organon_verify.py} caught eight. It missed a number changed in one language only and a clinical claim worded without a dosing term (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}).
+  \item \textbf{No external peer review, no wet-lab confirmation.} The document was approved by its human owner; no result in Section~\ref{sec:illustrative} exceeds tier~\code{[E2]}, and one upstream Lean module (\code{D117}) does not compile on the pinned toolchain.
+\end{enumerate}
+
 \subsection{Open Research Roadmap}
 
 Looking ahead, four concrete engineering and scientific milestones guide the next phase of Organon Biosymbolicum:

@@ -8,7 +8,9 @@
 > Organon Biosymbolicum is primarily a **scientific method, verification protocol, and open-source infrastructure** designed to eliminate silent data leakage, weak baselines, overclaimed theorems, and unreproducible AI pipelines in computational biology. All empirical biological analyses reported here (multi-omics calibration, spatial transcriptomics transfer, redox/selenocysteine hypotheses) are presented **with strict scientific modesty as illustrative demonstrations of the protocol and open laboratory hypotheses — never as final discoveries, clinical findings, or medical/dosing advice.**
 
 
-> **How this repository was made / Comment ce dépôt a été produit.** Text, code, figures and the reports in `reviews/` were written by AI agents (language models). The three stage reports are AI sub-agent reviews, not human peer review; an outside AI recomputation of the counts is in `reviews/INDEPENDENT_VERIFICATION_2026-12-05.md`. No human has yet checked them line by line. / Le texte, le code, les figures et les rapports de `reviews/` ont été écrits par des agents d'IA ; aucun humain ne les a encore vérifiés ligne à ligne.
+> **How this repository was made / Comment ce dépôt a été produit.** Text, code, figures and the reports in `reviews/` were written by AI agents (language models). The three stage reports are AI sub-agent reviews, not human peer review; an outside AI recomputation of the counts is in `reviews/INDEPENDENT_VERIFICATION_2026-12-05.md`. The repository was reviewed and approved for publication by the human owner, Xavier Callens, on 2026-12-05; it has not been through external peer review. / Le texte, le code, les figures et les rapports de `reviews/` ont été écrits par des agents d'IA ; le dépôt a été relu et approuvé pour publication par son responsable humain, Xavier Callens, le 2026-12-05 ; il n'a pas fait l'objet d'une revue externe par les pairs.
+>
+> **Licence.** Code: MIT (`LICENSE`). Text, papers, figures and protocol documents: CC BY 4.0 (`LICENSE-TEXT.md`).
 
 ---
 

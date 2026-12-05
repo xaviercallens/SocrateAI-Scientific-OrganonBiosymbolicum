@@ -72,5 +72,5 @@ v4.34.1.
 - Every number in sections 3 and 5 of the papers (OrgaBench, OrgaCell case studies) against its source package.
   Spot-checked during the source-repository merge rounds, not again here.
 - The bibliography entries.
-- The licence and authorship change (CC BY 4.0, three named authors in the source → MIT, "Contributors" here).
-  This is an owner decision and is left unchanged.
+- Licence and authorship: decided by the owner after this report (v1.0.1): author Xavier Callens; code MIT, text
+  CC BY 4.0. The owner reviewed and approved the repository for publication on 2026-12-05.
