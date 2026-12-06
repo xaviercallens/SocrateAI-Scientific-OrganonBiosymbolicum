@@ -1,5 +1,5 @@
 {
-  "schema_version": "orgabench.v2.2",
+  "schema_version": "orgabench.v2.3",
   "protocol_reference": "protocol/ORGANON_PROTOCOL_v1.md",
   "status": "open_research_specification",
   "clinical_or_medical_claims_permitted": false,
@@ -14,7 +14,12 @@
     "target_coupled_within_sample_scaling_forbidden": true,
     "outer_group_overlap_must_equal": 0,
     "shuffled_label_null_required_with_no_model_baseline": true,
-    "perturbation_readout_disjoint_assertion_required": true
+    "perturbation_readout_disjoint_assertion_required": true,
+    "cross_platform_ws_mean_delta_r2_forbidden_23_1": true,
+    "random_5gene_expression_matched_null_draws_23_2": 200,
+    "prospective_unseen_heldout_entities_required_23_3": true,
+    "degree_preserving_rewiring_null_required_for_geometry": true,
+    "finite_slice_hull_margin_exclusion_for_a2_riesz": true
   },
   "required_baselines": [
     "no_model_marginal",
@@ -22,8 +27,8 @@
     "strongest_competitive_column_baseline_first"
   ],
   "conformal_efficiency_contract": {
-    "default_alpha": 0.10,
-    "nominal_coverage": 0.90,
+    "default_alpha": 0.1,
+    "nominal_coverage": 0.9,
     "required_metrics": [
       "coverage",
       "width_to_marginal_ratio",
@@ -32,7 +37,7 @@
       "kish_ess",
       "cal_floor_saturated_frac"
     ],
-    "near_marginal_uninformative_threshold": 0.90,
+    "near_marginal_uninformative_threshold": 0.9,
     "over_coverage_disclosure_delta_gt": 0.04,
     "coverage_beside_every_width_claim_required": true,
     "flag_below_nominal_and_over_covering_arms": true
@@ -48,20 +53,29 @@
     "complement_and_worst_cell_required": true,
     "mean_beside_win_count_when_disagree_required": true,
     "title_level_primary_axis_data_gap_disclosure_required": true,
-    "untested_cross_package_contrast_label": "a pattern to examine"
+    "untested_cross_package_contrast_label": "a pattern to examine",
+    "latest_feedback_round_first_23_4": true,
+    "controls_is_control_lowercase_column_21_3": true,
+    "winkler_marginal_width_same_sentence_21_4": true
   },
   "tracks": [
     {
       "id": "track_1_ccle_conformal",
       "name": "CCLE Pharmacogenomic Conformal Efficiency",
       "public_source": "cBioPortal ccle_broad_2019",
-      "required_api_scopes": ["clinicalDataType=SAMPLE", "clinicalDataType=PATIENT"]
+      "required_api_scopes": [
+        "clinicalDataType=SAMPLE",
+        "clinicalDataType=PATIENT"
+      ]
     },
     {
       "id": "track_2_crosscohort_multiomics",
       "name": "Cross-Cohort Multi-Omics Transfer & GTEx Tissue Specificity",
       "public_source": "METABRIC, CPTAC-LUAD, CPTAC-PAAD, GTEx v8 (52 native + 2 cultured), CCLE MS proteomics",
-      "required_api_scopes": ["clinicalDataType=PATIENT", "pageSize=10000"]
+      "required_api_scopes": [
+        "clinicalDataType=PATIENT",
+        "pageSize=10000"
+      ]
     },
     {
       "id": "track_3_synthgraphbench",
@@ -79,6 +93,14 @@
       "id": "track_5_orgacell_spatial",
       "name": "OrgaCell Real Human Spatial Transcriptomics",
       "public_source": "Zenodo 4751624, Zenodo 18306028, NCBI GEO GSE144239",
+      "required_api_scopes": []
+    },
+    {
+      "id": "track_6_multiscale_ricci_sheaf_complex",
+      "name": "Multiscale Discrete Ricci Curvature, O(d) Cellular Sheaves, OrgaComplex Hodge & Unbalanced FGW",
+      "public_source": "Held-out human spatial transcriptomics + molecular PPI/co-expression graphs (23-3 unseen splits + 200 degree/expression nulls)",
+      "reference_module": "orgacell/ricci_and_complex_primitives.py",
+      "lean4_blueprint_module": "lean/OrganonBio/DiscreteRicciAndHodgePrimitives.lean",
       "required_api_scopes": []
     }
   ]
