@@ -9,9 +9,9 @@ Les chaînes de recherche menées par un auteur ou un agent unique souffrent d'u
   \item \textbf{Verrou de gouvernance humain :} Conserve l'autorité exclusive sur l'architecture, la politique, les seuils, les portes de vérification et les promotions de niveau épistémique. Aucun agent autonome n'émet de verdict final ni ne modifie les règles sur \code{main}.
 \end{enumerate}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{../figures/fig1_organon_architecture_fr.png}
+  \includegraphics[width=0.93\linewidth]{../figures/fig1_organon_architecture_fr.png}
   \caption{Architecture complète d'Organon Biosymbolicum : trois piliers techniques (\code{OrgaBench}, \code{OrgaCell} et le noyau formel Lean~4 de type Mathlib) couplés à la boucle de vérification adversariale fermée en quatre rôles (Agent Éléphant $\to$ Critique Goldfish à contexte nul $\to$ Relecteur indépendant sous règle~\code{14-2} $\to$ Gouvernance humaine).}
   \label{fig:architecture_fr}
 \end{figure}
@@ -73,9 +73,9 @@ Sur 133 paquets, les défaillances récurrentes se sont regroupées en huit fami
 
 La Figure~\ref{fig:convergence_fr} et le Tableau~\ref{tab:trajectoire_fr} résument la dynamique mesurable de la boucle adversariale fermée sur 133 paquets et 19 tours de revue. Les tours~1 à~4 n'ont pas de fichier de retour. Du tour~5 au tour~13, chaque tour ayant fusionné des paquets a vu réapparaître au moins un défaut déjà écrit, et le relecteur a rédigé de 13 à 41 instructions numérotées par tour (panneau~A). Le tour~15 est le premier où aucun défaut écrit n'est réapparu ; un défaut est revenu au tour~17 (défaut~12, des noms de théorèmes qui promettent plus que l'énoncé, dans \code{D125}), puis aucun aux tours~18 et~19. Le nombre d'instructions est tombé à 2--6 par tour. Ce sont les comptes d'un seul projet avec un seul relecteur, pas une comparaison contrôlée : ils montrent que la boucle peut se fermer, pas de combien elle améliore la qualité. Le rédacteur indique qu'un critique à contexte nul a bloqué 12 défauts critiques avant push aux vagues~35--36 ; ses journaux n'ont pas été versés au dépôt, nous ne les comptons donc pas comme preuve. Le relecteur a compilé quatre modules (\code{D121}, \code{D125}, \code{D129}, \code{D133}) sur la chaîne épinglée \code{v4.34.1}, chacun \code{20/20} sur les trois axiomes standard ; un module plus ancien, \code{D117}, échoue sur cette chaîne.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{../figures/fig2_loop_convergence_and_examples_fr.png}
+  \includegraphics[width=0.93\linewidth]{../figures/fig2_loop_convergence_and_examples_fr.png}
   \caption{Ce que consigne le registre de revue, 19 tours et 133 paquets. \textbf{Panneau~A :} instructions numérotées écrites à chaque tour (barres) et réapparition ou non d'un défaut déjà écrit dans un paquet fusionné ce tour-là (rangée de marqueurs). \textbf{Panneau~B :} théorèmes et lemmes publics cumulés de la lignée Lean (barres), reformulations de théorèmes fusionnés confirmées par le relecteur (courbe : \code{D89} 11/20, \code{D97} 2/20, \code{D105} 4) et modules compilés \code{20/20} par le relecteur sur \code{v4.34.1} (coches). Les comptes ultérieurs sont déclarés par les rédacteurs et ne sont pas tracés. Chaque valeur tracée est une ligne de \code{paper/figures/fig2\_*.csv} ; voir \code{paper/figures/FIG2\_PROVENANCE.md}.}
   \label{fig:convergence_fr}
 \end{figure}

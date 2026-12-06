@@ -1,0 +1,79 @@
+\section{Ce qu'apporte Lean, et une couche humaine par-dessus}
+\label{sec:apportslean_fr}
+
+\subsection{Quatre apports, chacun avec un exemple tiré de ce dépôt}
+
+\paragraph{1. Un énoncé ne peut pas rester vague.} En prose on écrit « l'énergie s'annule exactement sur les signaux cohérents ». Lean refuse cette phrase tant que chaque hypothèse n'est pas nommée. Le théorème livré s'écrit :
+
+\begin{Verbatim}[formatcom=\leanfont,frame=single,rulecolor=\color{orgBorder},framesep=4pt]
+theorem finset_edge_restr_energy_zero_iff_consistent {ι : Type*} (E : Finset ι)
+    (w rU rV xU xV : ι → ℝ)
+    (hw : ∀ e ∈ E, 0 < w e) :
+    edgeRestrEnergy E w rU rV xU xV = 0 ↔ ∀ e ∈ E, rU e * xU e = rV e * xV e
+\end{Verbatim}
+
+La ligne \code{hw} est l'essentiel. L'équivalence exige des poids d'arête \emph{strictement} positifs ; avec un seul poids nul, l'énergie peut s'annuler alors que cette arête est en désaccord. Un graphe de tissu construit avec une distance seuil contient bien des poids nuls : l'hypothèse dit donc à l'analyste quand l'énergie est un détecteur fiable. La prose l'aurait cachée.
+
+\paragraph{2. Une défaillance d'algorithme devient une formule.} La prédiction conforme pondérée rend parfois des intervalles de largeur infinie. Le théorème livré \code{finset\_wcp\_cdf\_threshold\_unattainable\_iff} dit exactement quand : aucun seuil fini n'atteint le niveau $1-\alpha$ si et seulement si le poids du nouveau point dépasse $\frac{\alpha}{1-\alpha}$ fois la somme des poids d'étalonnage. Avec $\alpha = 0{,}10$ et 50 points d'étalonnage de poids~1, la limite est $5{,}56$ : un point de test de poids~6 n'a pas d'intervalle fini, un point de poids~5 en a un. L'étude de cas~C a rencontré ce comportement dans les données (des poids non écrêtés ont donné des intervalles infinis sous fort décalage). Le théorème change une observation en une condition que l'on peut évaluer avant tout calcul, et son compagnon \code{finset\_clipped\_wcp\_attains\_finite\_cdf\_threshold} donne le plafond d'écrêtage qui l'évite.
+
+\paragraph{3. Le contrôle ne dépend du jugement de personne.} Le noyau accepte la preuve ou ne l'accepte pas, et \code{\#print axioms} liste ce sur quoi elle repose. Les deux modules de référence ont été recompilés par le relecteur sur une chaîne épinglée : 40 théorèmes, chacun sur les trois axiomes standards, aucune preuve laissée en blanc. Un module amont (\code{D117}) n'a pas compilé sur cette chaîne : c'est le même instrument qui signale un vrai problème.
+
+\paragraph{4. L'inflation devient visible.} Les énoncés étant du texte au sens exact, on peut les comparer. On a ainsi trouvé 11 théorèmes sur 20 d'un module qui en reformulaient d'antérieurs, une preuve de 113 lignes qui était un lemme existant de Mathlib, et des théorèmes portant les noms de Weyl et de Davis--Kahan dans un fichier sans aucune matrice (section~\ref{sec:lean4_fr}). Aucun n'est une erreur de logique. Tous auraient fait paraître la bibliothèque plus grande qu'elle n'est.
+
+\paragraph{Ce que Lean n'apporte pas.} Un noyau certifie qu'un énoncé découle de ses hypothèses. Il ne certifie pas que l'énoncé est celui que le titre promet, ni que ses hypothèses sont vraies dans un tissu. L'audit Navier--Stokes de la section~\ref{sec:position_fr} est l'exemple à garder en tête : la preuve était correcte, et la question restante portait sur le régime physique. C'est pourquoi chaque module porte ici une déclaration de portée, et pourquoi un théorème ne relève jamais le niveau de preuve d'une analyse de données qui l'utilise.
+
+\subsection{Scholies d'Organon : proposition d'une couche lisible par un humain}
+\label{sec:scholia_fr}
+
+Le source Lean~4 est écrit pour le noyau. Un biologiste, un statisticien ou un relecteur qui ouvre un fichier \code{.lean} ne peut pas dire ce qu'un théorème signifie en mots, qui a écrit la preuve, qui l'a contrôlée et comment, de quel article elle vient, ni de quels autres théorèmes elle a besoin. Une bibliothèque de preuves que seuls ses auteurs savent lire est certifiée, mais ce n'est pas encore de la science.
+
+Nous proposons donc d'attacher à chaque théorème une \emph{scholie} (une note marginale, au sens ancien) : une petite fiche structurée qu'une personne peut lire et qu'un script peut contrôler. Le tableau~\ref{tab:scholia_fr} en donne les champs.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Champs d'une scholie. La dernière colonne dit ce que contrôle le script \code{lean/scripts/scholia\_check.py}.}
+  \label{tab:scholia_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.6cm} Y P{4.6cm} @{}}
+    \toprule
+    \textbf{Champ} & \textbf{Contenu, écrit pour un lecteur humain} & \textbf{Contrôlé par machine} \\
+    \midrule
+    \code{statement\_plain} & Le théorème en une ou deux phrases simples, sans symboles. & présent \\
+    \code{narrative} & Pourquoi il compte pour la science : ce qui se passe mal sans lui. & présent \\
+    \code{formalises} & Le résultat publié dont il vient, et \emph{quelle étape} en est formalisée. & présent \\
+    \code{does\_not\_say} & Ce qu'un lecteur pressé croirait qu'il prouve et qu'il ne prouve pas. & présent (obligatoire) \\
+    \code{proved\_by} & Qui a écrit la preuve : une personne, ou un agent d'IA et sous la direction de qui. & présent \\
+    \code{certification} & Chaîne d'outils, qui a compilé, date, axiomes utilisés, et si une personne l'a lue. & les cinq sous-champs présents ; l'empreinte du fichier égale l'empreinte publiée \\
+    \code{references} & Les articles qui y mènent. & au moins une \\
+    \code{example} & Un exemple numérique traité. & présent \\
+    \code{depends\_on} & Les théorèmes qu'utilise sa preuve. & égal à l'ensemble trouvé dans le texte de la preuve \\
+    \code{tier} & Niveau de preuve de l'énoncé, tenu à part de celui de toute analyse qui l'utilise. & présent \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Une scholie peut s'écrire à deux endroits. Dans le source, comme commentaire structuré, en reprenant la convention d'étiquettes de la formalisation de la théorie des cordes~\cite{stringformal} (\code{@concept}, \code{@paper}, \code{@impact}) et en ajoutant \code{@plain}, \code{@proved\_by}, \code{@certified}, \code{@example} et \code{@limits}. Ou à côté du source, à raison d'une ligne JSON par théorème. Ce dépôt utilise la seconde forme (\path{lean/scholia/SCHOLIA.jsonl}), parce que modifier un fichier \code{.lean} livré changerait son empreinte publiée. Voici l'une des trois fiches livrées, telle qu'un lecteur la voit :
+
+\begin{rulebox}{Scholie \code{ORG-WCP-06} — \code{finset\_wcp\_cdf\_threshold\_unattainable\_iff}}
+\small
+\textbf{En mots simples.} Si la part du point de test dans le poids total dépasse $\alpha$, aucun seuil fini n'atteint le niveau $1-\alpha$. Cela se produit exactement quand le poids de test dépasse $\alpha/(1-\alpha)$ fois la somme des poids d'étalonnage.\\[2pt]
+\textbf{Pourquoi cela compte.} Quand un nouvel échantillon ressemble très peu aux échantillons d'étalonnage, son poids devient grand. Passé une limite précise, la méthode n'a pas de réponse finie et doit rendre un intervalle de largeur infinie.\\[2pt]
+\textbf{Formalise.} La condition sous laquelle le quantile conforme pondéré est infini~\cite{tibshirani2019wcp} ; la condition déterministe seulement.\\[2pt]
+\textbf{Ne dit pas.} Que l'intervalle couvre la vérité. Aucune probabilité n'apparaît dans le fichier Lean.\\[2pt]
+\textbf{Prouvé par.} Un agent d'IA rédacteur de la boucle de revue source, sous la direction de Xavier Callens.\\[2pt]
+\textbf{Certifié.} Compilé par l'agent relecteur sur \code{leanprover/lean4:v4.34.1}, le 5~décembre 2026 ; axiomes \code{propext}, \code{Classical.choice}, \code{Quot.sound}. Non lu ligne à ligne par une personne.\\[2pt]
+\textbf{Exemple.} $\alpha = 0{,}10$, 50 points d'étalonnage de poids 1 : limite $5{,}56$. Poids de test 6 : part $6/56 = 0{,}107 > 0{,}10$, aucun seuil fini. Poids de test 5 : part $5/55 = 0{,}091$, il en existe un.\\[2pt]
+\textbf{Dépend de.} \code{finset\_wcp\_cdf\_le\_one\_sub\_test\_mass}, qui dépend de \code{finset\_wcp\_cal\_and\_test\_mass\_bounds}.
+\end{rulebox}
+
+\paragraph{Le graphe.} À partir des mêmes fiches et du source, le script écrit \path{lean/scholia/leangraph.json}, avec la disposition en nœuds et arêtes de LeanGraph~\cite{leanmaster} : pour les deux modules de référence, 40 théorèmes et 31 arêtes (80 théorèmes et 37 arêtes avec les deux modules ajoutés dans cette version) « la preuve de A utilise B ». Un lecteur peut alors demander quels résultats tombent si un théorème est retiré, et quels théorèmes ne servent à aucun autre.
+
+\paragraph{Quatre règles pour que la couche reste honnête.}
+\begin{enumerate}
+  \item \textbf{Une note ne peut pas promouvoir un théorème.} La scholie décrit ; le noyau certifie. Aucun champ d'une scholie ne peut relever un niveau de preuve.
+  \item \textbf{Les liens sont dérivés, non déclarés.} \code{depends\_on} doit être égal à ce que la machine trouve dans la preuve. Ici la dérivation est textuelle (un nom de théorème trouvé dans une preuve, commentaires retirés), et le fichier du graphe le dit. Un extracteur textuel a des défaillances connues : une évaluation antérieure de LeanGraph sur un autre projet a compté 88 arêtes fausses. La cible est de lire les dépendances dans les termes de preuve du noyau lui-même ; d'ici là, les arêtes sont une aide à la lecture, non un certificat.
+  \item \textbf{« Ne dit pas » est obligatoire.} C'est le champ qui empêche un titre d'affirmer plus que l'énoncé.
+  \item \textbf{Trois personnes différentes.} Qui a écrit la preuve, qui l'a compilée et qui l'a lue sont consignés séparément. Dans ce dépôt, les deux premiers sont des agents d'IA et le troisième n'est encore personne, et la fiche le dit exactement.
+\end{enumerate}
+
+Trois scholies pour les 40 théorèmes des deux modules de référence sont une démonstration, non une couverture. Écrire les 37 autres, et les 650 en amont, est un travail de la piste~3 ouvert aux contributeurs.

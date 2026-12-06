@@ -1,5 +1,7 @@
 # Organon Biosymbolicum
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24869092.svg)](https://doi.org/10.5281/zenodo.24869092)
+
 **An Open Neuro-Symbolic Protocol, Anti-Leakage Benchmark (`OrgaBench`), Spatial Geometry Stack (`OrgaCell`), and Mathlib-Style Lean 4 Formalization Framework for Computational Biology**
 
 *Un protocole neuro-symbolique ouvert, un benchmark anti-fuites (`OrgaBench`), une pile géométrique spatiale (`OrgaCell`) et un standard de formalisation Lean 4 de type Mathlib pour la biologie computationnelle*
@@ -8,9 +10,22 @@
 > Organon Biosymbolicum is primarily a **scientific method, verification protocol, and open-source infrastructure** designed to eliminate silent data leakage, weak baselines, overclaimed theorems, and unreproducible AI pipelines in computational biology. All empirical biological analyses reported here (multi-omics calibration, spatial transcriptomics transfer, redox/selenocysteine hypotheses) are presented **with strict scientific modesty as illustrative demonstrations of the protocol and open laboratory hypotheses — never as final discoveries, clinical findings, or medical/dosing advice.**
 
 
-> **How this repository was made / Comment ce dépôt a été produit.** Text, code, figures and the reports in `reviews/` were written by AI agents (language models). The three stage reports are AI sub-agent reviews, not human peer review; an outside AI recomputation of the counts is in `reviews/INDEPENDENT_VERIFICATION_2026-12-05.md`. The repository was reviewed and approved for publication by the human owner, Xavier Callens, on 2026-12-05; it has not been through external peer review. / Le texte, le code, les figures et les rapports de `reviews/` ont été écrits par des agents d'IA ; le dépôt a été relu et approuvé pour publication par son responsable humain, Xavier Callens, le 2026-12-05 ; il n'a pas fait l'objet d'une revue externe par les pairs.
+> **How this repository was made / Comment ce dépôt a été produit.** Text, code, figures and the reports in `reviews/` were written by AI agents (language models). The three stage reports are AI sub-agent reviews, not human peer review; an outside AI recomputation of the counts is in `reviews/INDEPENDENT_VERIFICATION_2026-12-05.md`. Version 1.1.0 was reviewed in detail and approved for publication by the author and human owner, Xavier Callens, on 2026-12-06 (version 1.0.1 on 2026-12-05). That is a human review by the author; it is not peer review. / Le texte, le code, les figures et les rapports de `reviews/` ont été écrits par des agents d'IA ; la version 1.1.0 a été relue en détail et approuvée pour publication par son auteur et responsable humain, Xavier Callens, le 2026-12-06 (version 1.0.1 le 2026-12-05) ; c'est une relecture humaine par l'auteur, non une évaluation par les pairs.
 >
 > **Licence.** Code: MIT (`LICENSE`). Text, papers, figures and protocol documents: CC BY 4.0 (`LICENSE-TEXT.md`).
+
+## What is new in 1.1.0 / Nouveautés de la version 1.1.0
+
+Author and human owner: **Xavier Callens** (Socrate AI Lab). / Auteur et responsable humain : **Xavier Callens**.
+
+- **Position and lineage** (paper §2): the author's neuro-symbolic position, the earlier work the method grew from (Elenchus, the audit of the OpenAI Navier–Stokes/Euler Lean proofs, the LeanMaster string-theory formalization, the citizen-AI manifesto), and the ideas borrowed from Google's Elephant–Goldfish Model, from Stockfish and from ordinary machine-learning practice.
+- **What Lean buys** (paper §6): four benefits, each with a theorem shipped in `lean/OrganonBio/`, and what Lean does not certify.
+- **Organon Scholia** (paper §6.2, `lean/scholia/`, `lean/scripts/scholia_check.py`): a human-readable record for each theorem (plain statement, narrative, what it does not say, who proved it, who compiled it, references, worked example, dependencies), checked by machine, and a theorem graph `lean/scholia/leangraph.json`. Three of 40 theorems have one so far.
+- **Nulls and directions** (paper §8): how a null result is read (as in astrophysics), three widely held ideas the registered tests did not support, what the same procedure confirmed, and **ten** falsifiable research directions, each in four parts (found, what the Lean kernel checks, next test, do not conclude). Their numbers are in `paper/data/directions_evidence.psv` (21 rows: source file, line, SHA-256, commit, quote) and their decision arithmetic is checked by `lean/OrganonBio/DirectionEvidence.lean` (37 theorems on the three standard axioms; the kernel checks the comparison, not that the printed number is right).
+- **Figures 1 and 2 redrawn** at printed size, one page each.
+- **Article structure**: summary paragraph, introduction, Results, Discussion, Methods, data and code availability, acknowledgements, author contributions, Extended Data.
+- **Three new figures** (`paper/figures/make_fig345.py`, data in `fig3_intervals.csv` and `fig4_ranks.csv`): registered results as intervals against their bars; the evidence chain from a logged number to a sentence; the random-gene-set null and the planted-defect design. **Two Extended Data tables** generated from `paper/data/directions_evidence.psv`.
+- **A dedication** by the author to his family, in the Acknowledgements and in `lean/OrganonBio/Dedication.lean` (3 elementary theorems; the shipped modules now hold 80 theorems).
 
 ---
 
@@ -24,7 +39,7 @@
 3. **`OrgaCell` (`orgacell/`):**
    - Multi-scale spatial transcriptomics geometry stack on **real public human tissue data** (`Zenodo 4751624` HER2+ breast cancer 8 donors, `Zenodo 18306028` liver metastasis 10x Visium, `NCBI GEO GSE144239` cutaneous SCC Visium/ST), combining spatial kNN Laplacians, restriction-map Dirichlet energy, persistent homology (`GUDHI`), warm-start Fused Gromov–Wasserstein optimal transport (`POT`), and platform-matched confounding controls.
 4. **Lean 4 Mathlib-Style Formalization Standard (`lean/`):**
-   - Composable Lean 4 library lineage (**44 modules, 690 public theorems & lemmas, 197 public definitions**), enforcing statement-level Mathlib4 search before proving, uniform `0.40` top-3 dual-column (statement + proof-skeleton) similarity audits, explicit `shared proof pattern` classification (`19-1`), strict `Finset`/`ℝ` naming honesty (`17-1`, `18-4`), zero `sorry`/`admit`/`norm_num`, and `v4.34.1`/`v4.36.0` cross-version compatibility (last 3 modules `D125`, `D129`, `D133` independently compiled `20/20` clean on pinned `v4.34.1`).
+   - Composable Lean 4 library lineage (**44 modules, 690 public theorems & lemmas, 197 public definitions**), enforcing statement-level Mathlib4 search before proving, uniform `0.40` top-3 dual-column (statement + proof-skeleton) similarity audits, explicit `shared proof pattern` classification (`19-1`), strict `Finset`/`ℝ` naming honesty (`17-1`, `18-4`), zero `sorry`/`admit`/`norm_num`, and `v4.34.1`/`v4.36.0` cross-version compatibility (last 4 modules `D121`, `D125`, `D129`, `D133` independently compiled `20/20` clean on pinned `v4.34.1`).
 
 ---
 

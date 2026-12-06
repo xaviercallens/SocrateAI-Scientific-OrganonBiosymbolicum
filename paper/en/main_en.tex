@@ -24,6 +24,8 @@
 \usepackage[most]{tcolorbox}
 \usepackage{caption}
 \usepackage{listings}
+\usepackage{fancyvrb}
+\newfontfamily\leanfont{DejaVu Sans Mono}[Scale=0.80]
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{titlesec}
@@ -60,16 +62,21 @@
   {\small\bfseries\sffamily\color{orgTeal}}
   {\thesubsubsection}{0.5em}{}
 
+\DeclareCaptionLabelSeparator{nbar}{\ \textbar\ }
 \captionsetup{
   font={small,sf},
   labelfont={bf,color=orgNavy},
-  margin=0.4cm
+  labelsep=nbar,
+  justification=justified,
+  singlelinecheck=false,
+  margin=0pt
 }
+\addto\captionsenglish{\renewcommand{\figurename}{Fig.}}
 
 % Header & Footer
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{orgSlate}\textbf{Organon Biosymbolicum} (v1.0.1)}
+\fancyhead[L]{\footnotesize\sffamily\color{orgSlate}\textbf{Organon Biosymbolicum} (v1.1.0) · Xavier Callens}
 \fancyhead[R]{\footnotesize\sffamily\color{orgSlate}\nouppercase{\leftmark}}
 \fancyfoot[L]{\footnotesize\sffamily\color{orgSlate}Research Methodology Proposal (Non-Medical Scope) · Text CC BY 4.0, code MIT}
 \fancyfoot[R]{\footnotesize\sffamily\color{orgSlate}Page \thepage\ of \pageref{LastPage}}
@@ -154,35 +161,41 @@
   Formalization Standard for Computational Biology}\\[0.9em]
   {\normalsize\sffamily\textbf{Xavier Callens}\\[0.15em]
   {\small\sffamily\color{orgSlate} Socrate AI Lab}}\\[0.25em]
-  {\small\sffamily\color{orgSlate} Open Scientific Proposal Whitepaper — Version 1.0.1 · December 5, 2026}\\[0.2em]
+  {\small\sffamily\color{orgSlate} Article (preprint) · Version 1.1.0 · 6 December 2026}\\[0.2em]
+  {\small\sffamily\href{https://doi.org/10.5281/zenodo.24869092}{\code{https://doi.org/10.5281/zenodo.24869092}}}\\[0.2em]
   {\small\sffamily\href{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}{\code{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}}}\\[0.2em]
-  {\small\sffamily\color{orgSlate} License: text CC BY 4.0, code MIT}
+  {\small\sffamily\color{orgSlate} License: text CC BY 4.0, code MIT}\\[0.2em]
+  {\small\sffamily\itshape\color{orgSlate} Written by AI agents; reviewed in detail and approved by the author (human review). Not peer reviewed.}
 \end{center}
 \vspace{0.25em}
 \noindent{\color{orgBorder}\rule{\linewidth}{0.8pt}}
 \vspace{0.5em}
 
 % ==================== MODULAR SECTIONS ====================
-\begin{tcolorbox}[colback=orgLightBg,colframe=orgBorder,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=3pt,bottom=3pt]
-  \small\textbf{How this document was made.} The text, code, figures and review reports were written by AI agents (language models). The counts in it were recomputed by a second AI agent against the source repository (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}). The document was reviewed and approved for publication by the human owner, Xavier Callens, on 5~December 2026. It has not been through external peer review. Nothing here is clinical advice.
-\end{tcolorbox}
-\vspace{0.4em}
+\noindent{\bfseries\sffamily\small Computational biology now produces tables, $p$-values and formal scripts faster than anyone can check them, and four failures recur: data leakage, weak baselines, inference at the wrong unit, and formal proofs whose names claim more than they prove. Here we describe Organon Biosymbolicum, an open neuro-symbolic protocol in which AI agents write research packages and a second agent recomputes every figure at source before writing any instruction, under a human owner gate. Across 133 packages and 19 review rounds the protocol recorded its own defects and the rules that removed them. Applied to registered tests on public cohorts, it excluded three widely held ideas at stated power, recovered two published associations, and found that none of seven curated gene axes beats random gene sets. We report these results as intervals against registered bars, propose ten falsifiable research directions, and ship 80 Lean~4 theorems whose kernel-checked arithmetic ties each sentence to a logged number. The kernel checks comparisons, not the numbers themselves, and nothing here is clinical advice. The text was written by AI agents and reviewed in detail by the author; it has not been peer reviewed.}
 
-\input{sections/01_abstract_manifesto}
-
-\clearpage
-\begin{tcolorbox}[colback=orgLightBg,colframe=orgBorder,boxrule=0.5pt,arc=2pt,left=10pt,right=10pt,top=4pt,bottom=4pt]
-  \small
-  \renewcommand{\contentsname}{\sffamily\color{orgNavy}Contents}
-  \tableofcontents
-\end{tcolorbox}
 \vspace{0.6em}
+\input{sections/00_introduction}
 
+\vspace{0.6em}\noindent{\Large\bfseries\sffamily\color{orgNavy}Results}\par\vspace{-0.2em}
 \input{sections/02_method_closed_loop}
+\input{sections/04b_lean_benefits_scholia}
+\input{sections/05_illustrative_results_modesty}
+\input{sections/05b_nulls_counterexamples_directions}
+
+\vspace{0.6em}\noindent{\Large\bfseries\sffamily\color{orgNavy}Discussion}\par\vspace{-0.2em}
+\input{sections/01b_position_lineage_borrowed_ideas}
+\input{sections/07_discussion_limits_roadmap}
+
+\vspace{0.6em}\noindent{\Large\bfseries\sffamily\color{orgNavy}Methods}\par\vspace{-0.2em}
+{\small
+\input{sections/m1_evidence_tiers}
 \input{sections/03_orgabench_orgacell}
 \input{sections/04_lean4_mathlib_standard}
-\input{sections/05_illustrative_results_modesty}
 \input{sections/06_reproducibility_governance_roadmap}
+}
+
+\input{sections/98_end_matter}
 
 % ==================== REFERENCES ====================
 \begin{thebibliography}{99}
@@ -264,10 +277,47 @@ E.~Mishima and M.~Conrad,
 \emph{Cell}, December 2026 (exploratory reference axis for hypothesis-generation case study).
 
 \bibitem{elephantgoldfish}
-Google Open Source,
-\emph{Elephant--Goldfish Model: Independent Context-Isolated Code Review Architecture},
-\code{github.com/google/elephant-goldfish-model}, 2025--2026.
+Google,
+\emph{Elephant--Goldfish Model (EGM): an open-source plugin for designing and reviewing software with agents},
+\url{https://github.com/google/elephant-goldfish-model}, 2026 (Apache-2.0).
+
+\bibitem{stockfish}
+The Stockfish developers,
+\emph{Stockfish}, open-source chess engine, and \emph{Fishtest}, its distributed testing framework,
+\url{https://stockfishchess.org} and \url{https://github.com/official-stockfish}.
+
+\bibitem{elenchus}
+X.~Callens,
+\emph{Elenchus: a laboratory method for AI-assisted science, and the harness that enforces it},
+\code{github.com/xaviercallens/SocrateAI-Scientific-Elenchus}, 2026 (private repository at the time of writing).
+
+\bibitem{nseaudit}
+X.~Callens,
+\emph{Epistemic Audit of the OpenAI Navier--Stokes/Euler Lean~4 Blow-up Proof},
+\url{https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit}, Zenodo, \code{doi:10.5281/zenodo.22696717} (all versions), 2026.
+
+\bibitem{stringformal}
+X.~Callens,
+\emph{LeanMaster String Theory Formalization},
+\url{https://github.com/xaviercallens/xaviercallens-SocrateAI-Scientific-LeanMaster-StringTheoryFormalization}, 2026.
+
+\bibitem{leanmaster}
+X.~Callens,
+\emph{Agora LeanMaster and LeanGraph},
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-Agora-LeanMaster}, 2026.
+
+\bibitem{hivemindmanifesto}
+X.~Callens,
+\emph{Pour une IA citoyenne et d\'ecentralis\'ee en souvenir de SETI@Home} (manifesto),
+\url{https://github.com/xaviercallens/HiveMind}, 2026.
+
+\bibitem{hansen2019sheaves}
+J.~Hansen and R.~Ghrist,
+``Toward a spectral theory of cellular sheaves,''
+\emph{Journal of Applied and Computational Topology}, vol.~3, pp.~315--358, 2019.
 
 \end{thebibliography}
+
+\input{sections/99_extended_data}
 
 \end{document}

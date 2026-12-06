@@ -1,2 +1,4 @@
 import OrganonBio.FiniteWeightedConformalShift
 import OrganonBio.FiniteEdgeRestrictionEnergy
+import OrganonBio.DirectionEvidence
+import OrganonBio.Dedication

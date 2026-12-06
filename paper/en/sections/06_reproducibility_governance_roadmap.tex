@@ -67,25 +67,3 @@ Organon Biosymbolicum enforces a strict separation of duties codified in \path{G
   \item \textbf{Independent Reviewer:} Recomputes all statistics at source (\code{14-2}), compiles Lean on pinned \code{v4.34.1}, and emits numbered \code{FEEDBACK-REV-*} items.
   \item \textbf{Human Owner:} Retains final authority over governance, gate code, protocol upgrades, epistemic tier promotions (\code{[E0]}$\to$\code{[E3]}), and scope enforcement.
 \end{itemize}
-
-\subsection{Limitations}
-\label{sec:limitations}
-
-This proposal should be read with five limits in mind.
-\begin{enumerate}
-  \item \textbf{One project, one reviewer.} All 19 rounds come from a single repository, written and reviewed by AI agents of the same model family under one human owner. The record shows that the loop can close; it does not measure how much the loop improves quality, and there is no control arm.
-  \item \textbf{The writer and the reviewer are not independent in the statistical sense.} They share training data and likely share blind spots. Only the recomputation at source (Rule~\code{14-2}) and the Lean kernel are checks that do not depend on a model's judgment.
-  \item \textbf{Some counts are writer-reported.} Duplicate counts after \code{D105} and all pre-push critic catches were not recounted by the reviewer and are labelled as such.
-  \item \textbf{The verifier is incomplete.} In a mutation test of ten injected defects, \path{scripts/organon_verify.py} caught eight. It missed a number changed in one language only and a clinical claim worded without a dosing term (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}).
-  \item \textbf{No external peer review, no wet-lab confirmation.} The document was approved by its human owner; no result in Section~\ref{sec:illustrative} exceeds tier~\code{[E2]}, and one upstream Lean module (\code{D117}) does not compile on the pinned toolchain.
-\end{enumerate}
-
-\subsection{Open Research Roadmap}
-
-Looking ahead, four concrete engineering and scientific milestones guide the next phase of Organon Biosymbolicum:
-\begin{enumerate}
-  \item \textbf{Expanded Real Spatial Cohorts in \code{OrgaCell}:} Incorporate additional public Visium HD, Xenium, and CosMx human tissue atlases with uniform donor-level outer splits and cross-platform resolution controls.
-  \item \textbf{Dual-Toolchain Automated Lean~4 CI and \code{Mathlib4} Upstreaming:} Automate pinned \code{v4.34.1} + \code{v4.36.0} matrix compilation inside public GitHub Actions and submit cleaned finite-sum quantile, Dirichlet-energy, and discrete optimal-transport lemmas upstream to \code{Mathlib4}.
-  \item \textbf{Expanded Multi-Cohort Conformal Benchmarks (\code{OrgaBench v2}):} Increase independent cohort counts beyond $C=3$ so exact $C!$ cohort-unit permutations can reach conventional $\alpha = 0.05$ power ($C \ge 4$ yields $2/24 = 0.083$; $C \ge 5$ yields $2/120 = 0.0167$), while preserving full negative-control transparency.
-  \item \textbf{Community Replication Challenges:} Invite external computational and wet-lab collaborators to independently falsify, replicate, or refine the exploratory \code{NQO1} / selenocysteine hypothesis bridge and spatial geometry baselines under pre-registered \code{[E3]} protocols.
-\end{enumerate}

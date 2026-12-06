@@ -1,0 +1,53 @@
+\clearpage
+\section*{Données étendues}
+\markboth{Données étendues}{Données étendues}
+\setcounter{table}{0}
+\renewcommand{\tablename}{Tableau de données étendues}
+\renewcommand{\theHtable}{ED\arabic{table}}
+
+\begin{table}[p]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{} r Y P{2.5cm} P{3.3cm} P{4.3cm} @{}}
+    \toprule
+    \textbf{Dir.} & \textbf{Grandeur} & \textbf{Valeur [intervalle]} & \textbf{Source, ligne} & \textbf{Théorèmes Lean} \\
+    \midrule
+    1 & E42 rate ratio of cancer death, count under 1.1 & 1.59 [1.21, 2.10] & \path{lymphopenia_tail_log.txt}, 16 & \path{d01_low_tail_lower_above_one} \\
+    1 & Warny 2020 published rate ratio, same contrast & 1.67 [1.42, 1.97] & \path{lymphopenia_tail_log.txt}, 16 & \path{d01_published_inside} \\
+    1 & E42 rate ratio, count 3.8 or more against 2.0-2.9 & 1.68 [1.22, 2.32] & \path{lymphopenia_tail_log.txt}, 28 & \path{d01_high_tail_lower_above_one} \\
+    1 & E42 rate ratio, count 1.5-1.9 against 2.0-2.9 & 0.96 [0.83, 1.12] & \path{lymphopenia_tail_log.txt}, 28 & \path{d01_mid_band_contains_one} \\
+    1 & E42 log rate ratio, cancer death minus other death & -0.115 [-0.419, +0.189] & \path{lymphopenia_tail_log.txt}, 19 & \path{d01_cancer_minus_other_contains_zero} \\
+    2 & E44 rubella titre per doubling of summed PFAS, percent & -8.8 [-12.3, -5.1] & \path{pfas_antibody_log.txt}, 18 & \path{d02_rubella_upper_below_zero}, \path{d02_rubella_interval_ordered} \\
+    2 & E44 anti-HBs seropositivity on summed PFAS, one-sided p & 0.9419 & \path{pfas_antibody_log.txt}, 19 & \path{d02_hepb_p_not_below_alpha} \\
+    3 & E5 hazard ratio per SD of GrimAge2 acceleration, cancer death & 1.482 [1.316, 1.668] & \path{epigenetic_clocks_log.txt}, 16 & \path{d03_unadjusted_lower_above_one}, \path{d03_hazard_ratio_chain} \\
+    3 & E5 same, beyond declared tobacco and cotinine & 1.337 [1.157, 1.545] & \path{epigenetic_clocks_log.txt}, 30 & \path{d03_hazard_ratio_chain} \\
+    3 & E6 same, also the pack-years estimate (2134 adults, 199 cancer deaths, 95 \% interval) & 1.068 [0.847, 1.345] & \path{grimage_components_log.txt}, 26 & \path{d03_adjusted_interval_contains_one}, \path{d03_hazard_ratio_chain} \\
+    4 & E50 hazard ratio per SD of the ring score beyond the baseline, two cohorts pooled & 0.987 [0.870, 1.119] & \path{topology_redesign_log.txt}, 10 & \path{d04_upper_below_bar}, \path{d04_hr_125_excluded}, \path{d04_lr_below_bar} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Données derrière les directions 1 à 4 : chaque nombre, sa source dans le dépôt source (commit \code{8146672}) et les théorèmes Lean qui contrôlent l'arithmétique de décision. Généré depuis \protect\path{paper/data/directions_evidence.psv}, qui donne aussi le SHA-256 de chaque fichier et la ligne citée. Les libellés sont en anglais, tels qu'au fichier.}
+  \label{tab:ed1}
+\end{table}
+
+\begin{table}[p]
+  \centering
+  \scriptsize
+  \begin{tabularx}{\linewidth}{@{} r Y P{2.5cm} P{3.3cm} P{4.3cm} @{}}
+    \toprule
+    \textbf{Dir.} & \textbf{Grandeur} & \textbf{Valeur [intervalle]} & \textbf{Source, ligne} & \textbf{Théorèmes Lean} \\
+    \midrule
+    5 & D150 and D152: rank of each curated axis among 200 random sets, per-cohort scaling (D136 88, D140 166, D144 97, D145 123, D148 151, D149 63, Hippo 65) & 88, 166, 97, 123, 151, 63, 65 & \path{ext_d150_crosscohort_scale_shift_and_200_random_null_summary.psv}; \path{ext_d152_crosscohort_hippo_mst_lats_nf2_summary.psv} (recomputed) & \path{d05_seven_axes_not_significant} \\
+    5 & D152: best rank under within-sample scaling, Hippo axis, empirical p 0.05473 & 11 & \path{ext_d152_crosscohort_hippo_mst_lats_nf2_summary.psv} (recomputed) & \path{d05_hippo_rank_11}, \path{d05_resolution_for_seven} \\
+    6 & D150: median R2 after recalibration on 20 target samples, six axes (D136 -0.084523, D140 -0.119437, D144 -0.122512, D145 -0.115352, D148 -0.075509, D149 -0.106143) & -0.075509 to -0.122512 & \path{ext_d150_crosscohort_scale_shift_and_200_random_null_summary.psv} (recomputed) & \path{d06_recalibrated_r2_all_negative} \\
+    7 & D151: M22 against M2, Winkler gain, exact Wilcoxon q on 12 fresh drugs & 0.07292 & \path{ext_d151_ccle_fresh_12drug_heldout_conformal_facts.md}, 67 & \path{d07_q_values_not_below_alpha}, \path{d07_m22_covers_more_and_is_wider} \\
+    7 & D151: M14 against M2, same contrast & 0.15430 & \path{ext_d151_ccle_fresh_12drug_heldout_conformal_facts.md}, 83 & \path{d07_q_values_not_below_alpha} \\
+    8 & First run on a public knockdown set (150 knockdowns): model minus mean shift & -0.004 & (not re-verified) & \path{d08_first_run_fails} \\
+    9 & Planted faults before E50: planted 59, caught 57, equivalent 2 & 57/59 & \path{topology_redesign_mutation_audit.txt}, 65 & \path{d09_pooled_detection}, \path{d09_clean_run_excludes_two_percent} \\
+    9 & Planted faults before E44: 91 planted, 88 caught, 3 equivalent & 88/91 & \path{CLAIMS.psv}, 91 & \path{d09_pooled_detection} \\
+    10 & E46 ratio of odds ratios, strong against weak immune-controlled cancers & 1.058 [0.950, 1.178] & \path{mr_lymphocytes_cancer_log.txt}, 52 & \path{d10_contrasts_excluded}, \path{d10_curve_below_half} \\
+    10 & E46 contrasts excluded at one-sided 95 \%: anchored 0.84 and half of it 0.917 & 0.84; 0.917 & \path{mr_lymphocytes_cancer_log.txt}, 55 & \path{d10_contrasts_excluded} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Données derrière les directions 5 à 10. Mêmes colonnes que le Tableau de données étendues~\ref{tab:ed1}. Les lignes « recomputed » ont été dérivées par l'agent relecteur depuis le fichier de données du paquet ; la ligne « not re-verified » vient d'une branche en attente de la décision du propriétaire.}
+  \label{tab:ed2}
+\end{table}

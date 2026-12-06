@@ -1,6 +1,6 @@
 # Outside verification of v1.0.0 — 2026-12-05
 
-> Written by a language model (Claude Opus 5.5, Claude Code) at the owner's request; not human-checked. "Outside"
+> Written by a language model (Claude Opus 5.5, Claude Code) at the request of the owner, Xavier Callens; not human-checked. "Outside"
 > means: a different agent from the one that built this repository, working from the source repository and a fresh
 > clone, with its own Lean toolchain. It is still an AI review, not a human peer review.
 

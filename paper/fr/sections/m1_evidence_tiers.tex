@@ -1,0 +1,30 @@
+\section{Niveaux de preuve (\code{[E0]}--\code{[E3]})}
+\label{sec:tiers}
+
+Chaque résultat chiffré ou artefact logiciel produit selon Organon Biosymbolicum porte un niveau épistémique explicite (Tableau~\ref{tab:niveaux}). Les agents logiciels préparent au plus le niveau \code{[E1]} ; la revue indépendante par recalcul confirme le niveau \code{[E2]} ; aucune chaîne logicielle ne peut seule conférer le niveau \code{[E3]}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Niveaux de preuve épistémique d'Organon Biosymbolicum et autorité de promotion.}
+  \label{tab:niveaux}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{1.3cm} P{2.8cm} Y P{2.8cm} @{}}
+    \toprule
+    \textbf{Niveau} & \textbf{Désignation} & \textbf{Exigence opérationnelle} & \textbf{Autorité} \\
+    \midrule
+    \code{[E0]} & Brouillon exploratoire & Calcul initial, esquisse ou note non vérifiée. N'autorise aucune conclusion externe. & Tout contributeur \\
+    \code{[E1]} & Mécaniquement reproductible & Exécution déterministe (\code{PYTHONHASHSEED=0}), empreintes SHA-256, zéro fuite, contrôles négatifs et compléments publiés, \code{organon\_verify.py} vert. & Constructeur + CI \\
+    \code{[E2]} & Recalculé indépendamment & Chaque statistique clé recalculée à la source par une session indépendante ; modules Lean compilés indépendamment \code{20/20} propres sur \code{v4.34.1}. & Relecteur indépendant \\
+    \code{[E3]} & Confirmation enregistrée / externe & Pré-enregistrement humain explicite et/ou confirmation expérimentale indépendante en laboratoire humide hors logiciel. & Responsable humain + labo externe \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{boundarybox}{Périmètre strict de recherche pure (cadre non médical)}
+Organon Biosymbolicum est \textbf{exclusivement une méthodologie de recherche ouverte, un standard de formalisation mathématique et une plateforme exploratoire de génération d'hypothèses}. Tout contributeur (humain ou agent IA) respecte impérativement :
+\begin{itemize}
+  \item \textbf{Zéro recommandation médicale, diagnostique, thérapeutique, de sécurité ou d'administration} dans le code, les tableaux, les modules Lean, les figures ou le texte.
+  \item \textbf{Zéro donnée individuelle restreinte} (aucune donnée NHANES, aucun dossier patient privé, aucun contournement d'accès) et \textbf{zéro identifiant personnel, courriel, secret ou chemin local hôte} dans tout artefact commité.
+  \item \textbf{Modestie scientifique stricte sur les sorties biologiques :} les études de cas multi-omiques et spatiales de la Section~\ref{sec:illustratif} illustrent le comportement du protocole et formulent des hypothèses ouvertes pour de futurs travaux expérimentaux, jamais des conclusions établies.
+\end{itemize}
+\end{boundarybox}

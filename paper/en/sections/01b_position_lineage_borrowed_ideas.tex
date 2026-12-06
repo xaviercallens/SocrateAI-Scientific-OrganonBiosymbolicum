@@ -1,0 +1,44 @@
+\section{Position, Lineage, and Where the Ideas Come From}
+\label{sec:position}
+
+\subsection{Position of the author}
+
+I am an AI researcher working on \emph{neuro-symbolic} methods: a neural model proposes (a hypothesis, a piece of code, a proof), and a symbolic instrument that the model cannot argue with decides whether the proposal stands. The instruments used here are a proof kernel (Lean~4), exact recomputation from public data, and tests whose pass threshold is written down before the data are read. Organon Biosymbolicum is the proposal to bring that discipline to bioinformatics, where language models now write analyses faster than anyone can check them.
+
+The motive is practical. Cancer, ageing and environmental exposure are problems for which large public datasets exist and for which a wrong but confident analysis does harm. If AI is to be used for the common good on such problems, the first thing it owes the reader is a way to see what was checked, by what, and what was not. This is the position of a citizen-science manifesto I published earlier~\cite{hivemindmanifesto}, whose section on ``verifiable mathematics for the common good'' lists oncology among its fields, restricted to mathematical models and marked there as a proposal. The present document is a first concrete method for that field. It makes no clinical claim.
+
+\subsection{Earlier work this method grew from}
+
+Table~\ref{tab:lineage} lists the four earlier projects that shaped the method, and what each one contributed. I state their limits as plainly as their results, because the method asks the same of every package it reviews.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Earlier work of the author and what it contributed to Organon Biosymbolicum. Counts are those reported by each repository; they were not recounted for this paper.}
+  \label{tab:lineage}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.9cm} Y Y @{}}
+    \toprule
+    \textbf{Project} & \textbf{What it is, and its own stated limit} & \textbf{What Organon takes from it} \\
+    \midrule
+    \textbf{Elenchus}~\cite{elenchus} (methodology) & Socrates' method as a laboratory rule: one half generates candidates (\emph{maieutics}), the other cross-examines them and can only refute (\emph{elenchus}). ``A gate can only say no.'' Its README says that a month of use ``produced no scientific result that could not have been produced otherwise'' and that there is no controlled comparison. The repository is private at the time of writing. & Evidence tiers (kernel-checked, computed, cited, unverified); pre-registration; known-answer and negative controls; the ledger; the check that a formal statement is not empty. \\
+    \textbf{Audit of the OpenAI Navier--Stokes and Euler Lean proofs}~\cite{nseaudit} & A cross-examination of a published Lean~4 proof of finite-time blow-up. Result: the proof is correct and the project does not dispute it; the open question it raises is physical (the construction leaves the regime in which the fluid equations hold before the singularity). An earlier version called the proof ``physically vacuous''; the project withdrew that wording itself after its own checks. & The distinction between \emph{a proof that compiles} and \emph{a statement that answers the question asked}. The habit of withdrawing one's own claim in writing. \\
+    \textbf{String-theory formalization and LeanMaster}~\cite{stringformal,leanmaster} & 136 Lean~4 theorems with no placeholder and no external library. The objects are integer and rational models of the physical ones, so the theorems are exact arithmetic facts about definitions, not derivations of physics. & Structured doc-comments on theorems (concept, paper, impact tags) and \emph{LeanGraph}, a graph of theorems, papers and concepts. Both are reused in Section~\ref{sec:scholia}. \\
+    \textbf{Citizen AI manifesto}~\cite{hivemindmanifesto} & A proposal for community-run AI on idle consumer hardware, with verifiable mathematics as one of its purposes. A proposal, not a result. & The purpose: open methods on public data, checkable by anyone. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The Navier--Stokes audit is the clearest evidence that the approach contributes something. The same procedure (import the published definitions, restate the claim, try to refute it, record what survives) first produced a strong criticism, then destroyed that criticism, and left a narrower one that the kernel supports. A method that can refute its author's first reading is doing work.
+
+\subsection{Ideas borrowed from elsewhere}
+
+Little in the method is new taken piece by piece. Its parts come from four places.
+
+\begin{itemize}
+  \item \textbf{The elephant and the goldfish (Google).} The builder--critic pair is taken from the open-source \emph{Elephant--Goldfish Model}~\cite{elephantgoldfish}: ``design with an elephant, review with a goldfish.'' The elephant holds the whole project context and drafts; goldfish reviewers read the draft and its sources without the earlier conversation, so that unstated assumptions show. That tool targets software design documents. We apply the same separation to a scientific package: the critic receives the diff, the data files and the code, and nothing of what the builder meant.
+  \item \textbf{Stockfish.} The chess engine Stockfish~\cite{stockfish} is the best-known example of two practices we copy. First, no change enters the engine because its author believes in it: every patch is played against the current version on a shared testing framework until a sequential statistical test accepts or rejects it. Our gates work the same way, and for the same reason: a gate can reject, it cannot be persuaded. Second, since 2020 the engine has paired a small neural network that \emph{estimates} a position with an exact search that \emph{checks} the consequences. That is the neuro-symbolic division of labour in one program, and it is ours: the model proposes, the kernel and the recomputation decide. This is an analogy of design; no code is shared.
+  \item \textbf{Ordinary good practice in machine learning.} Held-out test data split by the unit that will be new in use (donor, lineage, cohort); a trivial baseline in every table; ablations; label-shuffled controls; fixed seeds; continuous integration. Section~\ref{sec:orgabench_orgacell} only makes these mandatory and checks them mechanically.
+  \item \textbf{Other disciplines.} Pre-registration and power calculation come from clinical trials. Planting known faults to see whether a checker finds them comes from software mutation testing. Proof kernels come from formal methods. Reporting what a null result excludes comes from physics (Section~\ref{sec:nulls}).
+\end{itemize}
+
+What is specific to this proposal is the combination, and one addition: the review is \emph{written down as numbered instructions} that the next package must answer line by line, so that a defect which returns after it was written down becomes the headline of the round.

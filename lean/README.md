@@ -12,9 +12,11 @@ The `OrganonBio` standard emerged across **44 composable Lean 4 modules** (`D17`
 - **Total Public Definitions:** `197`
 - **Independent Compilation on Pinned `v4.34.1`:** The last three consecutive upstream modules (`D125` Module #42, `D129` Module #43, `D133` Module #44) independently compiled **`20/20` clean on pinned `leanprover/lean4:v4.34.1`** with `0` errors, `0` warnings, and axioms strictly `[propext, Classical.choice, Quot.sound]` (zero `sorryAx`).
 
-This open protocol repository ships **two complete, zero-error, targeted-import reference modules** refactored under `namespace OrganonBio` (with post-adaptation SHA-256 checksums and honest Rule `15-1` verification provenance in [`ORGANONBIO_CHECKSUMS.psv`](ORGANONBIO_CHECKSUMS.psv), plus the executable `D101`/`13-13`/`19-1` similarity auditor [`scripts/lean_similarity_audit.py`](scripts/lean_similarity_audit.py)):
+This open protocol repository ships **four complete, zero-error modules** (two reference modules refactored from the lineage, and two written for paper v1.1.0) refactored under `namespace OrganonBio` (with post-adaptation SHA-256 checksums and honest Rule `15-1` verification provenance in [`ORGANONBIO_CHECKSUMS.psv`](ORGANONBIO_CHECKSUMS.psv), plus the executable `D101`/`13-13`/`19-1` similarity auditor [`scripts/lean_similarity_audit.py`](scripts/lean_similarity_audit.py)):
 1. [`OrganonBio/FiniteWeightedConformalShift.lean`](OrganonBio/FiniteWeightedConformalShift.lean) (adapted from `D129` Module #43: `20` public theorems & lemmas, `6` public definitions, minimal Mathlib4 imports, `0` warnings, `20/20` clean axioms verified on `v4.36.0`) — finite-sum `(n + 1)`-point weighted CDF simplex, exact real threshold-attainment criterion, multiplicative weight `L1` perturbation `(2 * ε) / (1 - ε)`, two-sided weight clipping, bounded-ratio Kish Effective Sample Size sandwich `[(m/M)^2 * |s|, |s|]`, and variance-dispersion (`1 + cvSq`) bridge.
 2. [`OrganonBio/FiniteEdgeRestrictionEnergy.lean`](OrganonBio/FiniteEdgeRestrictionEnergy.lean) (adapted from `D133` Module #44: `20` public theorems & lemmas, `7` public definitions, minimal Mathlib4 imports, `0` warnings, `20/20` clean axioms verified on `v4.36.0`) — finite-sum edge-weighted two-sided restriction-map discrepancy energy, consistent-section equivalence, edge-weight domination and multiplicative stability, finite-sum Cauchy–Schwarz cross-form bound, parameterized signal and restriction-map perturbation stability, exact convexity excess, edgewise rescaling invariance, and subset deletion bounds.
+3. [`OrganonBio/DirectionEvidence.lean`](OrganonBio/DirectionEvidence.lean) (written for paper v1.1.0, not inherited: `37` public theorems (`12` general, `25` specific), `3` public definitions, `0` warnings, `37/37` on the three standard axioms, compiled on pinned `v4.34.1`). It states, over the rationals, what an interval, a rank among random gene sets, a run of caught planted defects or a registered threshold lets one conclude, and restates the numbers behind the ten research directions of paper Section 8 as comparisons. **The kernel checks the comparison, not that the number printed in the source log is right**, and proves nothing about biology. Data and provenance: [`../paper/data/directions_evidence.psv`](../paper/data/directions_evidence.psv); bookkeeping check: `python3 -B -P scripts/directions_check.py --repo .` from the repository root.
+4. [`OrganonBio/Dedication.lean`](OrganonBio/Dedication.lean) (written for paper v1.1.0: `3` elementary theorems over the rationals, `3/3` on the three standard axioms, compiled on pinned `v4.34.1`). A dedication by the author to his family; it proves nothing about biology.
 
 ---
 
@@ -39,6 +41,18 @@ cd lean
 lake exe cache get
 lake build
 ```
+
+## 5. Organon Scholia: a human-readable layer
+
+Lean source is written for the kernel. `scholia/SCHOLIA.jsonl` attaches to a theorem a record a person can read: the statement in plain words, why it matters, which published result it formalises and which step, what it does **not** say, who wrote the proof, who compiled it with which toolchain and axioms, whether a person read it, references, a worked example, and the theorems its proof uses. The records sit beside the `.lean` files so that the published SHA-256 values do not change.
+
+```bash
+python3 -B -P scripts/scholia_check.py --selftest
+python3 -B -P scripts/scholia_check.py --repo ..          # check records and rewrite scholia/leangraph.json
+python3 -B -P scripts/scholia_check.py --repo .. --check  # check only (used by scripts/organon_verify.py)
+```
+
+The checker refuses a record whose theorem does not exist, whose file hash is stale, which lacks a reference or a certification field, or whose `depends_on` differs from the theorems named in the proof text. `scholia/leangraph.json` lists every theorem of the shipped modules and the edges "the proof of A uses B" (40 theorems, 31 edges). The edges are found in the proof **text**, comments removed, not read from the kernel's proof terms; treat them as a reading aid, not a certificate. Three of the 40 theorems have a record so far.
 
 ## Inherited module names that claim more than their content
 

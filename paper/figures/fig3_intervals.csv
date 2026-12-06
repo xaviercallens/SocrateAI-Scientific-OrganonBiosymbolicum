@@ -1,0 +1,15 @@
+panel,label_en,label_fr,est,lo,hi,bar,kind
+a,<1.1,<1.1,1.62,1.22,2.16,,estimate
+a,1.1-1.4,1.1-1.4,1.20,0.99,1.44,,estimate
+a,1.5-1.9,1.5-1.9,0.96,0.83,1.12,,estimate
+a,2.0-2.9,2.0-2.9,1,1,1,,reference
+a,3.0-3.7,3.0-3.7,1.01,0.80,1.28,,estimate
+a,3.8+,3.8+,1.68,1.22,2.32,,estimate
+b,age and sex\nonly,âge et sexe\nseulement,1.482,1.316,1.668,,estimate
+b,+ declared\ntobacco and\ncotinine,+ tabac\ndéclaré et\ncotinine,1.337,1.157,1.545,,estimate
+b,+ methylation\npack-years\nestimate,+ paquets-\nannées par\nméthylation,1.068,0.847,1.345,,estimate
+b,never-\nsmokers\n(descriptive),jamais-\nfumeurs\n(descriptif),1.29,1.02,1.63,,descriptive
+c,E50: T-cell layout score\nhazard ratio,E50 : score d'agencement T\nrapport de risque,0.987,0.870,1.119,1.15,upper
+c,E46: lymphocyte count\nratio of odds ratios,E46 : taux de lymphocytes\nrapport de rapports de cotes,1.058,0.950,1.178,0.917,lower
+d,One compound\nadolescents (published result recovered),Un composé\nadolescents (résultat publié retrouvé),-13.2,-17.7,-8.5,-13.3,estimate
+d,Sum of four\nages 12-49 (registered extension),Somme de quatre\n12-49 ans (extension enregistrée),-8.8,-12.3,-5.1,,estimate

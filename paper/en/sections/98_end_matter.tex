@@ -1,0 +1,14 @@
+\section*{Data availability}
+All cohorts and datasets used are public and are named where they are used. Every number in Section~\ref{sec:directions} is listed in \path{paper/data/directions_evidence.psv} with its source file, line, SHA-256, commit and quoted line; the plotted values are in \path{paper/figures/fig2_rounds.csv}, \path{fig2_lean.csv}, \path{fig3_intervals.csv} and \path{fig4_ranks.csv}. The source repository that holds the analysis logs is not public; the SHA-256 values let anyone given access check that a quoted line is the one that was used.
+
+\section*{Code availability}
+The protocol, the verifier, the benchmark invariants, the Lean~4 modules and the sources of this paper are at \url{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum} (code under the MIT licence, text and figures under CC~BY~4.0) and are archived at \url{https://doi.org/10.5281/zenodo.24869092}. The verifier \path{scripts/organon_verify.py}, run with the option \code{--check-repo}, performs every check without network access. The Lean modules compile on \code{leanprover/lean4:v4.34.1} with Mathlib.
+
+\section*{Acknowledgements}
+To my daughter and to my children: thank you for your understanding of the time I gave to science and did not give to you. This work carries our first names and nicknames, LIA, KAL, ALEXIS, AURE and ILENE, and our family names, CALLENS and MAURIN; they are written into a small Lean module, \path{lean/OrganonBio/Dedication.lean}, which the kernel accepts like any other. It is dedicated to the memory of our grandparents who died of cancer, and to our grandfather Maurin, a physician, whose example inspires us. Let us not be cast down. Cancer is part of life, and it can be fought all the same. That is the Stoic lesson: accept what does not depend on us, and act on what does.
+
+\section*{Author contributions}
+X.C. conceived the method, directed the work, fixed the rules, thresholds and owner decisions, reviewed the manuscript in detail and approved it; he takes responsibility for its content. AI agents (large language models) wrote the text, the code, the figures and the review reports under his direction; they are tools, not authors.
+
+\section*{Additional information}
+\textbf{Use of AI.} The text, code, figures and review reports were written by AI agents (language models). The counts were recomputed by a second AI agent against the source repository (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}). \textbf{Review status.} The author read this version in detail and approved it on 6~December 2026 (version~1.0.1 on 5~December 2026). That is a human review by the author. It is not peer review: no independent expert has examined this work. \textbf{Scope.} Research methodology only; nothing here is clinical advice. \textbf{Correspondence} through the issue tracker of the repository.
