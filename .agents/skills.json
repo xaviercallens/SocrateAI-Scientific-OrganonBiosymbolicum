@@ -32,6 +32,12 @@
       "path": ".agents/skills/organon-ci-eval-harness/SKILL.md",
       "category": "ci-cd",
       "description": "Unified read-only skill linter (--strict-portable), secret/host-path hygiene scanner, and historical REV-05..REV-19 regression evaluation harness."
+    },
+    {
+      "name": "topological-organ-simulator",
+      "path": ".agents/skills/topological-organ-simulator/SKILL.md",
+      "category": "simulator",
+      "description": "Four-pillar multiscale Topological Organ Simulator (Understand, Predict, Detect, Act) with 4-hour CPU waves and automated OrgaCell GPU PR handoff."
     }
   ]
 }

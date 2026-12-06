@@ -33,6 +33,9 @@ jobs:
       - name: Run OrgaCell spatial pipeline selftest
         run: python3 -B -P orgacell/spatial_pipeline_spec.py --selftest
 
+      - name: Run OrgaSim-Topo multiscale topological organ simulator selftest
+        run: python3 -B -P orgacell/topological_organ_simulator.py --selftest
+
       - name: Run Lean similarity auditor selftest
         run: python3 -B -P lean/scripts/lean_similarity_audit.py --selftest
 
