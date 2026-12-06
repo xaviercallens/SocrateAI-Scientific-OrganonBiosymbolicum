@@ -1,0 +1,44 @@
+\section{Position, filiation et origine des idées}
+\label{sec:position_fr}
+
+\subsection{Position de l'auteur}
+
+Je suis chercheur en IA et je travaille sur les méthodes \emph{neuro-symboliques} : un modèle neuronal propose (une hypothèse, un programme, une preuve), et un instrument symbolique, avec lequel le modèle ne peut pas discuter, décide si la proposition tient. Les instruments utilisés ici sont un noyau de preuve (Lean~4), le recalcul exact à partir de données publiques, et des tests dont le seuil de réussite est écrit avant la lecture des données. Organon Biosymbolicum est la proposition d'apporter cette discipline à la bio-informatique, où les modèles de langage écrivent désormais des analyses plus vite qu'on ne peut les vérifier.
+
+Le motif est pratique. Le cancer, le vieillissement et les expositions environnementales sont des problèmes pour lesquels il existe de grandes bases publiques, et pour lesquels une analyse fausse mais assurée fait du tort. Si l'IA doit servir le bien commun sur de tels problèmes, elle doit d'abord au lecteur le moyen de voir ce qui a été vérifié, par quoi, et ce qui ne l'a pas été. C'est la position d'un manifeste de science citoyenne que j'ai publié auparavant~\cite{hivemindmanifesto}, dont la section sur les « mathématiques vérifiables pour le bien commun » cite l'oncologie parmi ses domaines, limitée aux modèles mathématiques et marquée là comme une proposition. Le présent document est une première méthode concrète pour ce domaine. Il ne fait aucune affirmation clinique.
+
+\subsection{Travaux antérieurs dont la méthode est issue}
+
+Le tableau~\ref{tab:filiation} donne les quatre projets antérieurs qui ont façonné la méthode, et ce que chacun a apporté. J'énonce leurs limites aussi nettement que leurs résultats, puisque la méthode demande la même chose à chaque paquet qu'elle relit.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Travaux antérieurs de l'auteur et ce qu'ils ont apporté à Organon Biosymbolicum. Les comptes sont ceux que chaque dépôt déclare ; ils n'ont pas été recomptés pour ce document.}
+  \label{tab:filiation}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.9cm} Y Y @{}}
+    \toprule
+    \textbf{Projet} & \textbf{Ce que c'est, et la limite qu'il énonce lui-même} & \textbf{Ce qu'Organon en reprend} \\
+    \midrule
+    \textbf{Elenchus}~\cite{elenchus} (méthodologie) & La méthode de Socrate comme règle de laboratoire : une moitié produit des candidats (\emph{maïeutique}), l'autre les soumet à la question et ne peut que réfuter (\emph{elenchus}). « Une porte ne peut dire que non. » Son README dit qu'un mois d'usage « n'a produit aucun résultat scientifique qui n'aurait pu être obtenu autrement » et qu'il n'y a pas de comparaison contrôlée. Le dépôt est privé à la date de rédaction. & Les niveaux de preuve (vérifié par le noyau, calculé, cité, non vérifié) ; le pré-enregistrement ; les contrôles à réponse connue et les contrôles négatifs ; le registre ; le contrôle qu'un énoncé formel n'est pas vide. \\
+    \textbf{Audit des preuves Lean d'OpenAI sur Navier--Stokes et Euler}~\cite{nseaudit} & L'examen contradictoire d'une preuve Lean~4 publiée d'explosion en temps fini. Résultat : la preuve est correcte et le projet ne la conteste pas ; la question qu'il laisse ouverte est physique (la construction sort du régime où les équations des fluides sont valables avant la singularité). Une version antérieure qualifiait la preuve de « physiquement vide » ; le projet a retiré lui-même cette formulation après ses propres contrôles. & La distinction entre \emph{une preuve qui compile} et \emph{un énoncé qui répond à la question posée}. L'habitude de retirer par écrit sa propre affirmation. \\
+    \textbf{Formalisation de la théorie des cordes et LeanMaster}~\cite{stringformal,leanmaster} & 136 théorèmes Lean~4 sans preuve laissée en blanc et sans bibliothèque externe. Les objets sont des modèles entiers et rationnels des objets physiques : les théorèmes sont donc des faits d'arithmétique exacte sur des définitions, non des dérivations de physique. & Les commentaires structurés sur les théorèmes (étiquettes concept, article, impact) et \emph{LeanGraph}, un graphe de théorèmes, d'articles et de concepts. Tous deux sont repris en section~\ref{sec:scholia_fr}. \\
+    \textbf{Manifeste pour une IA citoyenne}~\cite{hivemindmanifesto} & Une proposition d'IA communautaire sur du matériel grand public inutilisé, avec les mathématiques vérifiables parmi ses buts. Une proposition, non un résultat. & Le but : des méthodes ouvertes sur des données publiques, vérifiables par tous. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+L'audit Navier--Stokes est l'indice le plus net que l'approche apporte quelque chose. La même procédure (importer les définitions publiées, reformuler l'affirmation, tenter de la réfuter, consigner ce qui survit) a d'abord produit une critique forte, puis détruit cette critique, et laissé une critique plus étroite que le noyau soutient. Une méthode capable de réfuter la première lecture de son auteur fait un travail réel.
+
+\subsection{Idées empruntées ailleurs}
+
+Pièce par pièce, peu de choses sont nouvelles dans la méthode. Ses éléments viennent de quatre endroits.
+
+\begin{itemize}
+  \item \textbf{L'éléphant et le poisson rouge (Google).} Le couple constructeur--critique vient du \emph{Elephant--Goldfish Model}~\cite{elephantgoldfish}, logiciel libre : « concevoir avec un éléphant, relire avec un poisson rouge ». L'éléphant garde tout le contexte du projet et rédige ; les relecteurs poissons rouges lisent le brouillon et ses sources sans la conversation antérieure, de sorte que les hypothèses non dites apparaissent. Cet outil vise les documents de conception logicielle. Nous appliquons la même séparation à un paquet scientifique : le critique reçoit le diff, les fichiers de données et le code, et rien de ce que le constructeur voulait dire.
+  \item \textbf{Stockfish.} Le moteur d'échecs Stockfish~\cite{stockfish} est l'exemple le plus connu de deux pratiques que nous copions. D'abord, aucun changement n'entre dans le moteur parce que son auteur y croit : chaque modification joue contre la version courante sur une plateforme de test partagée, jusqu'à ce qu'un test statistique séquentiel l'accepte ou la rejette. Nos portes fonctionnent de même, et pour la même raison : une porte peut rejeter, elle ne peut pas être convaincue. Ensuite, depuis 2020, le moteur associe un petit réseau de neurones qui \emph{estime} une position à une recherche exacte qui \emph{vérifie} les conséquences. C'est la division du travail neuro-symbolique dans un seul programme, et c'est la nôtre : le modèle propose, le noyau et le recalcul décident. Il s'agit d'une analogie de conception ; aucun code n'est partagé.
+  \item \textbf{La bonne pratique ordinaire de l'apprentissage automatique.} Des données de test tenues à l'écart et découpées selon l'unité qui sera nouvelle à l'usage (donneur, lignée, cohorte) ; une référence triviale dans chaque table ; des ablations ; des contrôles à étiquettes permutées ; des graines fixées ; l'intégration continue. La section~\ref{sec:orgabench_orgacell_fr} ne fait que les rendre obligatoires et les contrôler mécaniquement.
+  \item \textbf{D'autres disciplines.} Le pré-enregistrement et le calcul de puissance viennent des essais cliniques. Planter des fautes connues pour voir si un contrôleur les trouve vient du test logiciel par mutation. Les noyaux de preuve viennent des méthodes formelles. Dire ce qu'un résultat nul exclut vient de la physique (section~\ref{sec:nuls_fr}).
+\end{itemize}
+
+Ce qui est propre à cette proposition est la combinaison, et un ajout : la revue est \emph{écrite sous forme d'instructions numérotées} auxquelles le paquet suivant doit répondre ligne à ligne, de sorte qu'un défaut qui revient après avoir été écrit devient le titre du tour.

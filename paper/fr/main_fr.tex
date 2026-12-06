@@ -24,6 +24,8 @@
 \usepackage[most]{tcolorbox}
 \usepackage{caption}
 \usepackage{listings}
+\usepackage{fancyvrb}
+\newfontfamily\leanfont{DejaVu Sans Mono}[Scale=0.80]
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{titlesec}
@@ -69,7 +71,7 @@
 % En-tête & pied de page
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{orgSlate}\textbf{Organon Biosymbolicum} (v1.0.1)}
+\fancyhead[L]{\footnotesize\sffamily\color{orgSlate}\textbf{Organon Biosymbolicum} (v1.1.0) · Xavier Callens}
 \fancyhead[R]{\footnotesize\sffamily\color{orgSlate}\nouppercase{\leftmark}}
 \fancyfoot[L]{\footnotesize\sffamily\color{orgSlate}Méthodologie de recherche ouverte (cadre non médical) · Texte CC BY 4.0, code MIT}
 \fancyfoot[R]{\footnotesize\sffamily\color{orgSlate}Page \thepage\ sur \pageref{LastPage}}
@@ -154,7 +156,7 @@
   Lean~4 de type Mathlib pour la biologie computationnelle}\\[0.9em]
   {\normalsize\sffamily\textbf{Xavier Callens}\\[0.15em]
   {\small\sffamily\color{orgSlate} Socrate AI Lab}}\\[0.25em]
-  {\small\sffamily\color{orgSlate} Livre blanc de proposition scientifique ouverte — Version 1.0.1 · 5 décembre 2026}\\[0.2em]
+  {\small\sffamily\color{orgSlate} Livre blanc de proposition scientifique ouverte — Version 1.1.0 · 6 décembre 2026}\\[0.2em]
   {\small\sffamily\href{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}{\code{https://github.com/xaviercallens/SocrateAI-Scientific-OrganonBiosymbolicum}}}\\[0.2em]
   {\small\sffamily\color{orgSlate} Licence : texte CC BY 4.0, code MIT}
 \end{center}
@@ -164,7 +166,7 @@
 
 % ==================== SECTIONS MODULAIRES ====================
 \begin{tcolorbox}[colback=orgLightBg,colframe=orgBorder,boxrule=0.5pt,arc=2pt,left=8pt,right=8pt,top=3pt,bottom=3pt]
-  \small\textbf{Comment ce document a été produit.} Le texte, le code, les figures et les rapports de revue ont été écrits par des agents d'IA (modèles de langage). Les chiffres ont été recalculés par un second agent d'IA à partir du dépôt source (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}). Le document a été relu et approuvé pour publication par le responsable humain, Xavier Callens, le 5~décembre 2026. Il n'a pas fait l'objet d'une revue externe par les pairs. Rien ici n'est un avis clinique.
+  \small\textbf{Comment ce document a été produit.} Le texte, le code, les figures et les rapports de revue ont été écrits par des agents d'IA (modèles de langage). Les chiffres ont été recalculés par un second agent d'IA à partir du dépôt source (\path{reviews/INDEPENDENT_VERIFICATION_2026-12-05.md}). La version~1.1.0 ajoute les sections~\ref{sec:position_fr}, \ref{sec:apportslean_fr} et~\ref{sec:nuls_fr} et redessine les deux figures, à la demande de l'auteur. Le document a été relu et approuvé pour publication par son auteur et responsable humain, Xavier Callens (version~1.0.1 le 5~décembre 2026, cette version le 6~décembre 2026). Il n'a pas fait l'objet d'une revue externe par les pairs. Rien ici n'est un avis clinique.
 \end{tcolorbox}
 \vspace{0.4em}
 
@@ -177,10 +179,13 @@
 \end{tcolorbox}
 \vspace{0.6em}
 
+\input{sections/01b_position_filiation_idees_empruntees}
 \input{sections/02_methode_boucle_fermee}
 \input{sections/03_orgabench_orgacell}
 \input{sections/04_standard_lean4_mathlib}
+\input{sections/04b_apports_lean_scholies}
 \input{sections/05_resultats_illustratifs_modestie}
+\input{sections/05b_nuls_contre_exemples_directions}
 \input{sections/06_reproductibilite_gouvernance_feuille_de_route}
 
 % ==================== RÉFÉRENCES ====================
@@ -263,9 +268,44 @@ E.~Mishima et M.~Conrad,
 \emph{Cell}, décembre 2026 (axe de référence exploratoire pour l'étude de cas génératrice d'hypothèses).
 
 \bibitem{elephantgoldfish}
-Google Open Source,
-\emph{Elephant--Goldfish Model: Independent Context-Isolated Code Review Architecture},
-\code{github.com/google/elephant-goldfish-model}, 2025--2026.
+Google,
+\emph{Elephant--Goldfish Model (EGM): greffon libre pour concevoir et relire du logiciel avec des agents},
+\url{https://github.com/google/elephant-goldfish-model}, 2026 (Apache-2.0).
+
+\bibitem{stockfish}
+The Stockfish developers,
+\emph{Stockfish}, moteur d'échecs libre, et \emph{Fishtest}, sa plateforme de test distribuée,
+\url{https://stockfishchess.org} et \url{https://github.com/official-stockfish}.
+
+\bibitem{elenchus}
+X.~Callens,
+\emph{Elenchus: a laboratory method for AI-assisted science, and the harness that enforces it},
+\code{github.com/xaviercallens/SocrateAI-Scientific-Elenchus}, 2026 (dépôt privé à la date de rédaction).
+
+\bibitem{nseaudit}
+X.~Callens,
+\emph{Epistemic Audit of the OpenAI Navier--Stokes/Euler Lean~4 Blow-up Proof},
+\url{https://github.com/xaviercallens/OpenAI-NSE-Epistemic-Audit}, Zenodo, \code{doi:10.5281/zenodo.22696717} (toutes versions), 2026.
+
+\bibitem{stringformal}
+X.~Callens,
+\emph{LeanMaster String Theory Formalization},
+\url{https://github.com/xaviercallens/xaviercallens-SocrateAI-Scientific-LeanMaster-StringTheoryFormalization}, 2026.
+
+\bibitem{leanmaster}
+X.~Callens,
+\emph{Agora LeanMaster and LeanGraph},
+\url{https://github.com/xaviercallens/SocrateAI-Scientific-Agora-LeanMaster}, 2026.
+
+\bibitem{hivemindmanifesto}
+X.~Callens,
+\emph{Pour une IA citoyenne et d\'ecentralis\'ee en souvenir de SETI@Home} (manifeste),
+\url{https://github.com/xaviercallens/HiveMind}, 2026.
+
+\bibitem{hansen2019sheaves}
+J.~Hansen and R.~Ghrist,
+``Toward a spectral theory of cellular sheaves,''
+\emph{Journal of Applied and Computational Topology}, vol.~3, pp.~315--358, 2019.
 
 \end{thebibliography}
 

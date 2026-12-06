@@ -9,9 +9,9 @@ Conventional single-agent or single-author research pipelines suffer from a fund
   \item \textbf{Human Owner Gate:} Retains exclusive authority over governance, policy, threshold changes, gate modifications, and epistemic tier promotions. Autonomous agents never issue final verdicts or mutate policy on \code{main}.
 \end{enumerate}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{../figures/fig1_organon_architecture_en.png}
+  \includegraphics[width=0.93\linewidth]{../figures/fig1_organon_architecture_en.png}
   \caption{End-to-end architecture of Organon Biosymbolicum: three technical pillars (\code{OrgaBench}, \code{OrgaCell}, and the Mathlib-style Lean~4 core) coupled to the four-role closed adversarial verification loop (Elephant Builder $\to$ Zero-Context Goldfish Critic $\to$ Independent Recomputational Reviewer under Rule~\code{14-2} $\to$ Human Owner Gate).}
   \label{fig:architecture}
 \end{figure}
@@ -73,9 +73,9 @@ Across 133 packages, recurring failures clustered into eight orthogonal defect f
 
 Figure~\ref{fig:convergence} and Table~\ref{tab:trajectory} summarize the measurable behavior of the closed adversarial loop across 133 packages and 19 review rounds. Rounds~1--4 have no feedback file. From Round~5 to Round~13, every round that merged packages saw at least one defect already written down reappear, and the reviewer wrote between 13 and 41 numbered instructions per round (Panel~A). Round~15 was the first round in which no written defect reappeared; the defect returned in Round~17 (defect~12, theorem names that claim more than the statement, in \code{D125}), and did not reappear in Rounds~18 and~19. Instruction counts fell to 2--6 per round. These are counts from one project with one reviewer, not a controlled comparison: they show that the loop can close, not by how much it improves quality. The writer reports that a zero-context critic caught 12 critical defects before push in Waves~35--36; the critic logs were not committed, so we do not count them as evidence. The reviewer compiled four modules (\code{D121}, \code{D125}, \code{D129}, \code{D133}) on the pinned \code{v4.34.1} toolchain, each \code{20/20} on the three standard axioms; an earlier module, \code{D117}, fails on that toolchain.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
   \centering
-  \includegraphics[width=\linewidth]{../figures/fig2_loop_convergence_and_examples_en.png}
+  \includegraphics[width=0.93\linewidth]{../figures/fig2_loop_convergence_and_examples_en.png}
   \caption{What the review register records, 19 rounds and 133 packages. \textbf{Panel~A:} numbered reviewer instructions written in each round (bars) and whether a defect already written down reappeared in a package merged that round (marker row). \textbf{Panel~B:} cumulative public theorems and lemmas in the Lean lineage (bars), restatements of merged theorems confirmed by the reviewer (line: \code{D89} 11/20, \code{D97} 2/20, \code{D105} 4), and modules the reviewer compiled \code{20/20} on \code{v4.34.1} (ticks). Later restatement counts are writer-reported and not plotted. Every plotted value is a row of \code{paper/figures/fig2\_*.csv}; see \code{paper/figures/FIG2\_PROVENANCE.md}.}
   \label{fig:convergence}
 \end{figure}

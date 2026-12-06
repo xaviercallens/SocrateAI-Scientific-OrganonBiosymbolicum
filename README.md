@@ -12,6 +12,16 @@
 >
 > **Licence.** Code: MIT (`LICENSE`). Text, papers, figures and protocol documents: CC BY 4.0 (`LICENSE-TEXT.md`).
 
+## What is new in 1.1.0 / Nouveautés de la version 1.1.0
+
+Author and human owner: **Xavier Callens** (Socrate AI Lab). / Auteur et responsable humain : **Xavier Callens**.
+
+- **Position and lineage** (paper §2): the author's neuro-symbolic position, the earlier work the method grew from (Elenchus, the audit of the OpenAI Navier–Stokes/Euler Lean proofs, the LeanMaster string-theory formalization, the citizen-AI manifesto), and the ideas borrowed from Google's Elephant–Goldfish Model, from Stockfish and from ordinary machine-learning practice.
+- **What Lean buys** (paper §6): four benefits, each with a theorem shipped in `lean/OrganonBio/`, and what Lean does not certify.
+- **Organon Scholia** (paper §6.2, `lean/scholia/`, `lean/scripts/scholia_check.py`): a human-readable record for each theorem (plain statement, narrative, what it does not say, who proved it, who compiled it, references, worked example, dependencies), checked by machine, and a theorem graph `lean/scholia/leangraph.json`. Three of 40 theorems have one so far.
+- **Nulls and directions** (paper §8): how a null result is read (as in astrophysics), three widely held ideas the registered tests did not support, what the same procedure confirmed, and five falsifiable research directions.
+- **Figures 1 and 2 redrawn** at printed size, one page each.
+
 ---
 
 ## Core Architecture / Architecture Centrale
@@ -24,7 +34,7 @@
 3. **`OrgaCell` (`orgacell/`):**
    - Multi-scale spatial transcriptomics geometry stack on **real public human tissue data** (`Zenodo 4751624` HER2+ breast cancer 8 donors, `Zenodo 18306028` liver metastasis 10x Visium, `NCBI GEO GSE144239` cutaneous SCC Visium/ST), combining spatial kNN Laplacians, restriction-map Dirichlet energy, persistent homology (`GUDHI`), warm-start Fused Gromov–Wasserstein optimal transport (`POT`), and platform-matched confounding controls.
 4. **Lean 4 Mathlib-Style Formalization Standard (`lean/`):**
-   - Composable Lean 4 library lineage (**44 modules, 690 public theorems & lemmas, 197 public definitions**), enforcing statement-level Mathlib4 search before proving, uniform `0.40` top-3 dual-column (statement + proof-skeleton) similarity audits, explicit `shared proof pattern` classification (`19-1`), strict `Finset`/`ℝ` naming honesty (`17-1`, `18-4`), zero `sorry`/`admit`/`norm_num`, and `v4.34.1`/`v4.36.0` cross-version compatibility (last 3 modules `D125`, `D129`, `D133` independently compiled `20/20` clean on pinned `v4.34.1`).
+   - Composable Lean 4 library lineage (**44 modules, 690 public theorems & lemmas, 197 public definitions**), enforcing statement-level Mathlib4 search before proving, uniform `0.40` top-3 dual-column (statement + proof-skeleton) similarity audits, explicit `shared proof pattern` classification (`19-1`), strict `Finset`/`ℝ` naming honesty (`17-1`, `18-4`), zero `sorry`/`admit`/`norm_num`, and `v4.34.1`/`v4.36.0` cross-version compatibility (last 4 modules `D121`, `D125`, `D129`, `D133` independently compiled `20/20` clean on pinned `v4.34.1`).
 
 ---
 

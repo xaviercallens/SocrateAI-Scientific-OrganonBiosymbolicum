@@ -327,6 +327,7 @@ def run_repo_verification(
             ("orgabench/invariants.py", "ORGABENCH_INVARIANTS_SELFTEST: PASS"),
             ("orgacell/spatial_pipeline_spec.py", "ORGACELL_SPATIAL_SELFTEST: PASS"),
             ("lean/scripts/lean_similarity_audit.py", "LEAN_SIMILARITY_AUDIT_SELFTEST: PASS"),
+            ("lean/scripts/scholia_check.py", "SCHOLIA_SELFTEST: PASS"),
         ]:
             sp = repo / script_rel
             if not sp.is_file():
@@ -378,6 +379,16 @@ def run_repo_verification(
         if root_lean.is_file() and expected_imp not in root_txt:
             s3_errs.append(f"lean/OrganonBio.lean missing `{expected_imp}`")
     s3_errs.extend(check_organonbio_checksums(lean_root))
+    # Scholia: every human-readable record must match its theorem, its file hash and its proof's dependencies,
+    # and lean/scholia/leangraph.json must be current.
+    sch = lean_root / "scripts" / "scholia_check.py"
+    if sch.is_file() and (lean_root / "scholia" / "SCHOLIA.jsonl").is_file():
+        proc = subprocess.run([sys.executable, "-B", "-P", str(sch), "--repo", str(repo), "--check"],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
+        if proc.returncode != 0 or "SCHOLIA_CHECK: PASS" not in proc.stdout:
+            s3_errs.append(f"scholia check failed: {(proc.stdout + proc.stderr).strip()[:300]}")
+    else:
+        s3_errs.append("Missing lean/scripts/scholia_check.py or lean/scholia/SCHOLIA.jsonl")
     reg_errs, reg_stats = check_module_registry(lean_root / "MODULE_REGISTRY.psv")
     s3_errs.extend(reg_errs)
     record(

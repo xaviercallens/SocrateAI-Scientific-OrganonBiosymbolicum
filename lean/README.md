@@ -40,6 +40,18 @@ lake exe cache get
 lake build
 ```
 
+## 5. Organon Scholia: a human-readable layer
+
+Lean source is written for the kernel. `scholia/SCHOLIA.jsonl` attaches to a theorem a record a person can read: the statement in plain words, why it matters, which published result it formalises and which step, what it does **not** say, who wrote the proof, who compiled it with which toolchain and axioms, whether a person read it, references, a worked example, and the theorems its proof uses. The records sit beside the `.lean` files so that the published SHA-256 values do not change.
+
+```bash
+python3 -B -P scripts/scholia_check.py --selftest
+python3 -B -P scripts/scholia_check.py --repo ..          # check records and rewrite scholia/leangraph.json
+python3 -B -P scripts/scholia_check.py --repo .. --check  # check only (used by scripts/organon_verify.py)
+```
+
+The checker refuses a record whose theorem does not exist, whose file hash is stale, which lacks a reference or a certification field, or whose `depends_on` differs from the theorems named in the proof text. `scholia/leangraph.json` lists every theorem of the shipped modules and the edges "the proof of A uses B" (40 theorems, 31 edges). The edges are found in the proof **text**, comments removed, not read from the kernel's proof terms; treat them as a reading aid, not a certificate. Three of the 40 theorems have a record so far.
+
 ## Inherited module names that claim more than their content
 
 Three registry modules keep names from the source repository that promise more than they prove: `BreakthroughTriadProofs` (D45), `UnifiedOncologyBridge` (D31) and `VerdictArithmetic_Wave5` (D21). Their theorems are finite algebraic facts; the names are kept only so that the SHA-256 values still match the source files. Rule `17-1` (names must not claim more than the statement) applies to every new module; do not reuse these names as a precedent. The two modules shipped in `OrganonBio/` were compiled by the reviewer on `leanprover/lean4:v4.34.1` with targeted imports: 20/20 theorems each, on exactly `[propext, Classical.choice, Quot.sound]`.

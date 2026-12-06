@@ -68,7 +68,8 @@ BLUE, RED, GREEN, GREY, PURPLE, ORANGE = "#3b6fb6", "#c0392b", "#1e8449", "#9e9e
 def draw(lang):
     t = TXT[lang]
     rounds, lean = load("fig2_rounds.csv"), load("fig2_lean.csv")
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13, 4.9), gridspec_kw={"width_ratios": [1.45, 1]})
+    # Stacked panels at the printed width (17 cm): font sizes below are the sizes on paper.
+    fig, (ax, bx) = plt.subplots(2, 1, figsize=(6.9, 8.4), gridspec_kw={"height_ratios": [1, 1]})
 
     xs = [r["round"] for r in rounds]
     ys = [0 if math.isnan(r["numbered_instructions"]) else r["numbered_instructions"] for r in rounds]
@@ -123,7 +124,7 @@ def draw(lang):
         b2.text(x + 0.14, y + (0.35 if y != 2 else -0.9), f"{int(y)}/20", color=ORANGE, fontsize=8)
     b2.set_ylim(0, 14)
     b2.set_ylabel(t["b_y2"], fontsize=9, color=ORANGE)
-    b2.text(4.0, 9.1, t["b_note"], fontsize=7.5, color="#555", ha="center")
+    b2.text(4.5, 10.6, t["b_note"], fontsize=8, color="#555", ha="right")
     h2 = [plt.Line2D([], [], color=ORANGE, marker="s", lw=2),
           plt.Line2D([], [], color=GREEN, marker="$✓$", ls="", ms=9)]
     b2.legend(h2, [t["b_dup"], t["b_comp"]], fontsize=8, loc="upper left", frameon=False)
@@ -133,7 +134,7 @@ def draw(lang):
     fig.text(0.01, 0.005, t["foot"], fontsize=7.5, color="#555")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     out = HERE / f"fig2_loop_convergence_and_examples_{lang}.png"
-    fig.savefig(out, dpi=220)
+    fig.savefig(out, dpi=300)
     plt.close(fig)
     print("wrote", out.name)
 

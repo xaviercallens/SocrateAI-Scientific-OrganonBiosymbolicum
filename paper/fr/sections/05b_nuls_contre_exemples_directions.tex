@@ -1,0 +1,56 @@
+\section{Ce qui a été exclu, ce qui a été confirmé, et cinq directions}
+\label{sec:nuls_fr}
+
+Le but de ce document est la méthode. Une méthode se juge à ce qu'elle permet de conclure : cette section rapporte donc ce que son application a conclu dans le dépôt source, dans les deux sens. Tout ce qui suit est au niveau « calculé et audité par des agents d'IA, non lu ligne à ligne par une personne » ; le dépôt source est privé ; les tests sont des associations dans des cohortes publiques et ne disent rien d'un individu.
+
+\subsection{Lire un résultat nul comme le fait l'astrophysique}
+
+La physique traite depuis longtemps « nous avons cherché et n'avons rien vu » comme un résultat, à une condition : l'expérience doit dire ce qu'elle \emph{aurait pu} voir. Michelson et Morley n'ont trouvé aucun vent d'éther en 1887, avec un instrument capable de détecter un effet bien plus petit que celui prédit. Pendant des années avant la première détection de 2015, les observatoires d'ondes gravitationnelles ont publié des limites supérieures sur la fréquence des fusions de sources. Les recherches de matière noire publient, campagne après campagne, une courbe d'exclusion : toute intensité d'interaction au-dessus de la courbe est écartée. Dans chaque cas le nul est quantitatif, et la discipline avance grâce à lui.
+
+La biologie et la médecine publient rarement des nuls de cette façon. Une étude qui ne trouve rien ne peut en général pas dire s'il n'y a rien ou si c'était trop petit pour être vu. La méthode décrite ici emprunte la forme des physiciens. Avant de lancer un test : la taille d'effet qui compte est écrite ; une simulation donne la probabilité que le test la détecte (la puissance) ; un signal planté passe par le même code pour montrer que l'instrument voit (la réponse connue). Un résultat tient alors en un mot parmi trois. \textbf{Confirmé} : l'effet enregistré est là. \textbf{Réfuté} : un effet aussi grand que l'effet enregistré est exclu. \textbf{Non informatif} : l'instrument n'aurait pas pu le voir, et rien n'est conclu. « Réfuté » ne veut jamais dire qu'aucun effet n'existe.
+
+\subsection{Trois idées répandues que les tests enregistrés n'ont pas soutenues}
+
+Chaque idée ci-dessous est courante dans la littérature et était l'issue attendue par beaucoup de lecteurs. Dans chaque cas, le test pré-enregistré a exclu un effet de la taille enregistrée.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Trois exclusions. HR : rapport de risques instantanés par écart-type. Intervalles à 95\,\% sauf mention. Source : registre des affirmations du dépôt source, lignes \code{C-067}, \code{C-025}/\code{C-026}, \code{C-066}.}
+  \label{tab:refutes_fr}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{3.0cm} Y Y @{}}
+    \toprule
+    \textbf{Idée} & \textbf{Test et résultat} & \textbf{Ce qui est exclu, et la limite principale} \\
+    \midrule
+    \textbf{La disposition spatiale des lymphocytes~T dans une tumeur prédit la survie au-delà de leur nombre.} & Test \code{E50}. Deux cohortes publiques d'imagerie du cancer du sein, $581 + 266$ patientes, 234 décès. Score topologique de la disposition des lymphocytes~T (plus grande persistance de boucle), ajouté aux densités cellulaires dans un même modèle de survie. HR $0{,}987$ $[0{,}870 ; 1{,}119]$ ; rapport de vraisemblance $0{,}04$ pour une barre de $3{,}84$. Un anneau de cellules planté a été retrouvé par le même code. & Un effet de HR $1{,}25$ ou plus sur ce score est exclu, à une puissance de $0{,}87$ à $0{,}89$. Des effets plus petits et d'autres scores ne le sont pas. Sous-types non modélisés. \\
+    \textbf{L'accélération de l'âge épigénétique prédit le décès par cancer au-delà du tabac.} & Tests \code{E5}, \code{E6}. Enquête nationale américaine 1999--2002, adultes suivis jusqu'en 2019. Accélération GrimAge2 seule : HR $1{,}482$ $[1{,}316 ; 1{,}668]$ (271 décès par cancer). Avec tabagisme déclaré et cotinine : $1{,}337$. En fixant aussi l'estimation par méthylation des paquets-années : $1{,}068$ $[0{,}847 ; 1{,}345]$ (201 décès ; intervalle à 99,5\,\%). & Le lien au-delà du tabac n'est pas montré : la méthylation semble enregistrer le tabagisme mieux qu'un questionnaire. Limite : l'estimation des paquets-années fait elle-même partie de l'horloge, l'ajustement retire donc une part de l'horloge à elle-même ; chez les personnes n'ayant jamais fumé, le chiffre descriptif est $1{,}29$ $[1{,}02 ; 1{,}63]$. \\
+    \textbf{Un nombre de lymphocytes plus élevé protège des cancers que le système immunitaire contrôle le mieux.} & Test \code{E46}. Randomisation mendélienne avec 410 instruments génétiques : mélanome et lymphome contre poumon, côlon-rectum, sein, prostate. Rapport de rapports de cotes $1{,}058$ $[0{,}950 ; 1{,}178]$. & Un contraste protecteur aussi grand que l'ancre publiée ($0{,}84$) est exclu, à une puissance de $0{,}89$ ; la moitié de cette taille aussi. Limite : variation génétique sur la vie entière, dans la plage normale seulement. Cela ne dit rien des nombres très bas. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Ce que la même procédure a confirmé}
+
+Une méthode qui ne ferait que réfuter serait suspecte : ses instruments ne voient peut-être rien. La même procédure enregistrée a retrouvé des réponses connues et confirmé de nouvelles prédictions enregistrées.
+
+\begin{itemize}
+  \item \textbf{Un résultat publié retrouvé presque exactement.} Test \code{E44} : l'association entre un composé perfluoré dans le sang et un taux plus bas d'anticorps contre la rubéole chez les adolescents a été recalculée à $-13{,}2\,\%$ par doublement $[-17{,}7 ; -8{,}5]$, contre $-13{,}3\,\%$ publié. L'extension enregistrée à la somme de quatre composés a été confirmée ($-8{,}8\,\%$ $[-12{,}3 ; -5{,}1]$, $n = 2\,143$) ; la prédiction enregistrée pour l'anticorps de l'hépatite~B a été réfutée. Un anticorps baisse, un autre non, et les deux sont rapportés.
+  \item \textbf{La queue basse compte là où la plage normale ne compte pas.} Le test \code{E42} a retrouvé l'excès publié de décès par cancer chez les personnes à très faible nombre de lymphocytes (rapport de taux $1{,}59$ $[1{,}21 ; 2{,}10]$ contre $1{,}67$ publié). Lus avec \code{E46} ci-dessus, les deux résultats sont cohérents : pas de gradient dans la plage normale, un excès dans la queue. Une lecture du même test, sans verdict, montre un excès au moins aussi grand pour les autres causes de décès : il n'est donc peut-être pas propre au cancer.
+  \item \textbf{Des mathématiques contrôlées par un noyau.} Les 40 théorèmes livrés ici compilent sur une chaîne épinglée avec les trois axiomes standards (section~\ref{sec:apportslean_fr}).
+  \item \textbf{Des chiffres qui se recalculent.} Dans les tours de revue, les chiffres clés des paquets fusionnés ont été recalculés à partir de leurs fichiers de données et de sources publiques en direct avant toute instruction (section~\ref{sec:methode}).
+\end{itemize}
+
+Ce qui est démontré compte autant que ce qui est exclu. Le premier dit à l'étude suivante où construire ; le second lui dit où ne pas dépenser une cohorte.
+
+\subsection{Cinq directions de recherche que désignent ces constats}
+\label{sec:directions_fr}
+
+Chaque direction ci-dessous vient d'un défaut ou d'un nul consigné par les tours de revue, certains après les 19 tours comptés en section~\ref{sec:methode}. Chacune est énoncée de façon à pouvoir échouer.
+
+\begin{enumerate}
+  \item \textbf{Un nul par ensembles aléatoires pour les axes de gènes choisis à la main.} Cinq axes de cinq gènes, choisis à la main par voie métabolique, sont passés par le même banc d'essai inter-cohortes ; leur gain médian sur une référence contexte-seul se situe entre $+0{,}003$ et $+0{,}052$ en $R^2$. Rien ne dit encore si cinq gènes exprimés pris au hasard feraient de même. Direction : pour chaque axe, 200 ensembles de gènes aléatoires appariés en expression dans la chaîne identique, et le rang de l'axe parmi eux. Prédiction à tester : la plupart des axes ne sont pas dans les 5\,\% supérieurs.
+  \item \textbf{Noter le transfert entre plateformes de mesure.} Quand un modèle ajusté sur une cohorte est appliqué tel quel à une autre plateforme, des $R^2$ entre $-3$ et $-19$ apparaissent pour un choix de normalisation, alors que le même modèle donne $+0{,}56$ sous un autre. C'est une propriété de l'échelle, non de la biologie, et elle a porté la moyenne de chaque paquet d'axe. Direction : un score de transfert invariant à l'échelle de la plateforme (fondé sur les rangs, ou avec un jeu de recalage déclaré), avec une preuve de l'invariance et un test à décalage planté.
+  \item \textbf{Quand un intervalle de prédiction peut-il être plus étroit que sans modèle ?} Sur une vingtaine de méthodes conformes pour la réponse des lignées aux médicaments et une douzaine pour le tissu spatial, aucune méthode statique n'a donné, sur les cellules spatiales, d'intervalles plus étroits que la bande obtenue sans modèle, à couverture égale. Direction : (a) choisir les méthodes sur des médicaments ou des patients qu'aucune analyse antérieure n'a utilisés, pour qu'une victoire ne soit pas choisie sur son propre jeu de test ; (b) établir, et formaliser en Lean, une borne inférieure de la largeur d'intervalle en fonction du signal et du décalage, dans le prolongement du théorème de seuil de la section~\ref{sec:apportslean_fr}.
+  \item \textbf{Les modèles de perturbation face au décalage moyen.} Dans une première mesure sur un jeu public de \emph{knockdowns} (150 gènes éteints), un modèle de langage sur cellules uniques était spécifique du gène éteint (sa réponse convenait mieux à son propre gène qu'à un autre, $+0{,}018$) mais ne faisait pas mieux que prédire le décalage moyen ($-0{,}004$). Cette mesure est sur une branche en attente de revue par le responsable et n'est pas fusionnée. Le responsable a depuis fixé la règle : un modèle passe seulement si l'intervalle à 95\,\% de « modèle moins décalage moyen » est au-dessus de zéro. Direction : appliquer cette règle, pré-enregistrée, à tout modèle de perturbation, sur des gènes publiés après les données d'entraînement du modèle.
+  \item \textbf{Mesurer la boucle elle-même.} Les limites de la section~\ref{sec:limites} disent qu'il n'y a pas de bras témoin. Il en existe un en miniature : avant deux des tests enregistrés, des fautes ont été plantées dans le code d'analyse et un agent indépendant a dû les trouver (59 plantées, 57 trouvées ; 91 plantées, 88 trouvées ; les fautes manquées étaient équivalentes au code d'origine). Le vérificateur public a trouvé 8 défauts plantés sur 10. Direction : en faire la mesure de la méthode. Planter un jeu fixe et publié de défauts dans de vrais paquets, les faire passer avec et sans chaque étape de la boucle, et rapporter les taux de détection avec leurs intervalles. C'est l'expérience qui montrerait ce que vaut la boucle.
+\end{enumerate}

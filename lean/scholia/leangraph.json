@@ -1,0 +1,488 @@
+{
+ "format": "Organon.Scholia.Graph.v1",
+ "edge_derivation": "textual: theorem name found in proof text",
+ "metrics": {
+  "nodes": 40,
+  "edges": 31,
+  "nodes_with_scholion": 3
+ },
+ "nodes": [
+  {
+   "id": "finset_edge_joint_weight_signal_stability",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_partition_additivity",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_cross_sq_le_energy_prod",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_add_expansion",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_asymmetry_decomp",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_convex_comb_le",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_convex_exact_excess",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_eq_zero_of_consistent",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_le_two_mul_restr_bound",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_nonneg",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_scale_and_mono",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_signal_perturb_abs",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_restr_energy_zero_iff_consistent",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": true,
+   "scholion_id": "ORG-ERE-03",
+   "statement_plain": "With strictly positive edge weights, the weighted sum of squared mismatches across the edges of a graph is zero if and only if the two ends of every edge agree after their restriction maps are applied."
+  },
+  {
+   "id": "finset_edge_subset_deletion_drop",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_weight_multiplicative_stability",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_weight_perturb_abs_le_weighted_sq",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_edge_weight_perturb_cap_l1",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_restr_edgewise_rescaling_invariant",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_restr_map_perturb_abs_param",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_restr_map_perturb_two_factor",
+   "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_bounded_weights_ess_sandwich",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_clipWeight_bounds",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_clipWeight_mono_idempotent_lipschitz",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_clipWeight_total_bounds",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_clipped_test_mass_upper_bound",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_clipped_wcp_attains_finite_cdf_threshold",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_clipped_weights_ess_guarantee",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_augmented_cdf_lower_bound",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_cal_and_test_mass_bounds",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_cdf_le_one_sub_test_mass",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": true,
+   "scholion_id": "ORG-WCP-05",
+   "statement_plain": "With non-negative weights, the weighted share of calibration points whose score is at most q is between 0 and one minus the share held by the test point."
+  },
+  {
+   "id": "finset_wcp_cdf_test_weight_sensitivity",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_cdf_threshold_unattainable_iff",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": true,
+   "scholion_id": "ORG-WCP-06",
+   "statement_plain": "If the test point's share of the total weight is larger than alpha, no finite threshold reaches the level one minus alpha. This happens exactly when the test weight exceeds alpha/(1-alpha) times the sum of the calibration weights."
+  },
+  {
+   "id": "finset_wcp_finite_threshold_attained_of_test_mass_le_alpha",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_multiplicative_weight_l1_bound",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_perturbed_weight_cdf_slack",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_scale_invariance",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_simplex_sum_eq_one",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_test_mass_strict_mono_in_wTest",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "finset_wcp_uniform_weights_reduction",
+   "module": "OrganonBio/FiniteWeightedConformalShift.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  }
+ ],
+ "edges": [
+  {
+   "source": "finset_edge_joint_weight_signal_stability",
+   "target": "finset_edge_restr_energy_scale_and_mono",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_joint_weight_signal_stability",
+   "target": "finset_edge_restr_energy_signal_perturb_abs",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_restr_energy_convex_comb_le",
+   "target": "finset_edge_restr_energy_convex_exact_excess",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_restr_energy_convex_comb_le",
+   "target": "finset_edge_restr_energy_nonneg",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_restr_energy_signal_perturb_abs",
+   "target": "finset_edge_restr_cross_sq_le_energy_prod",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_restr_energy_signal_perturb_abs",
+   "target": "finset_edge_restr_energy_add_expansion",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_restr_energy_signal_perturb_abs",
+   "target": "finset_edge_restr_energy_nonneg",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_restr_energy_zero_iff_consistent",
+   "target": "finset_edge_restr_energy_eq_zero_of_consistent",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_subset_deletion_drop",
+   "target": "finset_edge_partition_additivity",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_subset_deletion_drop",
+   "target": "finset_edge_restr_energy_nonneg",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_weight_multiplicative_stability",
+   "target": "finset_edge_weight_perturb_abs_le_weighted_sq",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_edge_weight_perturb_cap_l1",
+   "target": "finset_edge_weight_perturb_abs_le_weighted_sq",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_restr_map_perturb_abs_param",
+   "target": "finset_edge_restr_energy_nonneg",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipWeight_mono_idempotent_lipschitz",
+   "target": "finset_clipWeight_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipWeight_total_bounds",
+   "target": "finset_clipWeight_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipped_test_mass_upper_bound",
+   "target": "finset_clipWeight_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipped_wcp_attains_finite_cdf_threshold",
+   "target": "finset_clipWeight_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipped_wcp_attains_finite_cdf_threshold",
+   "target": "finset_clipWeight_total_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipped_wcp_attains_finite_cdf_threshold",
+   "target": "finset_clipped_test_mass_upper_bound",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipped_wcp_attains_finite_cdf_threshold",
+   "target": "finset_wcp_finite_threshold_attained_of_test_mass_le_alpha",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipped_weights_ess_guarantee",
+   "target": "finset_bounded_weights_ess_sandwich",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_clipped_weights_ess_guarantee",
+   "target": "finset_clipWeight_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+   "target": "finset_clipped_wcp_attains_finite_cdf_threshold",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_ess_cv_identity_and_clipped_wcp_bridge",
+   "target": "finset_clipped_weights_ess_guarantee",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_wcp_augmented_cdf_lower_bound",
+   "target": "finset_wcp_cal_and_test_mass_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_wcp_augmented_cdf_lower_bound",
+   "target": "finset_wcp_simplex_sum_eq_one",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_wcp_cal_and_test_mass_bounds",
+   "target": "finset_wcp_simplex_sum_eq_one",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_wcp_cdf_le_one_sub_test_mass",
+   "target": "finset_wcp_cal_and_test_mass_bounds",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_wcp_cdf_test_weight_sensitivity",
+   "target": "finset_wcp_cdf_le_one_sub_test_mass",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_wcp_cdf_threshold_unattainable_iff",
+   "target": "finset_wcp_cdf_le_one_sub_test_mass",
+   "kind": "proof"
+  },
+  {
+   "source": "finset_wcp_finite_threshold_attained_of_test_mass_le_alpha",
+   "target": "finset_wcp_cal_and_test_mass_bounds",
+   "kind": "proof"
+  }
+ ]
+}

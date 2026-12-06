@@ -1,0 +1,79 @@
+\section{What Lean Buys, and a Human Layer on Top of It}
+\label{sec:leanbenefits}
+
+\subsection{Four benefits, each with an example from this repository}
+
+\paragraph{1. A statement cannot stay vague.} In prose one writes ``the energy vanishes exactly on consistent signals.'' Lean refuses that sentence until every hypothesis is named. The shipped theorem reads:
+
+\begin{Verbatim}[formatcom=\leanfont,frame=single,rulecolor=\color{orgBorder},framesep=4pt]
+theorem finset_edge_restr_energy_zero_iff_consistent {ι : Type*} (E : Finset ι)
+    (w rU rV xU xV : ι → ℝ)
+    (hw : ∀ e ∈ E, 0 < w e) :
+    edgeRestrEnergy E w rU rV xU xV = 0 ↔ ∀ e ∈ E, rU e * xU e = rV e * xV e
+\end{Verbatim}
+
+The line \code{hw} is the point. The equivalence needs \emph{strictly} positive edge weights; with one zero weight the energy can vanish while that edge disagrees. A tissue graph built with a distance cut-off does contain zero weights, so the hypothesis tells the analyst when the energy can be trusted as a detector. Prose would have hidden it.
+
+\paragraph{2. A failure of an algorithm becomes a formula.} Weighted conformal prediction sometimes returns intervals of infinite width. The shipped theorem \code{finset\_wcp\_cdf\_threshold\_unattainable\_iff} says exactly when: no finite threshold reaches level $1-\alpha$ if and only if the weight of the new point exceeds $\frac{\alpha}{1-\alpha}$ times the sum of the calibration weights. With $\alpha = 0.10$ and 50 calibration points of weight~1 the limit is $5.56$: a test point of weight~6 has no finite interval, one of weight~5 has. Case Study~C met this behaviour in data (unclipped weights gave infinite intervals under strong shift). The theorem turns an observation into a condition one can evaluate before running anything, and its companion \code{finset\_clipped\_wcp\_attains\_finite\_cdf\_threshold} gives the clipping cap that avoids it.
+
+\paragraph{3. The check does not depend on anyone's judgment.} The kernel either accepts the proof or it does not, and \code{\#print axioms} lists what the proof rests on. Both shipped modules were compiled again by the reviewer on a pinned toolchain: 40 theorems, each on the three standard axioms, no placeholder. One upstream module (\code{D117}) did not compile on that toolchain, which is the same instrument reporting a real problem.
+
+\paragraph{4. Inflation becomes visible.} Because statements are text with exact meaning, they can be compared. Doing so found 11 of 20 theorems in one module that restated earlier ones, a 113-line proof that was one existing Mathlib lemma, and theorems named after Weyl and Davis--Kahan in a file that contained no matrix (Section~\ref{sec:lean4}). None of these is an error of logic. All of them would have made the library look larger than it is.
+
+\paragraph{What Lean does not buy.} A kernel certifies that a statement follows from its hypotheses. It does not certify that the statement is the one the title promises, nor that its hypotheses hold in a tissue. The Navier--Stokes audit of Section~\ref{sec:position} is the example to keep in mind: the proof was correct, and the question that remained was about the physical regime. This is why every module here carries a scope statement, and why a theorem never raises the evidence tier of a data analysis that uses it.
+
+\subsection{Organon Scholia: a proposal for a human-readable layer}
+\label{sec:scholia}
+
+Lean~4 source is written for the kernel. A biologist, a statistician or a reviewer who opens a \code{.lean} file cannot tell what a theorem means in words, who wrote the proof, who checked it and how, which paper it comes from, or which other theorems it needs. A proof library that only its authors can read is certified but not yet science.
+
+We therefore propose to attach to each theorem a \emph{scholion} (a marginal note, in the old sense): a small structured record that a person can read and a script can check. Table~\ref{tab:scholia} gives its fields.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Fields of a scholion. The last column says what the checker \code{lean/scripts/scholia\_check.py} verifies.}
+  \label{tab:scholia}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{2.6cm} Y P{4.6cm} @{}}
+    \toprule
+    \textbf{Field} & \textbf{Content, written for a human reader} & \textbf{Checked by machine} \\
+    \midrule
+    \code{statement\_plain} & The theorem in one or two plain sentences, no symbols. & present \\
+    \code{narrative} & Why it matters for the science: what goes wrong without it. & present \\
+    \code{formalises} & The published result it comes from, and \emph{which step} of it is formalised. & present \\
+    \code{does\_not\_say} & What a hurried reader might think it proves and it does not. & present (mandatory) \\
+    \code{proved\_by} & Who wrote the proof: person, or AI agent and under whose direction. & present \\
+    \code{certification} & Toolchain, who compiled it, date, axioms used, and whether a person read it. & all five sub-fields present; file hash equals the published hash \\
+    \code{references} & The papers that lead to it. & at least one \\
+    \code{example} & One worked numerical instance. & present \\
+    \code{depends\_on} & The theorems its proof uses. & equal to the set found in the proof text \\
+    \code{tier} & Evidence tier of the statement, kept apart from the tier of any analysis using it. & present \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+A scholion can be written in two places. Inside the source, as a structured doc-comment, reusing the tag convention of the string-theory formalization~\cite{stringformal} (\code{@concept}, \code{@paper}, \code{@impact}) and adding \code{@plain}, \code{@proved\_by}, \code{@certified}, \code{@example} and \code{@limits}. Or beside the source, as one JSON line per theorem. This repository uses the second form (\path{lean/scholia/SCHOLIA.jsonl}), because editing a shipped \code{.lean} file would change its published checksum. Here is one of the three records shipped, as a reader sees it:
+
+\begin{rulebox}{Scholion \code{ORG-WCP-06} — \code{finset\_wcp\_cdf\_threshold\_unattainable\_iff}}
+\small
+\textbf{In plain words.} If the test point's share of the total weight is larger than $\alpha$, no finite threshold reaches the level $1-\alpha$. This happens exactly when the test weight exceeds $\alpha/(1-\alpha)$ times the sum of the calibration weights.\\[2pt]
+\textbf{Why it matters.} When a new sample looks very unlike the calibration samples, its weight becomes large. Past a precise limit the method has no finite answer and must return an interval of infinite width.\\[2pt]
+\textbf{Formalises.} The condition under which the weighted conformal quantile is infinite~\cite{tibshirani2019wcp}; the deterministic condition only.\\[2pt]
+\textbf{Does not say.} That the interval covers the truth. No probability appears in the Lean file.\\[2pt]
+\textbf{Proved by.} An AI writer agent of the source review loop, under the direction of Xavier Callens.\\[2pt]
+\textbf{Certified.} Compiled by the reviewer agent on \code{leanprover/lean4:v4.34.1}, 5~December 2026; axioms \code{propext}, \code{Classical.choice}, \code{Quot.sound}. Not read line by line by a person.\\[2pt]
+\textbf{Example.} $\alpha = 0.10$, 50 calibration points of weight 1: limit $5.56$. Test weight 6: share $6/56 = 0.107 > 0.10$, no finite threshold. Test weight 5: share $5/55 = 0.091$, one exists.\\[2pt]
+\textbf{Depends on.} \code{finset\_wcp\_cdf\_le\_one\_sub\_test\_mass}, which depends on \code{finset\_wcp\_cal\_and\_test\_mass\_bounds}.
+\end{rulebox}
+
+\paragraph{The graph.} From the same records and the source, the checker writes \path{lean/scholia/leangraph.json}, with the node and edge layout of LeanGraph~\cite{leanmaster}: for the two shipped modules, 40 theorems and 31 edges ``the proof of A uses B''. A reader can then ask which results fall if one theorem is withdrawn, and which theorems nothing else uses.
+
+\paragraph{Four rules that keep the layer honest.}
+\begin{enumerate}
+  \item \textbf{A note cannot promote a theorem.} The scholion describes; the kernel certifies. No field of a scholion can raise a tier.
+  \item \textbf{Links are derived, not declared.} \code{depends\_on} must equal what the machine finds in the proof. Here the derivation is textual (a theorem name found in a proof, comments removed), and the graph file says so. A textual extractor has known failures: an earlier evaluation of LeanGraph on another project counted 88 spurious edges. The target is to read dependencies from the kernel's own proof terms; until then the edges are an aid to reading, not a certificate.
+  \item \textbf{``Does not say'' is mandatory.} It is the field that stops a title from claiming more than the statement.
+  \item \textbf{Three different people.} Who wrote the proof, who compiled it and who read it are recorded separately. In this repository the first two are AI agents and the third is nobody yet, and the record says exactly that.
+\end{enumerate}
+
+Three scholia for 40 theorems is a demonstration, not coverage. Writing the other 37, and the 650 upstream, is Track~3 work open to contributors.

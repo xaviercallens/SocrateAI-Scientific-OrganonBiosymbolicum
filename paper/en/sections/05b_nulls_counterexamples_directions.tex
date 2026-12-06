@@ -1,0 +1,56 @@
+\section{What Was Excluded, What Was Confirmed, and Five Directions}
+\label{sec:nulls}
+
+The purpose of this paper is the method. A method is judged by what it lets one conclude, so this section reports what running it concluded in the source repository, in both directions. Everything here is at the tier ``computed and audited by AI agents, not read line by line by a person''; the source repository is private; the tests are associations in public cohorts and say nothing about any individual.
+
+\subsection{Reading a null result as astrophysics does}
+
+Physics has long treated ``we looked and did not see it'' as a result, on one condition: the experiment must say what it \emph{could} have seen. Michelson and Morley found no ether drift in 1887, with an instrument able to detect a drift far smaller than the one predicted. For years before the first detection of 2015, gravitational-wave observatories published upper limits on how often sources could be merging. Dark-matter searches report, run after run, an exclusion curve: every interaction strength above the curve is ruled out. In each case the null is quantitative, and the field moves because of it.
+
+Biology and medicine rarely publish nulls that way. A study that finds nothing usually cannot say whether nothing is there or whether it was too small to see. The method described here borrows the physicists' form. Before a test is run: the effect size that matters is written down; a simulation gives the probability that the test would detect it (the power); a planted signal is run through the same code to show that the instrument can see (the known answer). A result is then one of three words. \textbf{Confirmed}: the registered effect is there. \textbf{Refuted}: an effect as large as the registered one is excluded. \textbf{Uninformative}: the instrument could not have seen it, and nothing is concluded. ``Refuted'' never means that no effect exists.
+
+\subsection{Three widely held ideas that the registered tests did not support}
+
+Each idea below is common in the literature and was the expected outcome for many readers. In each case the pre-registered test excluded an effect of the size that was registered.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Three exclusions. HR: hazard ratio per standard deviation. Intervals are 95\,\% unless stated. Source: claim ledger of the source repository, rows \code{C-067}, \code{C-025}/\code{C-026}, \code{C-066}.}
+  \label{tab:refuted}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{3.0cm} Y Y @{}}
+    \toprule
+    \textbf{Idea} & \textbf{Test and result} & \textbf{What is excluded, and the main limit} \\
+    \midrule
+    \textbf{The spatial arrangement of T~cells in a tumour predicts survival beyond how many there are.} & Test \code{E50}. Two public imaging cohorts of breast cancer, $581 + 266$ patients, 234 deaths. Topological score of the T-cell layout (largest loop persistence), added to cell densities in one survival model. HR $0.987$ $[0.870, 1.119]$; likelihood ratio $0.04$ for a bar of $3.84$. A planted ring of cells was found by the same code. & An effect of HR $1.25$ or more on this score is excluded, at power $0.87$--$0.89$. Smaller effects and other scores are not. Subtypes not modelled. \\
+    \textbf{Epigenetic age acceleration predicts death from cancer beyond smoking.} & Tests \code{E5}, \code{E6}. US national survey 1999--2002, adults followed to 2019. GrimAge2 acceleration alone: HR $1.482$ $[1.316, 1.668]$ (271 cancer deaths). With declared smoking and cotinine: $1.337$. With the methylation estimate of pack-years also held fixed: $1.068$ $[0.847, 1.345]$ (201 deaths; 99.5\,\% interval). & The link beyond tobacco is not shown: methylation appears to record smoking better than a questionnaire does. Limit: the pack-years estimate is itself part of the clock, so the adjustment removes part of the clock from itself; in never-smokers the descriptive figure is $1.29$ $[1.02, 1.63]$. \\
+    \textbf{A higher lymphocyte count protects against the cancers the immune system controls best.} & Test \code{E46}. Mendelian randomisation with 410 genetic instruments: melanoma and lymphoma against lung, colorectal, breast, prostate. Ratio of odds ratios $1.058$ $[0.950, 1.178]$. & A protective contrast as large as the published anchor ($0.84$) is excluded, at power $0.89$; half that size too. Limit: lifelong genetic variation inside the normal range only. It says nothing about very low counts. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{What the same procedure confirmed}
+
+A method that only refutes would be suspect: perhaps its instruments see nothing. The same registered procedure recovered known answers and confirmed new registered predictions.
+
+\begin{itemize}
+  \item \textbf{A published result recovered almost exactly.} Test \code{E44}: the association between a perfluorinated compound in blood and lower rubella antibody in adolescents was recomputed at $-13.2\,\%$ per doubling $[-17.7, -8.5]$, against $-13.3\,\%$ published. The registered extension to the sum of four compounds was confirmed ($-8.8\,\%$ $[-12.3, -5.1]$, $n = 2{,}143$); the registered prediction for hepatitis~B antibody was refuted. One antibody goes down, another does not, and both are reported.
+  \item \textbf{The low tail matters where the normal range does not.} Test \code{E42} recovered the published excess of cancer death in people with very low lymphocyte counts (rate ratio $1.59$ $[1.21, 2.10]$ against $1.67$ published). Read with \code{E46} above, the two results are coherent: no gradient inside the normal range, an excess in the tail. A read-out of the same test, without verdict, shows an excess at least as large for other causes of death, so it may not be specific to cancer.
+  \item \textbf{Mathematics checked by a kernel.} The 40 theorems shipped here compile on a pinned toolchain on the three standard axioms (Section~\ref{sec:leanbenefits}).
+  \item \textbf{Numbers that recompute.} In the review rounds, the headline figures of the merged packages were recomputed from their data files and from live public sources before any instruction was written (Section~\ref{sec:method}).
+\end{itemize}
+
+What is demonstrated counts as much as what is excluded. The first tells the next study where to build; the second tells it where not to spend a cohort.
+
+\subsection{Five research directions that the findings point to}
+\label{sec:directions}
+
+Each direction below comes from a defect or a null that the review rounds recorded, some of them after the 19 rounds counted in Section~\ref{sec:method}. Each is stated so that it can fail.
+
+\begin{enumerate}
+  \item \textbf{A random-set null for curated gene axes.} Five hand-chosen five-gene pathway axes were run through the same cross-cohort benchmark; their median gain over a context-only baseline lies between $+0.003$ and $+0.052$ in $R^2$. Nothing yet says whether five random expressed genes would do the same. Direction: for every curated axis, 200 random gene sets matched for expression through the identical pipeline, and the rank of the curated axis among them. Prediction to test: most curated axes are not in the top 5\,\%.
+  \item \textbf{Scoring transfer across measurement platforms.} When a model fitted on one cohort is applied unchanged to another platform, $R^2$ values between $-3$ and $-19$ appear for one scaling choice, while the same model gives $+0.56$ under another. This is a property of the scale, not of the biology, and it carried the mean of every axis package. Direction: a transfer score that is invariant to platform scale (rank-based, or with a declared recalibration set), with a proof of the invariance and a planted-shift test.
+  \item \textbf{When can a prediction interval be narrower than no model at all?} Across about twenty conformal methods on cell-line drug response and a dozen on spatial tissue, no static method on the spatial cells gave intervals narrower than the band obtained with no model, at equal coverage. Direction: (a) select methods on drugs or patients that no earlier analysis used, so that a win is not chosen on its own test set; (b) derive, and formalise in Lean, a lower bound on interval width as a function of signal and shift, extending the threshold theorem of Section~\ref{sec:leanbenefits}.
+  \item \textbf{Perturbation models against the mean shift.} In a first run on a public knockdown dataset (150 knockdowns), a single-cell language model was specific to the knockdown (its answer fitted its own knockdown better than another, $+0.018$) but was not better than predicting the average shift ($-0.004$). This run is on a branch awaiting owner review and is not merged. The owner has since fixed the rule: a model passes only if the 95\,\% interval of ``model minus mean shift'' lies above zero. Direction: apply that rule, pre-registered, to any perturbation model, on knockdowns published after the model's training data.
+  \item \textbf{Measuring the loop itself.} The limits of Section~\ref{sec:limitations} say there is no control arm. One exists in miniature: before two of the registered tests, faults were planted in the analysis code and an independent agent was asked to find them (59 planted, 57 caught; 91 planted, 88 caught; the misses were equivalent to the original code). The public verifier caught 8 of 10 planted defects. Direction: make this the measure of the method. Plant a fixed, published set of defects in real packages, run them with and without each stage of the loop, and report detection rates with intervals. That is the experiment that would show how much the loop is worth.
+\end{enumerate}
