@@ -410,6 +410,14 @@ def a2_riesz_defect_index(
     int_energies = local_energies[eval_nodes]
     int_excess = int_energies - float(k_local)
 
+    # Hexatic bond-orientational order parameter |psi_6| (direct bridge to
+    # xaviercallens/triangular-universal-optimality-lean/physics/skyrmion_check.py)
+    psi6_vals = []
+    for i in eval_nodes:
+        nbrs_6 = np.argsort(dist[i])[:6]
+        angles = np.arctan2(coords[nbrs_6, 1] - coords[i, 1], coords[nbrs_6, 0] - coords[i, 0])
+        psi6_vals.append(float(np.abs(np.mean(np.exp(6j * angles)))))
+
     return {
         "riesz_s": float(s),
         "n_evaluated_interior": len(eval_nodes),
@@ -418,6 +426,7 @@ def a2_riesz_defect_index(
         "mean_riesz_excess_vs_A2": float(np.mean(int_excess)),
         "std_local_riesz_energy": float(np.std(int_energies)),
         "delaunay_interior_57_defect_frac": defect_frac,
+        "mean_hexatic_abs_psi6": float(np.mean(psi6_vals)),
     }
 
 
@@ -704,7 +713,36 @@ def degree_preserving_rewire(
 
 
 # ---------------------------------------------------------------------------
-# 9. Self-Test Suite (9 Quantitative Mathematical & Falsification Checks)
+# 8b. Spectral IPR Localization Diagnostic
+#     (Direct bridge from xaviercallens/SocrateAI-Scientific-DualScaleSimulator E0)
+# ---------------------------------------------------------------------------
+
+def spectral_ipr_localization(L: np.ndarray) -> Dict[str, Any]:
+    """Compute Inverse Participation Ratio (IPR = sum_i |v_i|^4) of symmetric Laplacian eigenmodes.
+
+    Delocalized (uniform) modes satisfy IPR = 1/N; localized boundary/defect modes satisfy
+    IPR >> 1/N (up to 1.0). Ported from the E0 Aubry-Andre localization diagnostic in
+    `SocrateAI-Scientific-DualScaleSimulator` to detect tissue-boundary spectral trapping.
+    """
+    L = np.asarray(L, dtype=float)
+    n = L.shape[0]
+    evals, evecs = np.linalg.eigh(L)
+    iprs = np.sum(evecs ** 4, axis=0)
+    # Exclude trivial constant zero mode (index 0)
+    non_trivial = iprs[1:] if n > 1 else iprs
+    return {
+        "n_nodes": n,
+        "uniform_delocalized_floor": 1.0 / float(n),
+        "fiedler_eigenvalue": float(evals[1]) if n > 1 else 0.0,
+        "fiedler_ipr": float(iprs[1]) if n > 1 else 1.0,
+        "mean_nontrivial_ipr": float(np.mean(non_trivial)),
+        "max_nontrivial_ipr": float(np.max(non_trivial)),
+        "localization_ratio_max_to_floor": float(np.max(non_trivial) * float(n)),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 9. Self-Test Suite (10 Quantitative Mathematical & Falsification Checks)
 # ---------------------------------------------------------------------------
 
 def _make_triangular_a2_patch(nx: int = 5, ny: int = 5) -> np.ndarray:
@@ -720,20 +758,22 @@ def _make_triangular_a2_patch(nx: int = 5, ny: int = 5) -> np.ndarray:
 def run_selftest() -> int:
     print("Running OrgaCell v2 Geometric / Ricci / Sheaf / Combinatorial Self-Test...")
 
-    # Test 1: Regular A2 triangular lattice -> zero 5-7 defects, low Riesz excess
+    # Test 1: Regular A2 triangular lattice -> zero 5-7 defects, low Riesz excess, |psi_6| == 1.0
     a2_coords = _make_triangular_a2_patch(6, 6)
     a2_res = a2_riesz_defect_index(a2_coords, s=4.0)
     assert a2_res["delaunay_interior_57_defect_frac"] == 0.0, f"Expected 0 defects on A2: {a2_res}"
     assert abs(a2_res["mean_riesz_excess_vs_A2"]) < 0.25, f"A2 Riesz excess too high: {a2_res}"
-    print(f"  [PASS 1/9] A2 regular lattice: 5-7 defects={a2_res['delaunay_interior_57_defect_frac']:.3f}, Riesz excess={a2_res['mean_riesz_excess_vs_A2']:+.4f}")
+    assert a2_res["mean_hexatic_abs_psi6"] > 0.999, f"Expected |psi_6| == 1 on A2: {a2_res}"
+    print(f"  [PASS 1/10] A2 regular lattice: 5-7 defects={a2_res['delaunay_interior_57_defect_frac']:.3f}, Riesz excess={a2_res['mean_riesz_excess_vs_A2']:+.4f}, |psi_6|={a2_res['mean_hexatic_abs_psi6']:.4f}")
 
-    # Test 2: Perturbed / tumor-defect patch -> strictly higher Riesz excess & 5-7 defects
+    # Test 2: Perturbed / tumor-defect patch -> strictly higher Riesz excess, 5-7 defects & lower |psi_6|
     rng = np.random.default_rng(42)
     pert_coords = a2_coords + rng.normal(0.0, 0.28, size=a2_coords.shape)
     pert_res = a2_riesz_defect_index(pert_coords, s=4.0)
     assert pert_res["delaunay_interior_57_defect_frac"] > 0.20, f"Expected 5-7 defects on perturbed patch: {pert_res}"
     assert pert_res["mean_riesz_excess_vs_A2"] > a2_res["mean_riesz_excess_vs_A2"] + 1.0
-    print(f"  [PASS 2/9] Perturbed defect patch: 5-7 defects={pert_res['delaunay_interior_57_defect_frac']:.3f}, Riesz excess={pert_res['mean_riesz_excess_vs_A2']:+.4f}")
+    assert pert_res["mean_hexatic_abs_psi6"] < 0.75, f"Expected |psi_6| drop on perturbed patch: {pert_res}"
+    print(f"  [PASS 2/10] Perturbed defect patch: 5-7 defects={pert_res['delaunay_interior_57_defect_frac']:.3f}, Riesz excess={pert_res['mean_riesz_excess_vs_A2']:+.4f}, |psi_6|={pert_res['mean_hexatic_abs_psi6']:.4f}")
 
     # Test 3: Two-compartment tissue bridge -> negative Ollivier-Ricci & Balanced Forman on bridge edges
     # Two K6 cliques connected by a single bottleneck bridge (5, 6)
@@ -808,11 +848,17 @@ def run_selftest() -> int:
         M_f = rng.uniform(0.1, 1.0, size=(8, 10))
         ufgw = unbalanced_fgw_alignment(C1, C2, M_f, alpha=0.5, reg_marginals=1.0, eps=0.05)
         assert ufgw["min_entry"] >= -1e-12 and ufgw["total_transported_mass"] > 0.0
-        print(f"  [PASS 9/9] Degree-preserving null exact + POT Unbalanced FGW mass={ufgw['total_transported_mass']:.4f}")
+        print(f"  [PASS 9/10] Degree-preserving null exact + POT Unbalanced FGW mass={ufgw['total_transported_mass']:.4f}")
     else:
-        print("  [PASS 9/9] Degree-preserving null exact (POT not installed; UFGW skipped)")
+        print("  [PASS 9/10] Degree-preserving null exact (POT not installed; UFGW skipped)")
 
-    print("ALL 9/9 ORGACELL V2 GEOMETRIC/TOPOLOGICAL PRIMITIVE TESTS PASSED.")
+    # Test 10: Spectral IPR localization diagnostic (DualScaleSimulator E0 bridge)
+    ipr_res = spectral_ipr_localization(cx.L0)
+    assert ipr_res["max_nontrivial_ipr"] > ipr_res["uniform_delocalized_floor"]
+    assert ipr_res["fiedler_eigenvalue"] > 0.0
+    print(f"  [PASS 10/10] Spectral IPR (DualScale E0 bridge): fiedler={ipr_res['fiedler_eigenvalue']:.3f}, max_IPR={ipr_res['max_nontrivial_ipr']:.3f} ({ipr_res['localization_ratio_max_to_floor']:.2f}x floor)")
+
+    print("ALL 10/10 ORGACELL V2 GEOMETRIC/TOPOLOGICAL/CROSS-REPO PRIMITIVE TESTS PASSED.")
     return 0
 
 
