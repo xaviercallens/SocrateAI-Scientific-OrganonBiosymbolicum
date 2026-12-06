@@ -1,0 +1,30 @@
+\section{Evidence Tiers (\code{[E0]}--\code{[E3]})}
+\label{sec:tiers}
+
+Every quantitative claim or software artifact produced under the Organon Biosymbolicum protocol carries an explicit epistemic evidence tier (Table~\ref{tab:tiers}). Software agents may prepare artifacts up to \code{[E1]}; independent recomputational review may confirm \code{[E2]}; no software pipeline alone can confer \code{[E3]}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Organon Biosymbolicum epistemic evidence tiers and promotion authority.}
+  \label{tab:tiers}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{} P{1.0cm} P{2.6cm} Y P{2.6cm} @{}}
+    \toprule
+    \textbf{Tier} & \textbf{Designation} & \textbf{Operational Requirement} & \textbf{Authority} \\
+    \midrule
+    \code{[E0]} & Exploratory draft & Initial computation, sketch, or unverified note. Licenses no external conclusion. & Any contributor \\
+    \code{[E1]} & Mechanically reproducible & Deterministic run (\code{PYTHONHASHSEED=0}), SHA-256 provenance, zero leakage, negative controls and complements published, passing \code{organon\_verify.py}. & Builder + CI gates \\
+    \code{[E2]} & Independently recomputed & Every headline statistic independently recomputed from committed payloads or live public APIs by a separate session; Lean modules independently compiled \code{20/20} clean on pinned \code{v4.34.1}. & Independent reviewer \\
+    \code{[E3]} & Registered / external confirmation & Explicit human pre-registration and/or independent wet-lab bench confirmation outside software. Unreachable by automated code alone. & Human owner + external lab \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{boundarybox}{Strict Non-Medical Research-Only Boundary}
+Organon Biosymbolicum is \textbf{exclusively an open research methodology, formal mathematics standard, and exploratory hypothesis-generation platform}. Every contributor (human or AI agent) strictly enforces:
+\begin{itemize}
+  \item \textbf{Zero medical, diagnostic, therapeutic, safety, or administration recommendations} anywhere in code, tables, Lean modules, figures, or prose.
+  \item \textbf{Zero restricted individual-level data} (no NHANES, no private patient records, no paywall bypasses) and \textbf{zero personal identifiers, emails, secrets, or local host paths} in any committed artifact.
+  \item \textbf{Strict scientific modesty on biological outputs:} all empirical multi-omics and spatial case studies in Section~\ref{sec:illustrative} illustrate protocol behavior and open laboratory hypotheses for future bench study, never settled medical or biological conclusions.
+\end{itemize}
+\end{boundarybox}

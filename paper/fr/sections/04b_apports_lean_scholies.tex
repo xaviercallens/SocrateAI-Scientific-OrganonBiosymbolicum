@@ -16,7 +16,7 @@ La ligne \code{hw} est l'essentiel. L'équivalence exige des poids d'arête \emp
 
 \paragraph{2. Une défaillance d'algorithme devient une formule.} La prédiction conforme pondérée rend parfois des intervalles de largeur infinie. Le théorème livré \code{finset\_wcp\_cdf\_threshold\_unattainable\_iff} dit exactement quand : aucun seuil fini n'atteint le niveau $1-\alpha$ si et seulement si le poids du nouveau point dépasse $\frac{\alpha}{1-\alpha}$ fois la somme des poids d'étalonnage. Avec $\alpha = 0{,}10$ et 50 points d'étalonnage de poids~1, la limite est $5{,}56$ : un point de test de poids~6 n'a pas d'intervalle fini, un point de poids~5 en a un. L'étude de cas~C a rencontré ce comportement dans les données (des poids non écrêtés ont donné des intervalles infinis sous fort décalage). Le théorème change une observation en une condition que l'on peut évaluer avant tout calcul, et son compagnon \code{finset\_clipped\_wcp\_attains\_finite\_cdf\_threshold} donne le plafond d'écrêtage qui l'évite.
 
-\paragraph{3. Le contrôle ne dépend du jugement de personne.} Le noyau accepte la preuve ou ne l'accepte pas, et \code{\#print axioms} liste ce sur quoi elle repose. Les deux modules livrés ont été recompilés par le relecteur sur une chaîne épinglée : 40 théorèmes, chacun sur les trois axiomes standards, aucune preuve laissée en blanc. Un module amont (\code{D117}) n'a pas compilé sur cette chaîne : c'est le même instrument qui signale un vrai problème.
+\paragraph{3. Le contrôle ne dépend du jugement de personne.} Le noyau accepte la preuve ou ne l'accepte pas, et \code{\#print axioms} liste ce sur quoi elle repose. Les deux modules de référence ont été recompilés par le relecteur sur une chaîne épinglée : 40 théorèmes, chacun sur les trois axiomes standards, aucune preuve laissée en blanc. Un module amont (\code{D117}) n'a pas compilé sur cette chaîne : c'est le même instrument qui signale un vrai problème.
 
 \paragraph{4. L'inflation devient visible.} Les énoncés étant du texte au sens exact, on peut les comparer. On a ainsi trouvé 11 théorèmes sur 20 d'un module qui en reformulaient d'antérieurs, une preuve de 113 lignes qui était un lemme existant de Mathlib, et des théorèmes portant les noms de Weyl et de Davis--Kahan dans un fichier sans aucune matrice (section~\ref{sec:lean4_fr}). Aucun n'est une erreur de logique. Tous auraient fait paraître la bibliothèque plus grande qu'elle n'est.
 
@@ -66,7 +66,7 @@ Une scholie peut s'écrire à deux endroits. Dans le source, comme commentaire s
 \textbf{Dépend de.} \code{finset\_wcp\_cdf\_le\_one\_sub\_test\_mass}, qui dépend de \code{finset\_wcp\_cal\_and\_test\_mass\_bounds}.
 \end{rulebox}
 
-\paragraph{Le graphe.} À partir des mêmes fiches et du source, le script écrit \path{lean/scholia/leangraph.json}, avec la disposition en nœuds et arêtes de LeanGraph~\cite{leanmaster} : pour les deux modules livrés, 40 théorèmes et 31 arêtes « la preuve de A utilise B ». Un lecteur peut alors demander quels résultats tombent si un théorème est retiré, et quels théorèmes ne servent à aucun autre.
+\paragraph{Le graphe.} À partir des mêmes fiches et du source, le script écrit \path{lean/scholia/leangraph.json}, avec la disposition en nœuds et arêtes de LeanGraph~\cite{leanmaster} : pour les deux modules de référence, 40 théorèmes et 31 arêtes (80 théorèmes et 37 arêtes avec les deux modules ajoutés dans cette version) « la preuve de A utilise B ». Un lecteur peut alors demander quels résultats tombent si un théorème est retiré, et quels théorèmes ne servent à aucun autre.
 
 \paragraph{Quatre règles pour que la couche reste honnête.}
 \begin{enumerate}
@@ -76,4 +76,4 @@ Une scholie peut s'écrire à deux endroits. Dans le source, comme commentaire s
   \item \textbf{Trois personnes différentes.} Qui a écrit la preuve, qui l'a compilée et qui l'a lue sont consignés séparément. Dans ce dépôt, les deux premiers sont des agents d'IA et le troisième n'est encore personne, et la fiche le dit exactement.
 \end{enumerate}
 
-Trois scholies pour 40 théorèmes sont une démonstration, non une couverture. Écrire les 37 autres, et les 650 en amont, est un travail de la piste~3 ouvert aux contributeurs.
+Trois scholies pour les 40 théorèmes des deux modules de référence sont une démonstration, non une couverture. Écrire les 37 autres, et les 650 en amont, est un travail de la piste~3 ouvert aux contributeurs.

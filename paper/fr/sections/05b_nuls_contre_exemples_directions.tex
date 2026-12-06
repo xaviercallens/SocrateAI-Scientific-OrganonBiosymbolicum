@@ -36,16 +36,23 @@ Une méthode qui ne ferait que réfuter serait suspecte : ses instruments ne voi
 \begin{itemize}
   \item \textbf{Un résultat publié retrouvé presque exactement.} Test \code{E44} : l'association entre un composé perfluoré dans le sang et un taux plus bas d'anticorps contre la rubéole chez les adolescents a été recalculée à $-13{,}2\,\%$ par doublement $[-17{,}7 ; -8{,}5]$, contre $-13{,}3\,\%$ publié. L'extension enregistrée à la somme de quatre composés a été confirmée ($-8{,}8\,\%$ $[-12{,}3 ; -5{,}1]$, $n = 2\,143$) ; la prédiction enregistrée pour l'anticorps de l'hépatite~B a été réfutée. Un anticorps baisse, un autre non, et les deux sont rapportés.
   \item \textbf{La queue basse compte là où la plage normale ne compte pas.} Le test \code{E42} a retrouvé l'excès publié de décès par cancer chez les personnes à très faible nombre de lymphocytes (rapport de taux $1{,}59$ $[1{,}21 ; 2{,}10]$ contre $1{,}67$ publié). Lus avec \code{E46} ci-dessus, les deux résultats sont cohérents : pas de gradient dans la plage normale, un excès dans les deux queues (un taux de $3{,}8$ ou plus va aussi avec un excès, $1{,}68$ $[1{,}22 ; 2{,}32]$). Une lecture du même test, sans verdict, montre un excès au moins aussi grand pour les autres causes de décès : il n'est donc peut-être pas propre au cancer.
-  \item \textbf{Des mathématiques contrôlées par un noyau.} Les 40 théorèmes livrés ici compilent sur une chaîne épinglée avec les trois axiomes standards (section~\ref{sec:apportslean_fr}).
+  \item \textbf{Des mathématiques contrôlées par un noyau.} Les 80 théorèmes livrés ici (40 dans deux modules de référence, 37 sur l'arithmétique de décision, 3 dans une dédicace) compilent sur une chaîne épinglée avec les trois axiomes standards (section~\ref{sec:apportslean_fr}).
   \item \textbf{Des chiffres qui se recalculent.} Dans les tours de revue, les chiffres clés des paquets fusionnés ont été recalculés à partir de leurs fichiers de données et de sources publiques en direct avant toute instruction (section~\ref{sec:methode}).
 \end{itemize}
 
 Ce qui est démontré compte autant que ce qui est exclu. Le premier dit à l'étude suivante où construire ; le second lui dit où ne pas dépenser une cohorte.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig3_registered_intervals_fr.png}
+  \caption{Les tests pré-enregistrés lus comme des intervalles face à leurs barres. \textbf{a}, Rapport de taux de décès par cancer par bande du taux de lymphocytes, contre la bande 2,0--2,9 (test \code{E42} ; 31\,167 adultes, 1\,034 décès par cancer) : un excès aux deux queues, aucun entre les deux. Contre la bande plus large 1,1--3,7, le chiffre de la queue basse est $1{,}59$ $[1{,}21 ; 2{,}10]$. \textbf{b}, Rapport de risque de décès par cancer par écart-type d'accélération de l'âge épigénétique, sous ajustements successifs (tests \code{E5}, \code{E6}) ; le marqueur creux est descriptif (jamais-fumeurs ; âge, sexe et cycle d'enquête seulement). \textbf{c}, Deux exclusions : l'intervalle est hors de la zone grisée, qui commence à l'effet enregistré (orange) ; pour \code{E46}, la barre montrée est la moitié du contraste ancré sur la littérature ($0{,}84$). \textbf{d}, Variation du titre d'anticorps antirubéole par doublement des composés perfluorés (test \code{E44}) ; le losange orange est la valeur publiée. Les barres sont des intervalles à 95\,\%. Données : \protect\path{paper/figures/fig3_intervals.csv} ; sources dans les Tableaux de données étendues~\ref{tab:ed1} et~\ref{tab:ed2}.}
+  \label{fig:intervals}
+\end{figure}
+
 \subsection{Dix directions de recherche que désignent ces constats}
 \label{sec:directions_fr}
 
-Chaque direction ci-dessous part d'un résultat ou d'un défaut enregistré par les tests pré-enregistrés et les tours de revue. Chacune est écrite en quatre parties, pour que le lecteur voie ce qui est établi et ce qui est seulement proposé : \emph{Constat} (les chiffres et le test qui les a produits) ; \emph{Noyau} (ce que vérifie le module Lean \code{lean/OrganonBio/DirectionEvidence.lean}) ; \emph{Test suivant} (un plan avec une prédiction qui peut échouer) ; \emph{À ne pas conclure} (la limite). Le tableau de données \code{paper/data/directions\_evidence.psv} donne, pour chaque nombre, le fichier et la ligne dans le dépôt source, le SHA-256 de ce fichier et le commit (\code{8146672}). Le module Lean compte 37 théorèmes, tous sur les trois axiomes standard : 12 sont des énoncés généraux sur les intervalles, les rangs et les défauts plantés, et 25 reprennent les nombres imprimés sous forme de comparaisons rationnelles. \textbf{Le noyau vérifie la comparaison. Il ne vérifie pas que le nombre imprimé dans le journal est juste}, et il ne prouve rien sur la biologie. Tout est calculé et audité par des agents d'IA, non relu ligne à ligne par une personne ; les tests sont des associations dans des données publiques et ne disent rien d'un individu.
+Chaque direction ci-dessous part d'un résultat ou d'un défaut enregistré par les tests pré-enregistrés et les tours de revue. Chacune est écrite en quatre parties, pour que le lecteur voie ce qui est établi et ce qui est seulement proposé : \emph{Constat} (les chiffres et le test qui les a produits) ; \emph{Noyau} (ce que vérifie le module Lean \code{lean/OrganonBio/DirectionEvidence.lean}) ; \emph{Test suivant} (un plan avec une prédiction qui peut échouer) ; \emph{À ne pas conclure} (la limite). Le tableau de données \code{paper/data/directions\_evidence.psv} donne, pour chaque nombre, le fichier et la ligne dans le dépôt source, le SHA-256 de ce fichier et le commit (\code{8146672}). Le module Lean compte 37 théorèmes, tous sur les trois axiomes standard : 12 sont des énoncés généraux sur les intervalles, les rangs et les défauts plantés, et 25 reprennent les nombres imprimés sous forme de comparaisons rationnelles. \textbf{Le noyau vérifie la comparaison. Il ne vérifie pas que le nombre imprimé dans le journal est juste}, et il ne prouve rien sur la biologie. La Figure~\ref{fig:intervals} montre les résultats enregistrés comme des intervalles face à leurs barres, la Figure~\ref{fig:chain} la chaîne qui va d'un nombre consigné à une phrase, et la Figure~\ref{fig:ranks} le nul par ensembles aléatoires et le plan de défauts plantés ; les Tableaux de données étendues~\ref{tab:ed1} et~\ref{tab:ed2} listent chaque nombre avec sa source. Tout est calculé et audité par des agents d'IA ; l'auteur a relu le manuscrit, non chaque ligne de journal. Les tests sont des associations dans des données publiques et ne disent rien d'un individu.
 
 \begin{table}[htbp]
   \centering
@@ -69,6 +76,21 @@ Chaque direction ci-dessous part d'un résultat ou d'un défaut enregistré par 
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig5_evidence_chain_fr.png}
+  \caption{La chaîne de preuve derrière chaque nombre de la Section~\ref{sec:directions_fr}. Un test pré-enregistré imprime un nombre ; le tableau de données note où (fichier, ligne, SHA-256, commit, citation) ; un théorème Lean reprend le nombre comme une comparaison sur les rationnels ; le noyau accepte la preuve. Les bandes du bas disent ce que cette chaîne établit et ce qu'elle n'établit pas.}
+  \label{fig:chain}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{../figures/fig4_random_sets_and_planted_defects_fr.png}
+  \caption{Un nul fait d'ensembles de gènes aléatoires, et un plan pour mesurer la boucle. \textbf{a}, Rang de chacun des sept axes choisis de cinq gènes parmi 200 ensembles aléatoires appariés sur l'expression et passés dans le même banc inter-cohortes (paquets D150, D152), sous deux normalisations. Seul un rang de 10 ou mieux (zone grisée) donne $p < 0{,}05$ ; le meilleur est l'axe Hippo à 11 ($p = 0{,}0547$). \textbf{b}, Probabilité que $n$ défauts plantés soient tous trouvés, pour trois taux d'oubli réels. Une série propre de 150 exclut un taux d'oubli de 2\,\% au seuil unilatéral de 5\,\% (théorème Lean \code{miss\_rate\_excluded}). Données : \protect\path{paper/figures/fig4_ranks.csv}.}
+  \label{fig:ranks}
+\end{figure}
+
 
 \medskip\par\noindent\textbf{Direction 1. Les deux queues du taux de lymphocytes, et l'excès est-il propre au cancer ?}\label{dir:01}\par\nopagebreak\smallskip
 \par\noindent\emph{Constat.} Chez 31\,167 adultes américains (1999--2014 ; 1\,034 décès par cancer), un taux inférieur à $1{,}1\times10^{9}$/L allait avec un rapport de taux de décès par cancer de $1{,}59$ $[1{,}21 ; 2{,}10]$ (test \code{E42}) ; la valeur publiée est $1{,}67$ $[1{,}42 ; 1{,}97]$. Un taux de $3{,}8$ ou plus allait aussi avec un excès, $1{,}68$ $[1{,}22 ; 2{,}32]$ : la forme est un U. Entre les deux, contre $2{,}0$--$2{,}9$ : $1{,}20$ $[0{,}99 ; 1{,}44]$, $0{,}96$ $[0{,}83 ; 1{,}12]$, $1{,}01$ $[0{,}80 ; 1{,}28]$. En écartant les cinq premières années, au cas où une tumeur cachée abaisserait le taux : $1{,}78$ $[1{,}28 ; 2{,}46]$. Pour toute autre cause de décès, le rapport de taux est de $1{,}78$ $[1{,}57 ; 2{,}02]$ ; cancer moins autres vaut $-0{,}115$ $[-0{,}419 ; +0{,}189]$ en échelle logarithmique, mais la barrière de puissance de ce contraste a échoué ($0{,}59$ contre $0{,}80$) : c'est une lecture, non un verdict. \code{E46} (instruments génétiques, plage normale) n'a trouvé aucun contraste protecteur.

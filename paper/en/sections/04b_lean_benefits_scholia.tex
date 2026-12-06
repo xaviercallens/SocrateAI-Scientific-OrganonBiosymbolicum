@@ -16,7 +16,7 @@ The line \code{hw} is the point. The equivalence needs \emph{strictly} positive 
 
 \paragraph{2. A failure of an algorithm becomes a formula.} Weighted conformal prediction sometimes returns intervals of infinite width. The shipped theorem \code{finset\_wcp\_cdf\_threshold\_unattainable\_iff} says exactly when: no finite threshold reaches level $1-\alpha$ if and only if the weight of the new point exceeds $\frac{\alpha}{1-\alpha}$ times the sum of the calibration weights. With $\alpha = 0.10$ and 50 calibration points of weight~1 the limit is $5.56$: a test point of weight~6 has no finite interval, one of weight~5 has. Case Study~C met this behaviour in data (unclipped weights gave infinite intervals under strong shift). The theorem turns an observation into a condition one can evaluate before running anything, and its companion \code{finset\_clipped\_wcp\_attains\_finite\_cdf\_threshold} gives the clipping cap that avoids it.
 
-\paragraph{3. The check does not depend on anyone's judgment.} The kernel either accepts the proof or it does not, and \code{\#print axioms} lists what the proof rests on. Both shipped modules were compiled again by the reviewer on a pinned toolchain: 40 theorems, each on the three standard axioms, no placeholder. One upstream module (\code{D117}) did not compile on that toolchain, which is the same instrument reporting a real problem.
+\paragraph{3. The check does not depend on anyone's judgment.} The kernel either accepts the proof or it does not, and \code{\#print axioms} lists what the proof rests on. The two reference modules were compiled again by the reviewer on a pinned toolchain: 40 theorems, each on the three standard axioms, no placeholder. One upstream module (\code{D117}) did not compile on that toolchain, which is the same instrument reporting a real problem.
 
 \paragraph{4. Inflation becomes visible.} Because statements are text with exact meaning, they can be compared. Doing so found 11 of 20 theorems in one module that restated earlier ones, a 113-line proof that was one existing Mathlib lemma, and theorems named after Weyl and Davis--Kahan in a file that contained no matrix (Section~\ref{sec:lean4}). None of these is an error of logic. All of them would have made the library look larger than it is.
 
@@ -66,7 +66,7 @@ A scholion can be written in two places. Inside the source, as a structured doc-
 \textbf{Depends on.} \code{finset\_wcp\_cdf\_le\_one\_sub\_test\_mass}, which depends on \code{finset\_wcp\_cal\_and\_test\_mass\_bounds}.
 \end{rulebox}
 
-\paragraph{The graph.} From the same records and the source, the checker writes \path{lean/scholia/leangraph.json}, with the node and edge layout of LeanGraph~\cite{leanmaster}: for the two shipped modules, 40 theorems and 31 edges ``the proof of A uses B''. A reader can then ask which results fall if one theorem is withdrawn, and which theorems nothing else uses.
+\paragraph{The graph.} From the same records and the source, the checker writes \path{lean/scholia/leangraph.json}, with the node and edge layout of LeanGraph~\cite{leanmaster}: for the two reference modules, 40 theorems and 31 edges (80 theorems and 37 edges with the two modules added in this version) ``the proof of A uses B''. A reader can then ask which results fall if one theorem is withdrawn, and which theorems nothing else uses.
 
 \paragraph{Four rules that keep the layer honest.}
 \begin{enumerate}
@@ -76,4 +76,4 @@ A scholion can be written in two places. Inside the source, as a structured doc-
   \item \textbf{Three different people.} Who wrote the proof, who compiled it and who read it are recorded separately. In this repository the first two are AI agents and the third is nobody yet, and the record says exactly that.
 \end{enumerate}
 
-Three scholia for 40 theorems is a demonstration, not coverage. Writing the other 37, and the 650 upstream, is Track~3 work open to contributors.
+Three scholia for the 40 theorems of the two reference modules is a demonstration, not coverage. Writing the other 37, and the 650 upstream, is Track~3 work open to contributors.

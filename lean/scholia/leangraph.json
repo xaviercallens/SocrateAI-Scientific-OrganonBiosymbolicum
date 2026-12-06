@@ -2,11 +2,35 @@
  "format": "Organon.Scholia.Graph.v1",
  "edge_derivation": "textual: theorem name found in proof text",
  "metrics": {
-  "nodes": 77,
+  "nodes": 80,
   "edges": 37,
   "nodes_with_scholion": 3
  },
  "nodes": [
+  {
+   "id": "callens_maurin_together",
+   "module": "OrganonBio/Dedication.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "stoic_act_on_what_depends_on_us",
+   "module": "OrganonBio/Dedication.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "time_given_is_not_lost",
+   "module": "OrganonBio/Dedication.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
   {
    "id": "all_caught_prob_zero_misses",
    "module": "OrganonBio/DirectionEvidence.lean",
