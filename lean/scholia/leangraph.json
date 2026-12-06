@@ -2,11 +2,307 @@
  "format": "Organon.Scholia.Graph.v1",
  "edge_derivation": "textual: theorem name found in proof text",
  "metrics": {
-  "nodes": 40,
-  "edges": 31,
+  "nodes": 77,
+  "edges": 37,
   "nodes_with_scholion": 3
  },
  "nodes": [
+  {
+   "id": "all_caught_prob_zero_misses",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d01_cancer_minus_other_contains_zero",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d01_high_tail_lower_above_one",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d01_low_tail_lower_above_one",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d01_mid_band_contains_one",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d01_published_inside",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d02_hepb_p_not_below_alpha",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d02_rubella_interval_ordered",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d02_rubella_upper_below_zero",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d03_adjusted_interval_contains_one",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d03_hazard_ratio_chain",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d03_unadjusted_lower_above_one",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d04_hr_125_excluded",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d04_lr_below_bar",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d04_upper_below_bar",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d05_hippo_rank_11",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d05_resolution_for_seven",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d05_seven_axes_not_significant",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d06_recalibrated_r2_all_negative",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d07_m22_covers_more_and_is_wider",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d07_q_values_not_below_alpha",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d08_first_run_fails",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d09_clean_run_excludes_two_percent",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d09_pooled_detection",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d10_contrasts_excluded",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "d10_curve_below_half",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "exclusion_downward_closed",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "exclusion_upward_closed",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "interval_excludes_downward",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "interval_excludes_upward",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "min_attainable_p",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "miss_rate_excluded",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "nonpositive_estimate_fails",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "rank_ge_11_not_significant",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "rank_le_10_significant",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "rank_monotone",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "rank_p_in_unit",
+   "module": "OrganonBio/DirectionEvidence.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
   {
    "id": "finset_edge_joint_weight_signal_stability",
    "module": "OrganonBio/FiniteEdgeRestrictionEnergy.lean",
@@ -329,6 +625,36 @@
   }
  ],
  "edges": [
+  {
+   "source": "d04_hr_125_excluded",
+   "target": "interval_excludes_upward",
+   "kind": "proof"
+  },
+  {
+   "source": "d05_hippo_rank_11",
+   "target": "rank_ge_11_not_significant",
+   "kind": "proof"
+  },
+  {
+   "source": "d05_seven_axes_not_significant",
+   "target": "rank_ge_11_not_significant",
+   "kind": "proof"
+  },
+  {
+   "source": "d08_first_run_fails",
+   "target": "nonpositive_estimate_fails",
+   "kind": "proof"
+  },
+  {
+   "source": "d09_clean_run_excludes_two_percent",
+   "target": "miss_rate_excluded",
+   "kind": "proof"
+  },
+  {
+   "source": "d10_curve_below_half",
+   "target": "exclusion_downward_closed",
+   "kind": "proof"
+  },
   {
    "source": "finset_edge_joint_weight_signal_stability",
    "target": "finset_edge_restr_energy_scale_and_mono",

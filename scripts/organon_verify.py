@@ -328,6 +328,7 @@ def run_repo_verification(
             ("orgacell/spatial_pipeline_spec.py", "ORGACELL_SPATIAL_SELFTEST: PASS"),
             ("lean/scripts/lean_similarity_audit.py", "LEAN_SIMILARITY_AUDIT_SELFTEST: PASS"),
             ("lean/scripts/scholia_check.py", "SCHOLIA_SELFTEST: PASS"),
+            ("scripts/directions_check.py", "DIRECTIONS_SELFTEST: PASS"),
         ]:
             sp = repo / script_rel
             if not sp.is_file():
@@ -389,6 +390,15 @@ def run_repo_verification(
             s3_errs.append(f"scholia check failed: {(proc.stdout + proc.stderr).strip()[:300]}")
     else:
         s3_errs.append("Missing lean/scripts/scholia_check.py or lean/scholia/SCHOLIA.jsonl")
+    # Ten research directions: evidence table, Lean theorem names and both paper editions must agree.
+    dchk = repo / "scripts" / "directions_check.py"
+    if dchk.is_file():
+        proc = subprocess.run([sys.executable, "-B", "-P", str(dchk), "--repo", str(repo)],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False)
+        if proc.returncode != 0 or "DIRECTIONS_CHECK: PASS" not in proc.stdout:
+            s3_errs.append(f"directions check failed: {(proc.stdout + proc.stderr).strip()[:300]}")
+    else:
+        s3_errs.append("Missing scripts/directions_check.py")
     reg_errs, reg_stats = check_module_registry(lean_root / "MODULE_REGISTRY.psv")
     s3_errs.extend(reg_errs)
     record(
