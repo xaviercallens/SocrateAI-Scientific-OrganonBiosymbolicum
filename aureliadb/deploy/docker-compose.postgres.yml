@@ -1,0 +1,25 @@
+# Optional Multi-User Lab Server Scale-Out Blueprint for AureliaDB
+# Single workstation: use the embedded DuckDB 2.0 (VSS+FTS) + Kuzu 0.11 (Cypher) default.
+# Multi-researcher lab server: deploy PostgreSQL 17 + pgvector + Apache AGE with identical schema.
+
+services:
+  aureliadb-postgres:
+    image: apache/age:release_PG17_1.6.0
+    container_name: aureliadb-lab-server
+    environment:
+      POSTGRES_DB: aureliadb
+      POSTGRES_USER: lia_researcher
+      POSTGRES_PASSWORD: ${AURELIADB_PG_PASSWORD:?Set AURELIADB_PG_PASSWORD before launching}
+    ports:
+      - "127.0.0.1:5439:5432"
+    volumes:
+      - aureliadb_pgdata:/var/lib/postgresql/data
+      - ./postgres_pgvector_age.sql:/docker-entrypoint-initdb.d/01_aureliadb.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lia_researcher -d aureliadb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  aureliadb_pgdata:

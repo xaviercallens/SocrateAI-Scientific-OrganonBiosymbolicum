@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "aureliadb": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--project",
+        "/path/to/aureliadb",
+        "aurelia-mcp",
+        "--data-dir",
+        "/path/to/aureliadb/data"
+      ]
+    }
+  }
+}

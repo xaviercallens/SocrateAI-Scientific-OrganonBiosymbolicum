@@ -1,0 +1,122 @@
+{
+  "name": "AureliaDB (LiaDB)",
+  "version": "1.0.0",
+  "schema_magic": "LIA-OREO-v1",
+  "schema_version": "1.0.0-oreo",
+  "dedication": "In tribute to Aurelia Callens (Lia / Oreo), aspiring biology researcher",
+  "source_repo_url": "https://github.com/xaviercallens/SocrateAI-Scientific-Oncology-Epigenetics",
+  "source_origin_main_sha": "f915ac129b60253541d3ebd509f7f395b7acdbd2",
+  "license": "MIT",
+  "research_only": true,
+  "duckdb_sha256": "1460550869cd9450de2bf6cbf550168627a353c829badb3ea55c294f1c022510",
+  "duckdb_bytes": 17313792,
+  "embedder_sha256": "9361faa984d95d6be074852b8712dd962ccdef7eb8dd5f301b88db4d37a1013b",
+  "oreo_outcome_balance": [
+    {
+      "outcome_class": "NULL",
+      "n_experiments": 143,
+      "pct_share": 57.66,
+      "avg_oreo_score": 2.78,
+      "n_oreo_4": 26
+    },
+    {
+      "outcome_class": "FORMAL_PROOF",
+      "n_experiments": 57,
+      "pct_share": 22.98,
+      "avg_oreo_score": 3.11,
+      "n_oreo_4": 6
+    },
+    {
+      "outcome_class": "MIXED",
+      "n_experiments": 22,
+      "pct_share": 8.87,
+      "avg_oreo_score": 3.0,
+      "n_oreo_4": 4
+    },
+    {
+      "outcome_class": "FALSIFIED",
+      "n_experiments": 19,
+      "pct_share": 7.66,
+      "avg_oreo_score": 3.11,
+      "n_oreo_4": 3
+    },
+    {
+      "outcome_class": "PROPOSAL_UNRUN",
+      "n_experiments": 3,
+      "pct_share": 1.21,
+      "avg_oreo_score": 4.0,
+      "n_oreo_4": 3
+    },
+    {
+      "outcome_class": "RECOVERY",
+      "n_experiments": 2,
+      "pct_share": 0.81,
+      "avg_oreo_score": 4.0,
+      "n_oreo_4": 2
+    },
+    {
+      "outcome_class": "POSITIVE",
+      "n_experiments": 2,
+      "pct_share": 0.81,
+      "avg_oreo_score": 4.0,
+      "n_oreo_4": 2
+    }
+  ],
+  "graph": {
+    "experiments": 248,
+    "cohorts": 67,
+    "lessons": 43,
+    "scripts": 275,
+    "edges_total": 2501
+  },
+  "parquet_tables": {
+    "experiments": {
+      "file": "parquet/experiments.parquet",
+      "rows": 248,
+      "bytes": 535765,
+      "sha256": "5a72ad74d150758ce0382b261baccab096ac2b21db899c7e2943f742a9364640"
+    },
+    "cohorts": {
+      "file": "parquet/cohorts.parquet",
+      "rows": 67,
+      "bytes": 4359,
+      "sha256": "2c8f5d19e9f73e38b644cbd661f3f23e8791b08c36dd556ba8ac68827db73259"
+    },
+    "contrasts": {
+      "file": "parquet/contrasts.parquet",
+      "rows": 267,
+      "bytes": 18443,
+      "sha256": "980a525219199f238307e1c8b3af254220e71f57bc5bd4bbc9afb4c46a01a377"
+    },
+    "metrics_psv": {
+      "file": "parquet/metrics_psv.parquet",
+      "rows": 175851,
+      "bytes": 1602112,
+      "sha256": "fa48544d1a022faa6e4c6c638846a2757cfe4203b07b306e2259171f1c618cde"
+    },
+    "lessons": {
+      "file": "parquet/lessons.parquet",
+      "rows": 43,
+      "bytes": 37959,
+      "sha256": "d746d7467c9bbef69574923ad2f8ddd311f9a65d17ac4c5a8955a2f1b41c66f0"
+    },
+    "scripts": {
+      "file": "parquet/scripts.parquet",
+      "rows": 275,
+      "bytes": 1055197,
+      "sha256": "0459f0c11ef116a29bf33f044889a40d2b11f975519ad0b1b6f19b720e999bfa"
+    },
+    "graph_edges": {
+      "file": "parquet/graph_edges.parquet",
+      "rows": 2501,
+      "bytes": 24182,
+      "sha256": "032520a258707355321118460c045ac755d7d4607e7a9ba98dc712a597d6e2af"
+    },
+    "artifact_blobs": {
+      "file": "parquet/artifact_blobs.parquet",
+      "rows": 10,
+      "bytes": 147970,
+      "sha256": "0c89ec3476c4fc5d50b00880cad8dbcf8cbd1f3a5357a29b9e4fd0100ddf2ce5"
+    }
+  }
+}
