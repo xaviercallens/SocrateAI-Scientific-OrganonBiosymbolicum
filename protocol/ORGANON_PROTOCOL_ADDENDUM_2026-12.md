@@ -2,7 +2,7 @@
 
 *Status: proposed addendum to `ORGANON_PROTOCOL_v1.md` (2026-12-12). Written by a language model at the owner's request; not reviewed by a human. Strictly non-clinical research methodology. It adds rules; it removes none and changes no gate code.*
 
-*Résumé en français : cet additif tire neuf règles de trois semaines de tests enregistrés d'un modèle de fondation en biologie (prédiction de l'effet d'une perturbation génétique), sur une carte graphique modeste. Les gains mesurés sont petits ou nuls; les règles, elles, se transposent à tout domaine où l'on évalue un modèle génératif contre des mesures. Idée centrale : un test enregistré, même perdu, devient une case d'un banc d'essai figé que l'on rejoue sur chaque nouveau modèle.*
+*Résumé en français : cet additif tire dix règles (neuf de trois semaines de tests enregistrés, une sur la simulation dynamique) d'un modèle de fondation en biologie (prédiction de l'effet d'une perturbation génétique), sur une carte graphique modeste. Les gains mesurés sont petits ou nuls; les règles, elles, se transposent à tout domaine où l'on évalue un modèle génératif contre des mesures. Idée centrale : un test enregistré, même perdu, devient une case d'un banc d'essai figé que l'on rejoue sur chaque nouveau modèle.*
 
 ---
 
@@ -53,6 +53,11 @@ Before stating that a quantity was not run, search the serialized result for it.
 ### A9. Capture more than the verdict
 Per run, keep: prompts and seeds, raw generations, per-item scores, the control inputs, and — at negligible extra cost — the model's **internal representations** for the evaluated items. Record one schema line per run: test id, code hash, data hashes, model id and version, numeric precision, date, result, the three comparisons of A2. Publish derived files, scripts, protocols and results; never third-party raw matrices or personal data.
 *Reason:* the cost of a run is paid once; what is kept decides what later methods (latent-space search, embedding retrieval, re-scoring) can do without paying it again.
+
+### A10. A dynamic simulation carries run-time checks backed by proved statements (added 2026-12-12)
+Before a numerical solver is trusted on a model, prove in Lean the statements that any correct trajectory must satisfy — sign conditions on the boundary of the state domain, bounds on the velocity, exact steady states, parameter ranges where the steady state is unique — and make the simulation program test them at every output time. A failed check names a solver or transcription error; it is never reported as a property of the model. State what the proofs do not cover (for instance that boundary sign conditions imply invariance of the domain under the flow, which is a theorem taken from the literature unless proved).
+*First use:* a two-variable epigenetic switch integrated with a Rust port of CVODE; four checks backed by Lean statements passed, and the number of end states across a parameter sweep agreed with an exact-arithmetic record.
+*Defect:* the same program stopped on a solver error-test failure at relative tolerances of 1e-8 and tighter; only 1e-6 completed among the settings tried. Undiagnosed. A simulation layer therefore reports the tolerances that failed as well as the one that ran.
 
 ## 3. What this addendum does not claim
 - No rule here was itself tested by a registered experiment; they are lessons from defects, tier `[E0]` as methodology.

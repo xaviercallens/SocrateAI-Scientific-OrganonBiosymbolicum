@@ -16,7 +16,7 @@
 
 ## Proposed addendum, December 2026 / Additif proposé, décembre 2026
 
-[`protocol/ORGANON_PROTOCOL_ADDENDUM_2026-12.md`](protocol/ORGANON_PROTOCOL_ADDENDUM_2026-12.md): nine rules for experiments on generative foundation models (frozen bench slots, three mandatory comparisons, seen/unseen ledger, power before GPU hours, one run and one analysis, validation-gated use of a weak prior, the null of the tested statistic, data capture), each tied to a defect that occurred, with a domain-neutral tool [`scripts/similarity_probe.py`](scripts/similarity_probe.py) (`--selftest`). Not part of release 1.1.0; written by a language model, not reviewed by a human. / Neuf règles pour les expériences sur modèles de fondation génératifs, chacune rattachée à un défaut observé, avec un outil générique. Hors version 1.1.0.
+[`protocol/ORGANON_PROTOCOL_ADDENDUM_2026-12.md`](protocol/ORGANON_PROTOCOL_ADDENDUM_2026-12.md): ten rules for experiments on generative foundation models and dynamic simulations (frozen bench slots, three mandatory comparisons, seen/unseen ledger, power before GPU hours, one run and one analysis, validation-gated use of a weak prior, the null of the tested statistic, data capture), each tied to a defect that occurred, with a domain-neutral tool [`scripts/similarity_probe.py`](scripts/similarity_probe.py) (`--selftest`). Not part of release 1.1.0; written by a language model, not reviewed by a human. / Dix règles pour les expériences sur modèles de fondation génératifs et les simulations dynamiques, chacune rattachée à un défaut observé, avec un outil générique. Hors version 1.1.0.
 
 ---
 
