@@ -2,11 +2,75 @@
  "format": "Organon.Scholia.Graph.v1",
  "edge_derivation": "textual: theorem name found in proof text",
  "metrics": {
-  "nodes": 80,
+  "nodes": 88,
   "edges": 37,
   "nodes_with_scholion": 3
  },
  "nodes": [
+  {
+   "id": "a10_boundary_violation_flags_solver",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "a10_ok_implies_all_checks",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "a10_velocity_violation_flags_solver",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "a5_admitted_sound",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "a5_hash_mismatch_rejects",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "a5_memory_breach_rejects",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "a6_gatedWeight_in_unit_interval",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
+  {
+   "id": "a6_nonpositive_clamps_to_zero",
+   "module": "OrganonBio/AddendumGateSoundness.lean",
+   "decl_type": "theorem",
+   "has_scholion": false,
+   "scholion_id": null,
+   "statement_plain": null
+  },
   {
    "id": "callens_maurin_together",
    "module": "OrganonBio/Dedication.lean",
